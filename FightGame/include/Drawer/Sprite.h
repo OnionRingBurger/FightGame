@@ -10,6 +10,13 @@
 class Sprite
 {
 public:
+	enum MeshType
+	{
+		MeshDefault,
+		MeshHighPoly,
+		MaxMesh
+	};
+
 	static void Init();
 	static void Uninit();
 	static void Draw();
@@ -28,15 +35,21 @@ public:
 	static void SetVertexShader(Shader* vs);
 	static void SetPixelShader(Shader* ps);
 
+	static void SetMeshType(MeshType type);
+
 private:
+
+
+
 	struct Data
 	{
-		std::shared_ptr<MeshBuffer> mesh;
+		std::shared_ptr<MeshBuffer> mesh[MeshType::MaxMesh];
 		DirectX::XMFLOAT4X4 matrix[3];
 		DirectX::XMFLOAT4 param[3];
 		Texture* texture;
 		Shader* vs;
 		Shader* ps;
+		MeshType currentType;
 	};
 	static Data m_data;
 	static std::shared_ptr<VertexShader> m_defVS;

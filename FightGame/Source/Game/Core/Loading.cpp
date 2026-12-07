@@ -97,10 +97,15 @@ ModelLoadResult LoadModel(const ModelLoadJob& job)
 	std::shared_ptr<Model> model = std::make_shared<Model>();
 
 	std::string pathCmp = kModelFilePath + job.key;
-	std::string path = pathCmp + ".fbx";
-	if (model->Load(path.c_str(), job.scale))
+	std::string fbxPath = pathCmp + ".fbx";
+	std::string objPath = pathCmp + ".obj";
+	if (model->Load(fbxPath.c_str(), job.scale))
 	{
-		std::cout << job.key << "“Ç‚Ýž‚ÝŠ®—¹" << std::endl;;
+		std::cout << job.key << "“Ç‚Ýž‚ÝŠ®—¹" << std::endl;
+	}
+	else if (model->Load(objPath.c_str(), job.scale))
+	{
+		std::cout << job.key << "“Ç‚Ýž‚ÝŠ®—¹" << std::endl;
 	}
 	else
 	{

@@ -104,12 +104,15 @@ void CreateLifeEndEffect(Chunk& a_chunk, Entity a_entity)
 
 }
 
+
+// 生存時間を消費し、0になったら消す
 void LifeTimeSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<LifeTime>>();
 
 	for (auto it : view)
 	{
+		// 生存時間を消化
 		ComponentHandle time = a_chunk.GetComponent<LifeTime>(it);
 		time->time -= a_context.deltaTime;
 
@@ -123,14 +126,17 @@ void LifeTimeSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// 入力に応じてEntityを削除する
 void DeleteOnInputSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<DeleteOnInput>>();
 
 	for (auto it : view)
 	{
+		// コンポーネントを取得
 		ComponentHandle<DeleteOnInput> deleteOnInput = a_chunk.GetComponent<DeleteOnInput>(it);
 
+		// 待機状態の処理
 		deleteOnInput->elapsedTime += a_context.deltaTime;
 
 		if (deleteOnInput.Look().elapsedTime < deleteOnInput.Look().maxWaitTime)
@@ -138,6 +144,7 @@ void DeleteOnInputSystem(Chunk& a_chunk, const SystemContext& a_context)
 			continue;
 		}
 
+		// 入力されていたら消す
 		if (a_context.input.IsRegisterTrigger(deleteOnInput.Look().key))
 		{
 			a_chunk.DeleteChunkEntity(it);
@@ -145,6 +152,7 @@ void DeleteOnInputSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// Json読み込みを生成する
 void SpawnJsonSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResponse& a_response)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<SpawnJson>>();
@@ -159,6 +167,7 @@ void SpawnJsonSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResp
 			continue;
 		}
 
+		// responseを登録
 		a_response.AddEntitySpawnRequest(SpawnRequest(spawn.Look().spawnKey, spawn.Look().offset));
 		a_chunk.DeleteChunkEntity(it);
 	}
@@ -166,6 +175,8 @@ void SpawnJsonSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResp
 
 }
 
+
+// レイを飛ばす
 void RaySystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 

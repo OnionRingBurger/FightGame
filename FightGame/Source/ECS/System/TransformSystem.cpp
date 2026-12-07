@@ -17,6 +17,7 @@ bool IsSetFixedPos(const ComponentHandle<PosePosState>& a_posePosState, const st
 bool IsSetFixedRot(const ComponentHandle<PoseRotState>& a_posePosState, const std::vector<PoseRotStateEnum>& a_setPoseState);
 float3 GetLookRot(Chunk& a_chunk, const Entity user, const Entity target);
 
+// 入力移動
 void InputMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	// Poseを変化させるEntityを取得
@@ -89,6 +90,7 @@ void InputMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 }
 
 
+// 移動入力の方向を向く
 void LookMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 
@@ -136,6 +138,7 @@ void LookMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 }
 
+// ターゲットの方向を向く機能
 void LookOnSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView actionView = a_chunk.GetView<ComponentTypes<LookOnAction, MotionResult>>();
@@ -209,6 +212,7 @@ void LookOnSystem(Chunk& a_chunk, const SystemContext& a_context)
 }
 
 
+// 入力に応じて向きを変更する
 void InputRotatoSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	// 回転入力のEntityを取得
@@ -252,14 +256,18 @@ void InputRotatoSystem(Chunk& a_chunk, const SystemContext& a_context)
 }
 
 
+// 反転機能
 void FlipSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<FlipComponent, MotionResult, HitInfomation>>();
 
 	for (auto it : view)
 	{
+		// コンポーネントを取得
 		const ComponentHandle<HitInfomation> info = a_chunk.GetComponent<HitInfomation>(it);
 		ComponentHandle<MotionResult> flipResult = a_chunk.GetComponent<MotionResult>(it);
+
+		// 向きを反転する
 		if (!info.Look().hitResults.empty() || !info.Look().triggerResults.empty())
 		{
 			flipResult->rotOffset.x += 180.0f;
@@ -268,6 +276,7 @@ void FlipSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// 対象に対して追従する
 void FollowTransformSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	// 座標のView
@@ -401,6 +410,7 @@ void FollowTransformSystem(Chunk& a_chunk, const SystemContext& a_context)
 }
 
 
+// ワープ追従
 void TrackingWarpSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<TrackingWarp, MotionResult, Position>>();
@@ -449,6 +459,8 @@ void TrackingWarpSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+
+// 開始位置から終了位置までLeapする
 void LeapSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView posView = a_chunk.GetView<ComponentTypes<LeapPosComponent, FixedResult>>();

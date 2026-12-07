@@ -4,6 +4,8 @@ Sprite::Data Sprite::m_data;
 std::shared_ptr<VertexShader> Sprite::m_defVS;
 std::shared_ptr<PixelShader> Sprite::m_defPS;
 
+#define SIDE_COUNT (64)
+
 void Sprite::Init()
 {
 	const char* VS = R"EOT(
@@ -51,14 +53,18 @@ struct PS_IN {
 Texture2D tex : register(t0);
 SamplerState samp : register(s0);
 float4 main(PS_IN pin) : SV_TARGET {
-	return tex.Sample(samp, pin.uv) * pin.color;
+	float4 t = tex.Sample(samp, pin.uv) * pin.color;
+	clip(t.a - 0.01f);
+	return t;
 })EOT";
 
 	struct Vertex
 	{
 		float pos[3];
 		float uv[2];
-	} vtx[] = {
+	} 
+	
+	vtx[] = {
 		{{-0.5f, 0.5f, 0.0f}, {0.0f, 0.0f}},
 		{{ 0.5f, 0.5f, 0.0f}, {1.0f, 0.0f}},
 		{{-0.5f,-0.5f, 0.0f}, {0.0f, 1.0f}},
@@ -71,8 +77,33 @@ float4 main(PS_IN pin) : SV_TARGET {
 	desc.vtxSize = sizeof(Vertex);
 	desc.vtxCount = _countof(vtx);
 	desc.topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP;
-	m_data.mesh = std::make_shared<MeshBuffer>();
-	m_data.mesh->Create(desc);
+	m_data.mesh[MeshType::MeshDefault] = std::make_shared<MeshBuffer>();
+	m_data.mesh[MeshType::MeshDefault]->Create(desc);
+
+
+
+	Vertex highVtx[SIDE_COUNT * SIDE_COUNT];
+
+	for (int i = 0; i < SIDE_COUNT; i++)
+	{
+		for (int j = 0; j < SIDE_COUNT; j++)
+		{
+			highVtx[i * SIDE_COUNT + j] = {
+				{ -0.5f + 1.0f / (float)(SIDE_COUNT - 1) * j, 0.5f - (float)1.0f / (SIDE_COUNT - 1) * i, 0.0f},
+				{ j * 1.0f / (float)(SIDE_COUNT - 1), i * 1.0f / (float)(SIDE_COUNT - 1)} };
+
+		}
+	}
+
+	// ハイポリメッシュ
+	MeshBuffer::Description highDesc = {};
+	highDesc.pVtx = vtx;
+	highDesc.vtxSize = sizeof(Vertex);
+	highDesc.vtxCount = _countof(vtx);
+	highDesc.topology = D3D11_PRIMITIVE_TOPOLOGY_TRIANGLESTRIP;
+	m_data.mesh[MeshType::MeshHighPoly] = std::make_shared<MeshBuffer>();
+	m_data.mesh[MeshType::MeshHighPoly]->Create(highDesc);
+
 
 	// パラメーター
 	m_data.param[0] = DirectX::XMFLOAT4(0.0f, 0.0f, 1.0f, 1.0f);
@@ -81,6 +112,7 @@ float4 main(PS_IN pin) : SV_TARGET {
 	DirectX::XMStoreFloat4x4(&m_data.matrix[0], DirectX::XMMatrixIdentity());
 	DirectX::XMStoreFloat4x4(&m_data.matrix[1], DirectX::XMMatrixIdentity());
 	DirectX::XMStoreFloat4x4(&m_data.matrix[2], DirectX::XMMatrixIdentity());
+	m_data.currentType = MeshType::MeshDefault;
 
 	// シェーダー
 	m_defVS = std::make_shared<VertexShader>();
@@ -100,7 +132,7 @@ void Sprite::Draw()
 	m_data.vs->Bind();
 	m_data.ps->SetTexture(0, m_data.texture);
 	m_data.ps->Bind();
-	m_data.mesh->Draw();
+	m_data.mesh[m_data.currentType]->Draw();
 }
 
 void Sprite::SetOffset(DirectX::XMFLOAT2 offset)
@@ -157,4 +189,10 @@ void Sprite::SetPixelShader(Shader* ps)
 		m_data.ps = ps;
 	else
 		m_data.ps = m_defPS.get();
+}
+
+void Sprite::SetMeshType(MeshType type)
+{
+	if (type >= MeshType::MaxMesh) return;
+	m_data.currentType = type;
 }

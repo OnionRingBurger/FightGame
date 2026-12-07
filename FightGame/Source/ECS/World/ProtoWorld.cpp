@@ -31,6 +31,8 @@ ProtoWorld::ProtoWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition
 	AddGameBind(a_input);
 }
 
+// AIの初期化
+// BTを作成する
 void ProtoWorld::InitAI(AIManager& a_aiManager)
 {
 	std::unique_ptr<BehaviorTree> bt = std::make_unique<BehaviorTree>();
@@ -62,6 +64,8 @@ void ProtoWorld::InitAI(AIManager& a_aiManager)
 	a_aiManager.RegisterTree("Enemy", std::move(bt));
 }
 
+// 初期生成
+// プレイヤー、マップ、スポナーを生成する
 Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 {
 	
@@ -74,7 +78,7 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 			float3(0.0f, 0.0f, 0.0f),
 			float3(1.0f, 1.0f, 1.0f)
 		),
-		ModelKey("Box"),
+		ModelKey("Player", float3(0.0f, 0.2f, 0.0f), float3(0.0f, 0.0f, 0.0f)),
 		InputSource(InputOrigin::Device),
 		InputMove(kPlayerMoveSpeed),
 		MoveInputResult(),
@@ -230,6 +234,57 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 		UseShadowShader()
 	);
 
+	// 飾り用の壁面を作成
+	Entity floor2 = newChunk.CreateNewEntity(
+		MOVE_AND_TRANSFORM_COMPONENT(
+			float3(16.0f, -40.0f, kDebugWorldSize.z / 2.0f + 12.0f) + kDefaultWorldPosition,
+			float3(-0.8f, 0.0f, 7.0f),
+			float3(9.8f, 82.0f, 6.0f)
+		),
+		ModelKey("Floor"),
+		floorColor,
+		UseShadowShader(),
+		RailFly(1.0f, 0.01f)
+	);
+
+	Entity floor3 = newChunk.CreateNewEntity(
+		MOVE_AND_TRANSFORM_COMPONENT(
+			float3(-22.0f, -40.0f, kDebugWorldSize.z / 2.0f + 8.0f) + kDefaultWorldPosition,
+			float3(-0.5f, 0.0f, -9.0f),
+			float3(15.8f, 85.0f, 5.2f)
+		),
+		ModelKey("Floor"),
+		RailFly(1.0f, 0.011f),
+		floorColor,
+		UseShadowShader()
+	);
+
+
+	Entity floor4 = newChunk.CreateNewEntity(
+		MOVE_AND_TRANSFORM_COMPONENT(
+			float3(kDebugWorldSize.x / 2.0f + 12.0f, -40.0f, 15.0f) + kDefaultWorldPosition,
+			float3(-12.0f, 0.0f, -1.0f),
+			float3(3.2f, 85.0f, 11.8f)
+		),
+		ModelKey("Floor"),
+		floorColor,
+		RailFly(1.0f, 0.009f),
+		UseShadowShader()
+	);
+
+	Entity floor5 = newChunk.CreateNewEntity(
+		MOVE_AND_TRANSFORM_COMPONENT(
+			float3(-kDebugWorldSize.x / 2.0f - 11.0f, -40.0f, 12.0f) + kDefaultWorldPosition,
+			float3(-12.0f, 3.0f, -1.0f),
+			float3(5.2f, 82.0f, 11.8f)
+		),
+		RailFly(1.0f, 0.01f),
+		ModelKey("Floor"),
+		floorColor,
+		UseShadowShader()
+	);
+
+
 	// 壁面を生成
 	Entity wall = newChunk.CreateNewEntity(
 		TRANSFORM_COMPONENT(
@@ -279,14 +334,15 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 	// マップ下の海を生成
 	Entity sea = newChunk.CreateNewEntity(
 		MOVE_AND_TRANSFORM_COMPONENT(
-			float3(0.0f, -16.0f, 10.0f) + kDefaultWorldPosition,
+			float3(0.0f, -16.0f, 15.0f) + kDefaultWorldPosition,
 			float3(90.0f, 0.0f, 0.0f),
 			float3(1.0f, 1.0f, 1.0f)
 		),
-		UIComponent("Sea", float2(), float2(300.0f, 120.0f), 0.0f, 0.15f, float2(), float2(10.0f, 10.0f)),
+		UIComponent("Sea", float2(), float2(kDebugWorldSize.x * 10.0f, kDebugWorldSize.z * 6.0f), 0.0f, 0.15f, float2(), float2(10.0f, 10.0f)),
 		SpriteComponent(float3(0.0f, 0.0f, 0.0f), float3(0.0f, 0.0f, 0.0f), false),
 		Name("Sea"),
-		UVMove(float2(0.0015f, 0.0025f))
+		UVMove(float2(0.0015f, 0.0025f)),
+		WaveShader(1.0f, 0.8f, float2(10.0f, 10.0f), 0.01f, float2(kDefaultWorldPosition.x, kDefaultWorldPosition.z))
 	);
 
 	Entity underFloor = newChunk.CreateNewEntity(
@@ -295,7 +351,8 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 			float3(0.0f, 0.0f, 0.0f),
 			float3(kDebugWorldSize.x * 10.0f, 1.0, kDebugWorldSize.z * 6.0f)
 		),
-		ModelKey("Floor"),
+		WaveShader(0.0f, 0.8f, float2(10.0f, 10.0f), 0.01f, float2(kDefaultWorldPosition.x, kDefaultWorldPosition.z)),
+		ModelKey("Sea"),
 		seaColor
 	);
 
@@ -516,6 +573,7 @@ void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 	DecalDrawSystem(a_chunk, a_context);
 	UpdateEfkEffectSystem(a_chunk, a_context);
 	ModelRotatoVelocitySystem(a_chunk, a_context);
+	UpdateWaveSystem(a_chunk, a_context);
 
 	// ?X?e?[?W“???????
 	SpawnJsonSystem(a_chunk, a_context, a_response);

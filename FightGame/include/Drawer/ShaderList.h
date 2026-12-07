@@ -11,6 +11,8 @@ public:
 	{
 		VS_WORLD, // SetWVP
 		VS_ANIME, // SetWVP,SetBones
+		VS_WAVE,
+		VS_WAVE_SPRITE,
 		VS_KIND_MAX
 	};
 	enum PSKind
@@ -95,14 +97,17 @@ public:
 	static void SetFog(DirectX::XMFLOAT4 color, float start, float range);
 	static void SetArea(GhostAreas area);
 	static void SetGhostFade(float ghostFadeRange);
-	// !!!New!!!
 	static void SetShadow(DirectX::XMFLOAT4X4* lightView, DirectX::XMFLOAT4X4* lightProj, float bias, float texelSize);
-	// !!!New!!!
 	static void SetSectorDecals(const SectorDecalGPU* decals, int count, Texture* const* textures, int textureCount);
+	static void SetWave(float waveTime, float wavePower, DirectX::XMFLOAT2 waveSizePos, DirectX::XMFLOAT2 referencePos);
+	static void SetSpriteParam(DirectX::XMFLOAT2 offset, DirectX::XMFLOAT2 size, DirectX::XMFLOAT2 uvPos, DirectX::XMFLOAT2 uvScale, DirectX::XMFLOAT4 color);
+
 
 private:
 	static void MakeWorldVS();
 	static void MakeAnimeVS();
+	static void MakeWaveVS();
+	static void MakeWaveSpriteVS();
 	static void MakeLambertPS();
 	static void MakeSpecularPS();
 	static void MakeToonPS();
@@ -111,9 +116,7 @@ private:
 	static void MakeAlphaBlend();
 	static void MakeShadowReceivePS();
 	static void MakeAlphaShadowPS();
-	// !!!New!!!
 	static void ReleaseSectorDecalArray();
-	// !!!New!!!
 	static bool EnsureSectorDecalArray(UINT width, UINT height, DXGI_FORMAT format);
 
 private:

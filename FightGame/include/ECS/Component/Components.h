@@ -287,7 +287,7 @@ namespace Component
 		GunTag() = default;
 	};
 
-
+	// Entityの座標
 	struct Position
 	{
 		static constexpr TypeID kTypeId = 12;
@@ -318,6 +318,7 @@ namespace Component
 		}
 	};
 
+	// Entityの角度
 	struct Rotation
 	{
 		static constexpr TypeID kTypeId = 13;
@@ -348,7 +349,7 @@ namespace Component
 		}
 	};
 
-
+	// Entityの大きさ
 	struct Scale
 	{
 		static constexpr TypeID kTypeId = 14;
@@ -379,6 +380,7 @@ namespace Component
 		}
 	};
 
+	// 持ち主の視点を取得し、レーザーとしてふるまうためのコンポーネント(旧ゲームにて使用)
 	struct LookLaserPoint
 	{
 		static constexpr TypeID kTypeId = 15;
@@ -401,6 +403,8 @@ namespace Component
 		{
 		}
 	};
+
+	// 移動入力を受け取るためのコンポーネント
 	struct InputMove
 	{
 		static constexpr TypeID kTypeId = 16;
@@ -420,6 +424,7 @@ namespace Component
 		}
 	};
 
+	// 回転入力を受け取るためのコンポーネント
 	struct InputRotato
 	{
 		static constexpr TypeID kTypeId = 17;
@@ -441,13 +446,15 @@ namespace Component
 		}
 	};
 
-
+	// 振動の種類
 	enum ShakingType
 	{
 		SHAKING_POSITION,
 		SHAKING_MODEL,
 		MAX_SHAKING
 	};
+
+	// 振動コンポーネント
 	struct ShakingComponent
 	{
 		static constexpr TypeID kTypeId = 18;
@@ -477,6 +484,7 @@ namespace Component
 		}
 	};
 
+	// プレイヤーの歩き機能(旧ゲームにて使用)
 	struct PlayerWalkTimer
 	{
 		static constexpr TypeID kTypeId = 19;
@@ -525,7 +533,8 @@ namespace Component
 		SPAWN_ENEMY_GROUP = 1 << 5
 
 	};
-
+	
+	// 旧ゲームの生成機能
 	struct EnemySpawner
 	{
 		static constexpr TypeID kTypeId = 20;
@@ -550,6 +559,7 @@ namespace Component
 		}
 	};
 
+	// タイマー
 	struct Timer
 	{
 		static constexpr TypeID kTypeId = 21;
@@ -571,6 +581,7 @@ namespace Component
 		};
 	};
 
+	// 対象の方向を向くコンポーネント
 	struct LookComponent
 	{
 		static constexpr TypeID kTypeId = 22;
@@ -589,6 +600,7 @@ namespace Component
 		}
 	};
 
+	// Entityにかかる速度
 	struct Velocity
 	{
 		static constexpr TypeID kTypeId = 23;
@@ -621,6 +633,7 @@ namespace Component
 		};
 	};
 
+	// Entityにかかる力
 	struct Force
 	{
 		static constexpr TypeID kTypeId = 24;
@@ -644,6 +657,7 @@ namespace Component
 
 	};
 
+	// ボックス型の当たり判定
 	struct BoxCollider
 	{
 		static constexpr TypeID kTypeId = 25;
@@ -665,6 +679,7 @@ namespace Component
 		}
 	};
 
+	// 前方に移動する
 	struct MoveForward
 	{
 		static constexpr TypeID kTypeId = 26;
@@ -686,7 +701,7 @@ namespace Component
 		{
 		}
 	};
-
+	// 旧ゲームの射撃者コンポーネント
 	struct ShooterComponent
 	{
 		static constexpr TypeID kTypeId = 27;
@@ -712,6 +727,8 @@ namespace Component
 		}
 	};
 
+	// 幽霊シェーダーの表示範囲
+	// この範囲内の幽霊はうっすら表示される。
 	struct GhostAreaComponent
 	{
 		static constexpr TypeID kTypeId = 28;
@@ -741,6 +758,8 @@ namespace Component
 		OBB_TRIGGER = 1 << 3,
 		OBB_PushOutLocked = 1 << 4
 	};
+
+	// OBBの当たり判定
 	struct OBBCollider
 	{
 		static constexpr TypeID kTypeId = 29;
@@ -789,6 +808,7 @@ namespace Component
 		TRACK_FIXED_Z = 1 << 2,
 		TRACK_NONTRACK = 1 << 3
 	};
+	// 追従ワープ、一定距離離れると対象の位置にワープする
 	struct TrackingWarp
 	{
 		static constexpr TypeID kTypeId = 30;
@@ -815,6 +835,7 @@ namespace Component
 		}
 	};
 
+	// OBBでぶつかった際の押し出し種類
 	enum InfoColliderType
 	{
 		DEFAULT,
@@ -822,6 +843,8 @@ namespace Component
 		MAX_COLLIDER_TYPE,
 		NONE_INFO
 	};
+
+	// OBBの衝突結果
 	struct HitInfomation
 	{
 		static constexpr TypeID kTypeId = 31;
@@ -870,6 +893,7 @@ namespace Component
 			}
 		};
 
+		// OBBの判定のみの衝突結果
 		struct TriggerResult
 		{
 			// 入ってきたEntity
@@ -895,6 +919,7 @@ namespace Component
 	};
 
 
+	// チャンク切り替え先
 	struct ChunkChange
 	{
 		static constexpr TypeID kTypeId = 32;
@@ -916,6 +941,7 @@ namespace Component
 		}
 	};
 
+	// キー入力によるチャンク切り替え
 	struct KeyChunkChange
 	{
 		static constexpr TypeID kTypeId = 33;
@@ -937,6 +963,7 @@ namespace Component
 		}
 	};
 
+	// 演出の種類
 	enum EffectType
 	{
 		WHITEFADE_UP,
@@ -956,6 +983,7 @@ namespace Component
 		WHITEWAVEEND,
 		EFFECT_NONE,
 	};
+	// エフェクト生成
 	struct CreateEffect
 	{
 		static constexpr TypeID kTypeId = 34;
@@ -996,7 +1024,7 @@ namespace Component
 		}
 	};
 
-
+	// カメラのズーム
 	struct ZoomComponent
 	{
 		static constexpr TypeID kTypeId = 35;
@@ -1025,6 +1053,7 @@ namespace Component
 		ZOOMMOVE_DEFAULT,
 		ZOOMMOVE_ZERORESET
 	};
+	// ズーム度を動かすためのコンポーネント
 	struct ZoomMove
 	{
 		static constexpr TypeID kTypeId = 36;
@@ -1048,6 +1077,7 @@ namespace Component
 		}
 	};
 
+	// キー入力によるエフェクト生成
 	struct EffectKey
 	{
 		static constexpr TypeID kTypeId = 37;
@@ -1071,6 +1101,7 @@ namespace Component
 		}
 	};
 
+	// チャンク変更を遅延させる
 	struct DelayChunkChange
 	{
 		static constexpr TypeID kTypeId = 38;
@@ -1099,6 +1130,7 @@ namespace Component
 		FADE_DOWN,
 	};
 
+	// UIをフェードさせる
 	struct FadeUI
 	{
 		static constexpr TypeID kTypeId = 39;
@@ -1132,6 +1164,7 @@ namespace Component
 	{
 		FADE_CHANGE_FLICKER
 	};
+	// フェード終了時に
 	struct FadeChange
 	{
 		static constexpr TypeID kTypeId = 40;
@@ -1157,6 +1190,7 @@ namespace Component
 		}
 	};
 
+	// 持ち物として保持されるためのコンポーネント
 	struct OwnerComponent
 	{
 		static constexpr TypeID kTypeId = 41;
@@ -1171,6 +1205,7 @@ namespace Component
 		}
 	};
 
+	// 旧ゲームの弾コンポーネント
 	struct BulletComponent
 	{
 		static constexpr TypeID kTypeId = 42;
@@ -1190,6 +1225,7 @@ namespace Component
 		}
 	};
 
+	// カメラ
 	struct Camera
 	{
 		static constexpr TypeID kTypeId = 43;
@@ -1224,6 +1260,8 @@ namespace Component
 		}
 	};
 
+	// カメラの追従点
+	// 一番優先度が高い追従店についていく
 	struct CameraPoint
 	{
 		static constexpr TypeID kTypeId = 44;
@@ -1260,6 +1298,7 @@ namespace Component
 		FOLLOW_POS_LOCALOFFSET = 1 << 3
 	};
 
+	// 座標追従
 	struct FollowPosition
 	{
 		static constexpr TypeID kTypeId = 45;
@@ -1299,6 +1338,7 @@ namespace Component
 		FOLLOW_ROT_FIXED_Z
 	};
 
+	// 角度追従
 	struct FollowRotation
 	{
 		static constexpr TypeID kTypeId = 46;
@@ -1329,6 +1369,7 @@ namespace Component
 		}
 	};
 
+	// レイ
 	struct Ray
 	{
 		static constexpr TypeID kTypeId = 47;
@@ -1353,6 +1394,7 @@ namespace Component
 		}
 	};
 
+	// レイの命中結果
 	struct RayInfomation
 	{
 		static constexpr TypeID kTypeId = 48;
@@ -1379,6 +1421,8 @@ namespace Component
 		}
 	};
 
+	// 生存時間
+	// 0になったら消滅する
 	struct LifeTime
 	{
 		static constexpr TypeID kTypeId = 49;
@@ -1407,6 +1451,7 @@ namespace Component
 		MODEL_DRAW_LOCAL_OFFSET = 1 << 2,
 	};
 
+	// トレイル
 	struct TrailComponent
 	{
 		static constexpr TypeID kTypeId = 50;
@@ -1430,6 +1475,7 @@ namespace Component
 		}
 	};
 
+	// モデル
 	struct ModelKey
 	{
 		static constexpr TypeID kTypeId = 51;
@@ -1459,6 +1505,7 @@ namespace Component
 		}
 	};
 
+	// UI
 	struct UIComponent
 	{
 		static constexpr TypeID kTypeId = 52;
@@ -1492,7 +1539,7 @@ namespace Component
 		}
 	};
 
-	// TODO Json読み込みを更新する
+	// スプライト
 	struct SpriteComponent
 	{
 		static constexpr TypeID kTypeId = 53;
@@ -2828,14 +2875,14 @@ namespace Component
 		}
 	};
 	
-	// 
+	// ガードの基となるステータス
+	// ランタイムデータではなく常時保持する数値
 	struct GuardState
 	{
 		static constexpr TypeID kTypeId = 128;
 		static constexpr const char* kTypeName = "GuardState";
 		static constexpr int kVersion = 1;
 		float guardPower;
-		// !!!New!!!
 		float knockbackRate;
 		GuardState()
 			: guardPower(0.0f)
@@ -3001,7 +3048,8 @@ namespace Component
 		}
 	};
 
-	// FollowPosition等をしている際、追従を付け外ししたくなったりした際にいちいち
+	// FollowPosition等をしている際
+	// 追従を付け外しする際にいちいち
 	struct NullTargetTag
 	{
 		static constexpr TypeID kTypeId = 155;
@@ -3064,6 +3112,8 @@ namespace Component
 		}
 	};
 
+
+	// カメラリグのタグ
 	struct CameraRigTag
 	{
 		static constexpr TypeID kTypeId = 139;
@@ -3075,6 +3125,7 @@ namespace Component
 		}
 	};
 
+	// ロックオン中だった場合カメラリグにつけるコンポーネント
 	struct RigLookOn
 	{
 		static constexpr TypeID kTypeId = 140;
@@ -3086,6 +3137,7 @@ namespace Component
 		}
 	};
 
+	// FollowPositionの挙動をLeap移動させるようにする
 	struct FollowLeap
 	{
 		static constexpr TypeID kTypeId = 141;
@@ -3104,6 +3156,7 @@ namespace Component
 		}
 	};
 
+	// シーン制作等で通常のEntityと制作用Entityを切り分けるためのタグ
 	struct DebugEntityTag
 	{
 		static constexpr TypeID kTypeId = 142;
@@ -3115,6 +3168,7 @@ namespace Component
 		}
 	};
 
+	// 攻撃を読み込んでComponentとして登録するためのキー
 	struct AttackKeyLoad
 	{
 		static constexpr TypeID kTypeId = 143;
@@ -3138,6 +3192,8 @@ namespace Component
 		}
 	};
 
+
+	// フェーズ毎にPrefabを生成するスポナー
 	struct PhaseSpawner
 	{
 		static constexpr TypeID kTypeId = 144;
@@ -3161,6 +3217,7 @@ namespace Component
 		}
 	};
 
+	// Effekseerのエフェクト生成キー
 	struct EfkEffectKey
 	{
 		static constexpr TypeID kTypeId = 145;
@@ -3186,6 +3243,7 @@ namespace Component
 		}
 	};
 
+	// Effekseerのランタイムデータ
 	struct EfkEffectRuntime
 	{
 		static constexpr TypeID kTypeId = 146;
@@ -3208,6 +3266,7 @@ namespace Component
 
 	};
 
+	// 登場アクション
 	struct EntryAction
 	{
 		static constexpr TypeID kTypeId = 147;
@@ -3232,7 +3291,7 @@ namespace Component
 
 	};
 
-
+	// UIの大きさを線形移動させるコンポーネント
 	struct UIScaleLerp
 	{
 		static constexpr TypeID kTypeId = 148;
@@ -3258,6 +3317,7 @@ namespace Component
 		}
 	};
 
+	// UIの座標を線形移動させるコンポーネント
 	struct UIPosLerp
 	{
 		static constexpr TypeID kTypeId = 149;
@@ -3284,6 +3344,7 @@ namespace Component
 
 	};
 
+	// 画面手前から画面奥に落とす演出のUI
 	struct DropUI
 	{
 		static constexpr TypeID kTypeId = 150;
@@ -3624,6 +3685,8 @@ namespace Component
 		{ }
 	};
 
+
+	// キー入力に応じてEntityを削除する
 	struct DeleteOnInput
 	{
 		static constexpr TypeID kTypeId = 166;
@@ -3647,7 +3710,7 @@ namespace Component
 		}
 	};
 
-	// テキストボックスが選択されている際に行うUI演出
+	// テキストボックスの入力待ちカーソル生成情報
 	struct UITextBoxCursor
 	{
 		static constexpr TypeID kTypeId = 167;
@@ -3949,6 +4012,35 @@ namespace Component
 		SectorDecal()
 			: SectorDecal(0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, kInvalidEntity, "")
 		{
+		}
+	};
+
+	// 波のシェーダー
+	struct WaveShader
+	{
+		static constexpr TypeID kTypeId = 178;
+		static constexpr const char* kTypeName = "WaveComponent";
+		static constexpr int kVersion = 0;
+
+		float duration;
+		float power;
+		float2 waveSize;
+		float speed;
+		float2 referencePos;
+
+		WaveShader(float a_duration, float a_power, float2 a_waveSize, float a_speed, float2 a_referencePos)
+			: power(a_power)
+			, waveSize(a_waveSize)
+			, speed(a_speed)
+			, referencePos(a_referencePos)
+		{
+			duration = a_duration;
+		}
+
+		WaveShader()
+			: WaveShader(0.0f, 0.0f, float2(), 0.0f, float2())
+		{
+
 		}
 	};
 };

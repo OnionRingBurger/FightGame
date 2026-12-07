@@ -247,7 +247,6 @@
     <ClInclude Include="include\AI\AttackRangeCheck.h" />
     <ClInclude Include="include\AI\UseBestDamageAttackAction.h" />
     <ClInclude Include="include\DataManager\FontFileLoadCache.h" />
-    <ClInclude Include="include\ECS\System\ControllerInputUISystem.h" />
     <ClInclude Include="include\ECS\Core\EntitySpawnPort.h" />
     <ClInclude Include="include\ECS\Core\PrefabManager.h" />
     <ClInclude Include="include\Game\Core\LoadDataJsonRegistrar.h" />
@@ -370,7 +369,6 @@
     <ClCompile Include="Source\AI\AttackRangeCheck.cpp" />
     <ClCompile Include="Source\AI\UseBestDamageAttackAction.cpp" />
     <ClCompile Include="Source\DataManager\FontFileLoadCache.cpp" />
-    <ClCompile Include="Source\ECS\System\ControllerInputUISystem.cpp" />
     <ClCompile Include="Source\ECS\Core\EntitySpawnPort.cpp" />
     <ClCompile Include="Source\ECS\Core\PrefabManager.cpp" />
     <ClCompile Include="Source\Game\Core\LoadDataJsonRegistrar.cpp" />

@@ -567,7 +567,7 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	// !!!New!!!
 	float impact = pow(1.0f - progress, 1.5f);
 	float angularWeight = lerp(0.8f, 1.0f, 1.0f - abs(angular));
-	float bodyAlpha = lerp(0.5f, 0.9f, impact) * angularWeight;
+	float bodyAlpha = lerp(0.62f, 0.94f, impact) * angularWeight;
 	float sparkleWeight = lerp(0.8f, 1.0f, impact);
 
 	// !!!New!!!
@@ -585,7 +585,7 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	alpha += saturate(blink - 0.70f) * sparkleWeight * 0.28f;
 	alpha = max(alpha, outline * lerp(0.82f, 1.0f, blink));
 	alpha *= lerp(0.95f, 1.0f, vertical);
-	alpha *= lerp(1.0f, 0.6f, progress);
+	alpha *= lerp(1.0f, 0.75f, progress);
 
 	return float4(saturate(color), saturate(alpha));
 })EOT";

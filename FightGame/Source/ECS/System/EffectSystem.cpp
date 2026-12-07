@@ -9,20 +9,22 @@
 
 using namespace Component;
 
+// UIをフェードさせる
 void FadeUISystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<FadeUI>>();
 
 	for (auto it : view)
 	{
-
+		// コンポーネントを取得
 		ComponentHandle<UIComponent> ui = a_chunk.GetComponent<UIComponent>(it);
 		ComponentHandle<FadeUI> fade = a_chunk.GetComponent<FadeUI>(it);
 
+		// 進行度を進める
 		float speed = fade.Look().fadeSpeed;
-
 		fade->progress = std::clamp(fade.Look().progress + speed * a_context.effectStepTime, 0.0f, 1.0f);
 
+		// フェードアップ、ダウンに応じて透明度の補完数値を決定
 		float target = 1.0f;
 		float start = 0.0f;
 
@@ -37,25 +39,30 @@ void FadeUISystem(Chunk& a_chunk, const SystemContext& a_context)
 			target = fade.Look().min;
 		}
 
+		// 進行度に応じて線形補完する
 		ui->alpha = Lerp(start, target, fade.Look().progress);
 
+		// 以下フェード切り替え処理
+		// フェード切り替えがない場合抜ける
 		ComponentHandle<FadeChange> change = a_chunk.GetComponent<FadeChange>(it);
 		if (!change.IsValid())
 		{
 			continue;
 		}
-		if (change.Look().isWait) continue;
 
+		// 切り替え不可や、フェードしきっていない場合切り替えない
+		if (change.Look().isWait) continue;
 		if (fade.Look().progress < 1.0f) continue;
+
+		// フェードしきった後の待機時間を消化
 		if (change.Look().maxCoolTime > change.Look().duration)
 		{
 			float newChangeDuration = change.Look().duration + a_context.effectStepTime;
 			change->duration = std::clamp(newChangeDuration, 0.0f, change.Look().maxCoolTime);
-			DebugConsole::SetDrawPos(20, 26);
-			std::cout << change.Look().duration << std::endl;
 			continue;
 		}
 
+		// 進行度をリセットして切り替える
 		fade->progress = 0.0f;
 		change->duration = 0.0f;
 		switch (change.Look().type)
@@ -69,18 +76,23 @@ void FadeUISystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// エフェクト生成
 void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
+	// キー入力による生成
 	ComponentView keyView = a_chunk.GetView<ComponentTypes<EffectKey>>();
 	for (auto it : keyView)
 	{
+		// キー入力を取得、入力されていなかったら抜ける
 		const ComponentHandle<EffectKey> effectKey = a_chunk.GetComponent<EffectKey>(it);
 		if (!a_context.input.IsRegisterTrigger(effectKey.Look().key)) continue;
 
+		// 入力されたので生成
 		Entity createEffect = a_chunk.CreateNewEntity(
 			CreateEffect(effectKey.Look().type)
 		);
 
+		// 使いまわさない場合はコンポーネントを削除する
 		if (!effectKey.Look().isRecycling)
 		{
 			a_chunk.DeleteChunkEntity(it);
@@ -91,26 +103,28 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 	for (auto it : createView)
 	{
+		// コンポーネントを取得
 		ComponentHandle<CreateEffect> effect = a_chunk.GetComponent<CreateEffect>(it);
-
 		float2 posOffset = effect.Look().posOffset;
 		float angleOffset = effect.Look().angleOffset;
 
+		// 待ち時間だった場合抜ける
 		if (effect.Look().duration < effect.Look().maxWaitTime)
 		{
 			effect->duration += a_context.deltaTime;
 			continue;
 		}
 
+		// 種類に応じてエフェクトを生成
 		switch (effect.Look().type)
 		{
 		case WHITEFADE_UP:
 		{
+			// フェードイン画像を生成速度を分けて2枚重ねて出す
 			Entity whiteFade = a_chunk.CreateNewEntity(
 				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
 				FadeUI(FADE_UP, 0.01f)
 			);
-
 			Entity whiteBack = a_chunk.CreateNewEntity(
 				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
 				FadeUI(FADE_UP, 0.006f)
@@ -121,6 +135,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case WHITEFADE_CLEAR:
 		{
+			// 生成速度を2毎分けてフェードを解除
 			Entity whiteFadeClear = a_chunk.CreateNewEntity(
 				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.03f)
@@ -136,6 +151,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case WHITEMINIFADE_UP:
 		{
+			// 上のフェードの高速版
 			Entity whiteMiniFade = a_chunk.CreateNewEntity(
 				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
 				FadeUI(FADE_UP, 0.02f)
@@ -150,6 +166,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		}
 		case WHITEMINIFADE_CLEAR:
 		{
+			// 上のフェード解除の高速版
 			Entity whiteMiniFadeClear = a_chunk.CreateNewEntity(
 				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.08f)
@@ -166,6 +183,8 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case DARKFADE_UP:
 		{
+			// 上のフェードの暗い版
+			// フェードイン画像を生成速度を分けて2枚重ねて出す
 			Entity darkFadeMini = a_chunk.CreateNewEntity(
 				UIComponent("DarkFadeMini", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
 				FadeUI(FADE_UP, 0.005f)
@@ -180,6 +199,8 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case DARKFADE_CLEAR:
 		{
+			// 上のフェードの暗い版
+			// 生成速度を2毎分けてフェードを解除
 			Entity darkFadeMiniClear = a_chunk.CreateNewEntity(
 				UIComponent("DarkFadeMini", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.02f)
@@ -193,6 +214,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		}
 		case SPEEDLINEFADE:
 		{
+			// 集中線画像を出す
 			Entity speedLine = a_chunk.CreateNewEntity(
 				UIComponent("Speedline", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.05f)
@@ -203,6 +225,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case SHOTFLASH:
 		{
+			// 射撃時の画面フラッシュ
 			Entity shotFlash = a_chunk.CreateNewEntity(
 				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.08f)
@@ -213,6 +236,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case DAMAGE_EFFECT:
 		{
+			// 被弾エフェクト、集中線も出す
 			Entity damageEffect = a_chunk.CreateNewEntity(
 				UIComponent("DamageEffect", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.04f)
@@ -228,6 +252,8 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case DAMAGE_DIRECTION:
 		{
+
+			// 被弾方向を表すエフェクト
 			Entity damageDirEffect = a_chunk.CreateNewEntity(
 				UIComponent("DamageDirectionEffect", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				FadeUI(FADE_DOWN, 0.04f)
@@ -238,6 +264,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case BATTLESTART:
 		{
+			// 戦闘開始演出
 			Entity battleStart = a_chunk.CreateNewEntity(
 				UIComponent("BattleStart", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset, 18.0f),
@@ -252,29 +279,22 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case GAMECLEAR:
 		{
-			/*Entity gameClear = a_chunk.CreateNewEntity(
-				UIComponent("GameEnd", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
-				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset, 40.0f),
-				UIScaleLerp(float2(0.6f * 5.8f, 0.48f * 5.8f), float2(0.6, 0.48f), 40.0f),
-				LifeTime(130.0f),
-				DropUI({ "Assets/Sound/gameclear.mp3", "Assets/Sound/shot.mp3" })
-			);*/
+			// クリア演出
 
-
+			// 半透明の背景
 			Entity gameClearBack = a_chunk.CreateNewEntity(
 				UIComponent("ClearBack", float2(0.0f, 0.0f) + posOffset, float2(4.0f, 4.0f * (SCREEN_WIDTH / SCREEN_HEIGHT)), -10.0f + angleOffset, 0.3f, float2(), float2(7.0f, 7.0f)),
 				UVMove(float2(0.02f, 0.0f)),
 				LifeTime(100.0f)
 			);
-
-
+			
+			// クリア時の上からUIを落とす演出
 			Entity gameClearFream = a_chunk.CreateNewEntity(
 				UIComponent("GameEndFrame", float2(0.0f, 0.2f) + posOffset, float2(1.5f, 1.5f), 0.0f + angleOffset, 1.0f),
 				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset + 0.01f, 25.0f),
 				UIScaleLerp(float2(2.1f * 5.8f, 1.5f * 5.8f), float2(2.1f, 1.5f), 25.0f),
 				LifeTime(100.0f)
 			);
-
 			Entity gameClear = a_chunk.CreateNewEntity(
 				UIComponent("GameEnd", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
 				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset, 25.0f),
@@ -282,10 +302,10 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 				LifeTime(100.0f)
 			);
 
+			// SEを鳴らす
 			Entity clearSE = a_chunk.CreateNewEntity(
 				SoundKey(false, 0.0f, "stageclear")
 			);
-
 			Entity clearSE2 = a_chunk.CreateNewEntity(
 				SoundKey(false, 0.0f, "stageclear2")
 			);
@@ -295,6 +315,8 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case STAGE_CLEAR_MOVIE:
 		{
+
+			// クリア演出
 			Entity stageClear = a_chunk.CreateNewEntity(
 				Name("StageClear"),
 				MOVE_AND_TRANSFORM_COMPONENT(
@@ -313,9 +335,9 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			break;
 		}
 
-		// !!!New!!!
 		case WHITEWAVESTART:
 		{
+			// シーン遷移時の演出の入り
 			float2 startPos = float2(-3.0f, 0.0f) + posOffset;
 			float2 endPos = float2(0.0f, 0.0f) + posOffset;
 
@@ -329,6 +351,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		case WHITEWAVEEND:
 		{
+			// シーン遷移時の演出解除
 			float2 startPos = float2(0.0f, 0.0f) + posOffset;
 			float2 endPos = float2(3.0f, 0.0f) + posOffset;
 
@@ -347,19 +370,25 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		}
 
+
+
+
+		// エフェクト生成後にEntityを削除
 		a_chunk.DeleteChunkEntity(it);
 	}
 
 }
 
+// トレイル
 void TrailSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
+	// 外部のトレイル要素を更新
 	a_context.trailEffect->Update();
 
 	ComponentView view = a_chunk.GetView<ComponentTypes<TrailComponent, Position>>();
-
 	for (auto it : view)
 	{
+		// ラインを追加
 		float3 pos = reinterpret_cast<const float3&>(a_chunk.GetComponent<Position>(it).Look());
 		ComponentHandle<TrailComponent> trailHandle = a_chunk.GetComponent<TrailComponent>(it);
 
@@ -381,11 +410,13 @@ void UIMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// UVを動かす
 void UVMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<UIComponent, UVMove>>();
 	for (auto it : view)
 	{
+		// 移動方向にUVを動かす
 		const ComponentHandle<UVMove> uvMove = a_chunk.GetComponent<UVMove>(it);
 		ComponentHandle<UIComponent> ui = a_chunk.GetComponent<UIComponent>(it);
 
@@ -393,6 +424,7 @@ void UVMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// HPゲージ更新
 void HPGaugeSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<UIComponent, HPGaugeUI>>();
@@ -421,7 +453,6 @@ void HPGaugeSystem(Chunk& a_chunk, const SystemContext& a_context)
 		ui->uiPos.x = gauge.Look().gaugePos.x - gauge.Look().gaugeScale.x * (1 - hpRatio) / 2;
 	}
 }
-
 
 void SpriteAnimationSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
@@ -492,12 +523,13 @@ void SpawnEfkEffectAreaSystem(Chunk& a_chunk, const SystemContext& a_context)
 			continue;
 		}
 
-		// 自身座標から見たの範囲内にランダムにエフェクトを生成
+		// エフェクトがない場合抜ける
 		if (area.Look().spawnEffectKeys.empty())
 		{
 			continue;
 		}
 
+		// 自身座標から見たの範囲内にランダムに生成位置を決定
 		ComponentHandle<Position> pos = a_chunk.GetComponent<Position>(it);
 		const float u1 = (float)(std::rand() % 10001) / 10000.0f;
 		const float u2 = (float)(std::rand() % 10001) / 10000.0f;
@@ -508,18 +540,23 @@ void SpawnEfkEffectAreaSystem(Chunk& a_chunk, const SystemContext& a_context)
 		const float offsetX = r * sinf(phi) * cosf(theta);
 		const float offsetY = r * cosf(phi);
 		const float offsetZ = r * sinf(phi) * sinf(theta);
-		const int effectKeyIndex = std::rand() % static_cast<int>(area.Look().spawnEffectKeys.size());
 		
 		const float3 spawnPos(
 			pos.Look().x + offsetX,
 			pos.Look().y + offsetY,
 			pos.Look().z + offsetZ
 		);
+
+		// 生成するエフェクトをランダムに決定
+		const int effectKeyIndex = std::rand() % static_cast<int>(area.Look().spawnEffectKeys.size());
+
+		// 生成
 		a_chunk.CreateNewEntity(
 			TRANSFORM_COMPONENT(spawnPos, float3(), float3(1.0f, 1.0f, 1.0f)),
 			EfkEffectKey(area.Look().spawnEffectKeys[effectKeyIndex], false)
 		);
 
+		// 音がある場合ランダムに流す
 		if (!area.Look().spawnSoundKeys.empty())
 		{
 			const int soundKeyIndex = std::rand() % static_cast<int>(area.Look().spawnSoundKeys.size());
@@ -527,17 +564,20 @@ void SpawnEfkEffectAreaSystem(Chunk& a_chunk, const SystemContext& a_context)
 			PlaySound(LoadSound(key.c_str()));
 		}
 
+		// 生成頻度をリセット、加速
 		area->currentDuration = 0.0f;
 		area->spawnInteval /= area.Look().spawnSpeedupRate;
 	}
 }
 
+// Effekseerのエフェクト生成
 void SpawnEfkEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<EfkEffectKey, Position>, ComponentTypes<EfkEffectRuntime>>();
 
 	for (auto it : view)
 	{
+		// 待機時間を処理
 		ComponentHandle<EfkEffectKey> key = a_chunk.GetComponent<EfkEffectKey>(it);
 		if (key.Look().waitTime > 0.0f)
 		{
@@ -546,26 +586,32 @@ void SpawnEfkEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			continue;
 		}
 
-		ComponentHandle<Position> pos = a_chunk.GetComponent<Position>(it);
+		// エフェクトの基を取得
 		Effekseer::EffectRef ref;
-
 		if (!a_context.effectCache.TryGetEffect(key.Look().handleId, ref)) continue;
 
+		// ループしない場合このコンポーネントを削除する
 		if(!key.Look().isLoop) a_chunk.DeleteChunkComponent(it, EfkEffectKey::kTypeId);
+
+		// 生成
+		ComponentHandle<Position> pos = a_chunk.GetComponent<Position>(it);
 		a_chunk.AddComponent(it, EfkEffectRuntime(GetEffectManager()->Play(ref, pos.Look().x, pos.Look().y, pos.Look().z), key.Look().isLoop));
 	}
 }
 
+// エフェクシアのエフェクト更新
 void UpdateEfkEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<EfkEffectRuntime, Position>>();
 	
 	for (auto it : view)
 	{
+		// エフェクトを取得
 		ComponentHandle<EfkEffectRuntime> runtime = a_chunk.GetComponent<EfkEffectRuntime>(it);
 		const ComponentHandle<Position> pos = a_chunk.GetComponent<Position>(it);
 		const ComponentHandle<Rotation> rot = a_chunk.GetComponent<Rotation>(it);
 
+		// 終了していた場合削除する
 		if (!GetEffectManager()->Exists(runtime.Look().handle))
 		{
 			if (runtime.Look().isLoop) a_chunk.DeleteChunkComponent(it, EfkEffectRuntime::kTypeId);
@@ -573,14 +619,13 @@ void UpdateEfkEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			continue;
 		}
 
-
+		// 座標や回転、時間を更新
 		GetEffectManager()->SetLocation(runtime.Look().handle, pos.Look().x, pos.Look().y, pos.Look().z);
 		GetEffectManager()->SetRotation(runtime.Look().handle, rot.Look().pitch * RAD, rot.Look().yaw * RAD, rot.Look().roll * RAD);
 		GetEffectManager()->UpdateHandle(runtime.Look().handle, a_context.deltaTime / 4);
 	}
-	static int time = 0;
-	time++;
 
+	// マネージャーも更新
 	Effekseer::Manager::UpdateParameter updateParameter;
 	GetEffectManager()->Update(updateParameter);
 }
@@ -654,22 +699,26 @@ void UIShakeSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// UIのふわふわ移動
 void UIRailFlySystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<UIComponent, UIRailFly>>();
 
 	for (auto it : view)
 	{
+		// コンポーネントを取得
 		ComponentHandle<UIRailFly> fly = a_chunk.GetComponent<UIRailFly>(it);
 		ComponentHandle<UIComponent> ui = a_chunk.GetComponent<UIComponent>(it);
 
+		// 進行度を更新し、進行度に応じてふわふわする
 		fly->flyProgress += a_context.effectStepTime * fly.Look().flySpeed;
-
 		ui->uiPos.x = fly.Look().basePos.x;
 		ui->uiPos.y = fly.Look().basePos.y + std::sinf(fly.Look().flyProgress) * fly.Look().flyPow;
 	}
 }
 
+
+// UIの線形補完
 void UILerpSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView posView = a_chunk.GetView<ComponentTypes<UIComponent, UIPosLerp>>();
@@ -710,69 +759,78 @@ void UILerpSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// ステージ開始演出専用の挙動
 void StartUISystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<DropUI>>();
 
 	for (auto it : view)
 	{
+		// Uiの落下演出待ち
 		ComponentHandle<UIPosLerp> posLerp = a_chunk.GetComponent<UIPosLerp>(it);
 		if (!posLerp.IsValid() || posLerp.Look().progress < 1.0f) continue;
 		ComponentHandle<UIScaleLerp> scaleLerp = a_chunk.GetComponent<UIScaleLerp>(it);
 		if (!scaleLerp.IsValid() || scaleLerp.Look().progress < 1.0f) continue;
 		
+		// 落下終了後該当コンポーネントを削除
 		a_chunk.DeleteChunkComponent(it, UIPosLerp::kTypeId);
 		a_chunk.DeleteChunkComponent(it, UIScaleLerp::kTypeId);
 
+		// フェードで消える
 		ComponentHandle<DropUI> drop = a_chunk.GetComponent<DropUI>(it);
 		a_chunk.AddComponent(it, Component::FadeUI(FADE_DOWN, 0.02f));
+		// 音が設定する場合鳴らす
 		for (auto soundKey : drop.Look().playSounds)
 		{
 			PlaySound(LoadSound(soundKey.c_str()));
-		}
-
-		
+		}	
 	}
 
 }
 
-
+// 音をコンポーネントを介して鳴らす
 void SoundSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<SoundKey>>();
 	for (auto it : view)
 	{
+		// コンポーネントを取得
 		ComponentHandle<SoundKey> sound = a_chunk.GetComponent<SoundKey>(it);
-		std::string key = kSoundAssetPath + sound.Look().soundKey + ".mp3";
-
 		if (!sound.IsValid()) continue;
+
+		// 待機中だった場合抜ける
 		if(sound.Look().waitTime > 0.0f)
 		{
 			sound->waitTime -= a_context.deltaTime;
 			continue;
 		}
 
+		// 音を再生
+		std::string key = kSoundAssetPath + sound.Look().soundKey + ".mp3";
 		PlaySound(LoadSound(key.c_str(), sound.Look().isLoop));
 		a_chunk.DeleteChunkEntity(it);
 	}
 }
 
-// !!!New!!!
+
+// テキストボックスの選択可能表記カーソル管理
 void UITextBoxCursorSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<UITextBoxCursor, DeleteOnInput>>();
 
 	for (auto it : view)
 	{
+		// 入力によるテキスト削除が待機中だった場合カーソルを表示しない
 		const ComponentHandle<DeleteOnInput> deleteOnInput = a_chunk.GetComponent<DeleteOnInput>(it);
-
 		if (deleteOnInput.Look().elapsedTime + a_context.deltaTime < deleteOnInput.Look().maxWaitTime)
 		{
 			continue;
 		}
 
+		// 生成するカーソル情報を取得
 		const ComponentHandle<UITextBoxCursor> cursor = a_chunk.GetComponent<UITextBoxCursor>(it);
 
+		// 情報に応じて作成
 		a_chunk.AddComponent(it, UIComponent(
 			cursor.Look().uiKey,
 			cursor.Look().uiPos,
@@ -787,16 +845,19 @@ void UITextBoxCursorSystem(Chunk& a_chunk, const SystemContext& a_context)
 		));
 		a_chunk.AddComponent(it, FadeChange(FADE_CHANGE_FLICKER));
 
+		// 入力可能になった事を伝える音を鳴らす
 		if (!cursor.Look().soundKey.empty())
 		{
 			std::string soundPath = kSoundAssetPath + cursor.Look().soundKey + ".mp3";
 			PlaySound(LoadSound(soundPath.c_str()));
 		}
 
+		// 生成情報は削除する
 		a_chunk.DeleteChunkComponent(it, UITextBoxCursor::kTypeId);
 	}
 }
 
+// チュートリアルのテキスト生成
 void CreateTutorialTextSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView createView = a_chunk.GetView<ComponentTypes<CreateTutorialWindow>>();
@@ -846,6 +907,7 @@ void CreateTutorialTextSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 }
 
+// 入力方向にターゲットがあるならtrue
 bool IsTargetInInputDirection(int a_direction, float a_currentPos, float a_bestPos, float a_targetPos)
 {
 	if (a_direction == 0) return true;
@@ -861,8 +923,7 @@ bool IsTargetInInputDirection(int a_direction, float a_currentPos, float a_bestP
 // 毎回View作るとちょっと重いだろうから引数で受け取る
 Entity GetNextTarget(Entity a_target, Chunk& a_chunk, ComponentView a_cursorView ,float2 a_direction)
 {
-	Entity bestEntity = a_target;
-	ComponentHandle<SelectBox> currentBox = a_chunk.GetComponent<SelectBox>(a_target);
+	// 入力方法を確定
 	if (std::abs(a_direction.x) < 0.3f)
 	{
 		a_direction.x = 0.0f;
@@ -871,10 +932,14 @@ Entity GetNextTarget(Entity a_target, Chunk& a_chunk, ComponentView a_cursorView
 	{
 		a_direction.y = 0.0f;
 	}
-
-
 	int2 signDirection(Sign(a_direction.x), Sign(a_direction.y));
 
+
+	// 現状選択されている選択ボックスを取得
+	Entity bestEntity = a_target;
+	ComponentHandle<SelectBox> currentBox = a_chunk.GetComponent<SelectBox>(a_target);
+
+	// 入力方法から最適なボックスを取得
 	float2 bestPos(100000.0f * signDirection.x, 100000.0f * signDirection.y);
 	for (auto it : a_cursorView)
 	{
@@ -904,7 +969,8 @@ void PlayCursor(Entity a_target, Chunk& a_chunk, SystemResponse& a_response, AIM
 {
 	// 選択先の選択時機能を取得する
 	ComponentHandle<SelectPlayCommand> command = a_chunk.GetComponent<SelectPlayCommand>(a_target);
-	// !!!New!!!
+
+	// ステージ番号を決定する
 	if (command.Look().flag & SELECT_SETSTAGE)
 	{
 		GameSystemResponse& gameResponse = dynamic_cast<GameSystemResponse&>(a_response);
@@ -926,7 +992,6 @@ void PlayCursor(Entity a_target, Chunk& a_chunk, SystemResponse& a_response, AIM
 			CreateEffect(command.Look().effectType)
 		);
 	}
-
 
 	// 音を鳴らす
 	if(command.Look().flag & SELECT_PLAYSOUND)
@@ -959,25 +1024,22 @@ void PlayCursor(Entity a_target, Chunk& a_chunk, SystemResponse& a_response, AIM
 	}
 }
 
+// カーソル選択
 void CursorSelectSystem(Chunk& a_chunk, const SystemContext& a_context, SystemResponse& a_response, AIManager& a_aiManager, ComponentsSerialize& a_serialize)
 {
 	ComponentView cursorView = a_chunk.GetView<ComponentTypes<SelectCursor>>();
 	ComponentView targetView = a_chunk.GetView<ComponentTypes<SelectBox>>();
 
-
+	// 入力を取得、コントローラーの左スティックを優先
 	bool isUseleft = a_context.input.GetLeftAxis().magnitube >= a_context.input.GetKeyAxis().magnitube;
 	const Axis& leftAxis = isUseleft
 		? a_context.input.GetLeftAxis()
 		: a_context.input.GetKeyAxis();
-
-	if (isUseleft)
-	{
-		DebugConsole::SetDrawPos(15, 22);
-		std::cout << "left!!" << std::endl;
-	}
-
-	bool isPlay = a_context.input.IsRegisterTrigger("Select");
 	float2 direction = float2(leftAxis.x, leftAxis.y);
+
+	// 決定ボタンが押されているか
+	bool isPlay = a_context.input.IsRegisterTrigger("Select");
+	
 
 	for (auto cursorIt : cursorView)
 	{
@@ -1011,12 +1073,14 @@ void CursorSelectSystem(Chunk& a_chunk, const SystemContext& a_context, SystemRe
 			}
 		}
 
+		// 決定ボタン処理
 		if (isPlay) PlayCursor(cursor.Look().selectEntity, a_chunk, a_response, a_aiManager, a_serialize);
 	}
 
 
 }
 
+// 描画用デカールを更新
 void DecalDrawSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<SectorDecal>>();
@@ -1040,5 +1104,65 @@ void DecalDrawSystem(Chunk& a_chunk, const SystemContext& a_context)
 		// 残存時間を計算
 		decal->remainingDrawTime -= a_context.deltaTime;
 		decal->remainingDrawTime = std::clamp(decal.Look().remainingDrawTime, 0.0f, decal.Look().maxDrawTime);
+	}
+}
+
+
+// 入力がコントローラーかキーボードかに応じてUIを変える
+void ControllerInputUISystem(Chunk& a_chunk, const SystemContext& a_context)
+{
+	ComponentView view = a_chunk.GetView<ComponentTypes<ControllerInputUIReplace, UIComponent>>();
+
+	// 入力を取得する
+	const bool isConnected = a_context.input.IsUseController();
+
+	for (auto it : view)
+	{
+		ComponentHandle<ControllerInputUIReplace> replaceUI = a_chunk.GetComponent<ControllerInputUIReplace>(it);
+		if (!replaceUI.IsValid()) continue;
+
+		ComponentHandle<UIComponent> ui = a_chunk.GetComponent<UIComponent>(it);
+		if (!ui.IsValid()) continue;
+
+		// 大きさとテクスチャを取得
+		const std::string& targetKey = isConnected
+			? replaceUI.Look().controllerUIKey
+			: replaceUI.Look().keyboardUIKey;
+
+		const float2& targetScale = isConnected
+			? replaceUI.Look().controllerUIScale
+			: replaceUI.Look().keyboardUIScale;
+
+		// データが適切じゃなかった場合抜ける
+		const bool hasTargetKey = !targetKey.empty();
+		const bool hasTargetScale = targetScale.x != 0.0f || targetScale.y != 0.0f;
+		if (!hasTargetKey && !hasTargetScale) continue;
+
+		// 既に切り替えていたら変更しない
+		const bool keyChanged = hasTargetKey && ui.Look().key != targetKey;
+		const bool scaleChanged = hasTargetScale
+			&& (ui.Look().uiScale.x != targetScale.x || ui.Look().uiScale.y != targetScale.y);
+		if (!keyChanged && !scaleChanged) continue;
+
+		// 変更
+		if (keyChanged)
+		{
+			ui->key = targetKey;
+		}
+		if (scaleChanged)
+		{
+			ui->uiScale = targetScale;
+		}
+	}
+}
+
+void UpdateWaveSystem(Chunk& a_chunk, const SystemContext& a_context)
+{
+	ComponentView view = a_chunk.GetView<ComponentTypes<WaveShader>>();
+
+	for (auto it : view)
+	{
+		ComponentHandle<WaveShader> wave = a_chunk.GetComponent<WaveShader>(it);
+		wave->duration += a_context.deltaTime / 60.0f;
 	}
 }

@@ -165,7 +165,9 @@ void Geometory::RegisterSector(std::string key, float minLength, float maxLength
 	int sectorIndexCount = outsideVertexCount - 1 + insideVertexCount - 1;
 	int flontIndexCount = (outsideVertexCount - 1) * 2;
 	int backIndexCount = (insideVertexCount - 1) * 2;
-	int sideIndexCount = 2 * 2;
+	// ‘¤–Ê‚Í360‹‚¾‚Á‚½ê‡ì‚ç‚È‚¢
+	const bool skipSideWalls = (angle >= 359.0f);
+	int sideIndexCount = skipSideWalls ? 0 : (2 * 2);
 	int indexCount = sectorIndexCount * 2 + flontIndexCount + backIndexCount + sideIndexCount;
 	int* indexes = new int[indexCount * 3];
 	// î‚ğ‘ã“ü
@@ -267,6 +269,7 @@ void Geometory::RegisterSector(std::string key, float minLength, float maxLength
 	indexProgress += backIndexCount * 3;
 
 	// î‚Ì¶‰E‚ğ‘ã“ü
+	if (!skipSideWalls)
 	{
 		const int ot = outerTopBase;
 		const int ob = outerBottomBase;

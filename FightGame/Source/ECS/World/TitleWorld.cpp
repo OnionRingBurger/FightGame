@@ -170,7 +170,7 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 			float3(kDebugWorldSize.x * 10.0f, 180.0, 1.0f)
 		),
 		ModelKey("Floor"),
-		AlphaBlendComponent("White", "Blue")
+		AlphaBlendComponent("Sky", "Blue")
 	);
 
 	// ââèoópèdóÕ

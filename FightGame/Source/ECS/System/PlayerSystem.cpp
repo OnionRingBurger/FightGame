@@ -7,33 +7,38 @@
 
 using namespace Component;
 
-
+// プレイヤー死亡時の機能
 void PlayerDeadSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResponse& a_response)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<PlayerTag, DeadState>>();
 	for (auto it : view)
 	{
+		// コンポーネントを取得し、死亡確認
 		ComponentHandle<DeadState> dead = a_chunk.GetComponent<DeadState>(it);
-		if (!dead.Look().isDead) continue;
+		if (!dead.Look().isDead) continue; // 死んでいなかったら抜ける
 
+		// 制御を削除
 		a_chunk.DeleteChunkComponent(it, PlayerTag::kTypeId);
 		a_chunk.DeleteChunkComponent(it, InputMove::kTypeId);
+
+		// 消滅までの制限時間とエフェクトを追加
 		a_chunk.AddComponent(it, LifeTime(2.5f));
 		a_chunk.AddComponent(it, LifeTimeEndEffect(false, "", true, kBossDeadBrokenEffectKey));
 
 
-
+		// 振動させる
 		float3 shakePower = float3(0.03f, 0.03f, 0.03f);
 		float3 shakeAmp = float3(2.5f, 2.5f, 2.5f);
 		float shakeTime = 300.0f;
 		
 		AddShakeEffect(a_chunk, it, shakePower, shakeAmp, shakeTime, 1.0f);
 
-
+		// 死亡時の音を流す
 		PlaySound(LoadSound("Assets/Sound/dead.mp3"));
 		PlaySound(LoadSound("Assets/Sound/dead2.mp3"));
 		PlaySound(LoadSound("Assets/Sound/enemydead.mp3"));
 
+		// ヒットストップを流す
 		a_response.AddStopTime(60.0f, 60.0f, 0.00f);
 
 
@@ -42,15 +47,17 @@ void PlayerDeadSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemRes
 }
 
 
-
+// プレイヤーのジャンプ機能
 void PlayerJumpSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<MoveInputResult, ActionMask, JumpPower>>();
 
 	for (auto it : view)
 	{
+		// ステートを確認し、アクション可能な場合のみ処理を行う
 		if (!IsActionAllowed(a_chunk, it, ActionFlag_Jump)) continue;
 
+		// TODO 本当にこのチェックの方法正しい？
 		const ComponentHandle<JumpAction> jump = a_chunk.GetComponent<JumpAction>(it);
 		if (jump.IsValid()) continue;
 
@@ -63,6 +70,7 @@ void PlayerJumpSystem(Chunk& a_chunk, const SystemContext& a_context)
 		const ComponentHandle<JumpPower> jumpPower = a_chunk.GetComponent<JumpPower>(it);
 		a_chunk.AddComponent(it, JumpAction());
 
+		// ジャンプの速度を追加する
 		ComponentHandle<Velocity> velocity = a_chunk.GetComponent<Velocity>(it);
 		if (!velocity.IsValid())
 		{
@@ -73,6 +81,7 @@ void PlayerJumpSystem(Chunk& a_chunk, const SystemContext& a_context)
 		velocity->y = jumpPower.Look().initialVelocity.y;
 		velocity->z = jumpPower.Look().initialVelocity.z;
 
+		// ジャンプ音を流す
 		std::string path = kSoundAssetPath;
 		path += "jump.mp3";
 
@@ -82,10 +91,12 @@ void PlayerJumpSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
+// プレイヤーの回復
 void PlayerHealSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<PlayerHeal>>();
 
+	// HPを取得
 	Entity player = GetPlayer(a_chunk, float3());
 	ComponentHandle<HitPoint> hp = a_chunk.GetComponent<HitPoint>(player);
 

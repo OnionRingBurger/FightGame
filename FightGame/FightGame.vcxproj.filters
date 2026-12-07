@@ -107,7 +107,7 @@
       <UniqueIdentifier>{E8134AB2-78D6-4E38-BBF8-DD481A60CC32}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
-<ItemGroup>
+  <ItemGroup>
     <ClInclude Include="include\Drawer\DirectX.h">
       <Filter>ヘッダー ファイル\Drawer</Filter>
     </ClInclude>
@@ -449,9 +449,6 @@
     </ClInclude>
     <ClInclude Include="include\DataManager\FontFileLoadCache.h">
       <Filter>ヘッダー ファイル\DataManager</Filter>
-    </ClInclude>
-    <ClInclude Include="include\ECS\System\ControllerInputUISystem.h">
-      <Filter>ヘッダー ファイル\ECS\System</Filter>
     </ClInclude>
     <ClInclude Include="include\ECS\Core\EntitySpawnPort.h">
       <Filter>ヘッダー ファイル\ECS\Core</Filter>
@@ -814,9 +811,6 @@
     </ClCompile>
     <ClCompile Include="Source\DataManager\FontFileLoadCache.cpp">
       <Filter>ソース ファイル\DataManager</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\ECS\System\ControllerInputUISystem.cpp">
-      <Filter>ソース ファイル\ECS\System</Filter>
     </ClCompile>
     <ClCompile Include="Source\ECS\Core\EntitySpawnPort.cpp">
       <Filter>ソース ファイル\ECS\Core</Filter>

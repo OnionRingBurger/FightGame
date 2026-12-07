@@ -2,7 +2,12 @@
   "models": [
     { "key": "Box", "scale": 1.0 },
     { "key": "Ball", "scale": 1.0 },
-    { "key": "Floor", "scale":  1.0 }
+    { "key": "Floor", "scale":  1.0 },
+    { "key": "Enemy", "scale": 0.15 },
+    { "key": "Player", "scale":  1.8},    
+    { "key": "Sea", "scale":  1.0 }
+
+
   ],
   "textures": [
     "TitleLogo",
@@ -83,7 +88,10 @@
     "MouseMove",
     "TargetUI",
     "ufo",
-    "Decal"
+    "Decal",
+    "Sky",
+    "Texture_Ufo",
+    "UFO low-poly_Texture"
   ],
   "effects": [
     { "key": "Freeze.efk", "magnificent": 1.0 },

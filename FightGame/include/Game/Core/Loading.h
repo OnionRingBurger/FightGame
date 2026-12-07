@@ -348,7 +348,7 @@ struct LoadDatas
 	std::vector<JsonPrefabLoadData> jsonPrefab;
 };
 
-// !!!New!!!
+// “Ç‚İ‚İƒpƒX
 struct LoadManifestPaths
 {
 	std::string path;

@@ -42,3 +42,7 @@ void UITextBoxCursorSystem(Chunk& a_chunk, const SystemContext& a_context);
 void CursorSelectSystem(Chunk& a_chunk, const SystemContext& a_context, SystemResponse& a_response, AIManager& a_aiManager, ComponentsSerialize& a_serialize);
 
 void DecalDrawSystem(Chunk& a_chunk, const SystemContext& a_context);
+
+void ControllerInputUISystem(Chunk& a_chunk, const SystemContext& a_context);
+
+void UpdateWaveSystem(Chunk& a_chunk, const SystemContext& a_context);

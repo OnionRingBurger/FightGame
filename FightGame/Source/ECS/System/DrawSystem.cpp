@@ -11,7 +11,7 @@ using namespace Component;
 
 void OBBDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView cameraView);
 void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView cameraView);
-bool BuildLightShadowMatrices(const ComponentHandle<Light>& a_light, const float3& a_focus, DirectX::XMFLOAT4X4& outView, DirectX::XMFLOAT4X4& outProj);
+bool LightShadowWrite(Chunk& a_chunk, const SystemContext& a_context, DrawResources& a_drawResources, ComponentView entityView);
 void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentView entityView, DrawResources& a_drawResources, const ComponentHandle<Light>& a_light, const DirectX::XMFLOAT4X4& a_lightView, const DirectX::XMFLOAT4X4& a_lightProj);
 void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView cameraView, ComponentView entityView, ShadowMap* a_shadowMap);
 void SpriteDraw(Chunk& a_chunk, const SystemContext& a_context);
@@ -19,18 +19,56 @@ void PolylineDraw(Chunk& a_chunk, const SystemContext& a_context);
 void UIDraw(Chunk& a_chunk, const SystemContext& a_context);
 void EffectDraw(Chunk& a_chunk, const SystemContext& a_context);
 
+
+
+// ヘルパー
+ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk);
+
+ShaderList::PSKind SetPixelShader(Entity a_entity, Chunk& a_chunk, bool shadowMapReady);
+
+bool IsAlphaShader(ShaderList::PSKind kind);
+
+
+
 DirectX::XMMATRIX CreateBillBoardMatrix(const float3& cameraPos, const float3& lookPos, const float3& upVector);
 
 void DrawSystem(Chunk& a_chunk, const SystemContext& a_context, DrawResources& a_drawResources)
 {
-
+	// 関数内部で使うためのViewを作成
+	ComponentView entityView = a_chunk.GetView<ComponentTypes<ModelKey, Position, Rotation, Scale>>();
+	ComponentView cameraView = a_chunk.GetView<ComponentTypes<Position, Camera>>();
 	ComponentView oBBCameraView = a_chunk.GetView<ComponentTypes<Position, Camera>>();
 	OBBDraw(a_chunk, a_context, oBBCameraView);
 
-	ComponentView entityView = a_chunk.GetView<ComponentTypes<ModelKey, Position, Rotation, Scale>>();
-	ComponentView cameraView = a_chunk.GetView<ComponentTypes<Position, Camera>>();
-	// ライトの行列を渡す
+
+	// シャドウマップ書き込み
+	LightShadowWrite(a_chunk, a_context, a_drawResources, entityView);
+
+
+	// オブジェクト描画
+	CameraDraw(a_chunk, a_context, cameraView, entityView, a_drawResources.GetShadowMap());
+	// 扇描画
+	SectorDraw(a_chunk, a_context, oBBCameraView);
+	// スプライト描画
+	SpriteDraw(a_chunk, a_context);
+	// Effekseer描画
+	EffectDraw(a_chunk, a_context);
+
+	// ポリライン描画
+	// PolylineDraw(a_chunk, a_context);
+
+	// UI描画
+	UIDraw(a_chunk, a_context);
+
+
+}
+
+
+bool LightShadowWrite(Chunk& a_chunk, const SystemContext& a_context, DrawResources& a_drawResources, ComponentView entityView)
+{
+	// ライトを取得
 	ComponentView lightView = a_chunk.GetView<ComponentTypes<Light>>();
+
 	ComponentHandle<Light> light;
 	float3 lightFocus(0.0f, 0.0f, 0.0f);
 	auto lightIt = lightView.begin();
@@ -56,42 +94,18 @@ void DrawSystem(Chunk& a_chunk, const SystemContext& a_context, DrawResources& a
 	DirectX::XMFLOAT4X4 lightMatProj;
 	DirectX::XMStoreFloat4x4(&lightMatView, DirectX::XMMatrixIdentity());
 	DirectX::XMStoreFloat4x4(&lightMatProj, DirectX::XMMatrixIdentity());
-	const bool hasLightMatrices = BuildLightShadowMatrices(light, lightFocus, lightMatView, lightMatProj);
-	// 作成出来ていたら描画
-	if (hasLightMatrices)
-	{
-		ShadowMapWrite(a_chunk, a_context, entityView, a_drawResources, light, lightMatView, lightMatProj);
-		ShaderList::SetShadow(&lightMatView, &lightMatProj, kShadowBias, 1.0f / static_cast<float>(kShadowMapSize));
-	}
-	SetSamplerState(SAMPLER_COMPARISON_SHADOW, 1);
-	CameraDraw(a_chunk, a_context, cameraView, entityView, a_drawResources.GetShadowMap());
-	
-	SectorDraw(a_chunk, a_context, oBBCameraView);
-
-	SpriteDraw(a_chunk, a_context);
-
-	EffectDraw(a_chunk, a_context);
-
-	//// PolylineDraw(a_chunk, a_context);
-
-	UIDraw(a_chunk, a_context);
 
 
-}
-
-
-bool BuildLightShadowMatrices(const ComponentHandle<Light>& a_light, const float3& a_focus, DirectX::XMFLOAT4X4& outView, DirectX::XMFLOAT4X4& outProj)
-{
-	if (!a_light.IsValid() || !a_light.Look().castShadow)
+	if (!light.IsValid() || !light.Look().castShadow)
 	{
 		return false;
 	}
 
-	const float3& lightDirSrc = a_light.Look().direction;
+	const float3& lightDirSrc = light.Look().direction;
 	DirectX::XMVECTOR lightDir = DirectX::XMVector3Normalize(
 		DirectX::XMVectorSet(lightDirSrc.x, lightDirSrc.y, lightDirSrc.z, 0.0f));
 	// !!!New!!!
-	DirectX::XMVECTOR focus = DirectX::XMVectorSet(a_focus.x, a_focus.y, a_focus.z, 0.0f);
+	DirectX::XMVECTOR focus = DirectX::XMVectorSet(lightFocus.x, lightFocus.y, lightFocus.z, 0.0f);
 	DirectX::XMVECTOR eye = DirectX::XMVectorSubtract(
 		focus, DirectX::XMVectorScale(lightDir, kShadowLightDistance));
 	DirectX::XMVECTOR up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
@@ -107,11 +121,19 @@ bool BuildLightShadowMatrices(const ComponentHandle<Light>& a_light, const float
 	DirectX::XMStoreFloat3(&eyeF, eye);
 	DirectX::XMStoreFloat3(&focusF, focus);
 	DirectX::XMStoreFloat3(&upF, up);
-	DrawMatrix::CreateViewMatrix(outView, float3{ eyeF.x, eyeF.y, eyeF.z }, float3{ focusF.x, focusF.y, focusF.z }, float3{ upF.x, upF.y, upF.z });
+
+	DrawMatrix::CreateViewMatrix(lightMatView, float3{ eyeF.x, eyeF.y, eyeF.z }, float3{ focusF.x, focusF.y, focusF.z }, float3{ upF.x, upF.y, upF.z });
 
 	DirectX::XMMATRIX proj = DirectX::XMMatrixOrthographicLH(kShadowOrthoSize, kShadowOrthoSize, kShadowNearZ, kShadowFarZ);
 	proj = DirectX::XMMatrixTranspose(proj);
-	DirectX::XMStoreFloat4x4(&outProj, proj);
+	DirectX::XMStoreFloat4x4(&lightMatProj, proj);
+
+
+	// 作成出来ていたら描画
+	ShadowMapWrite(a_chunk, a_context, entityView, a_drawResources, light, lightMatView, lightMatProj);
+	ShaderList::SetShadow(&lightMatView, &lightMatProj, kShadowBias, 1.0f / static_cast<float>(kShadowMapSize));
+	
+
 	return true;
 }
 
@@ -179,7 +201,9 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 			wvp[0], floatPos, floatScale, floatRot, true,
 			key.Look().offset, useLocalOffset);
 
-		ShaderList::VSKind vsKind = key.Look().useAnime ? ShaderList::VS_ANIME : ShaderList::VS_WORLD;
+
+		ShaderList::VSKind vsKind = SetVertexShader(it, a_chunk);
+
 		ShaderList::SetWVP(wvp);
 		VertexShader* vs = ShaderList::GetVS(vsKind);
 		if (!vs)
@@ -188,6 +212,8 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 		}
 		vs->Bind();
 		GetContext()->PSSetShader(nullptr, nullptr, 0);
+
+
 
 		for (unsigned int i = 0; i < itModel->GetMeshNum(); ++i)
 		{
@@ -220,6 +246,8 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 
 void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView cameraView, ComponentView entityView, ShadowMap* a_shadowMap)
 {
+	SetSamplerState(SAMPLER_COMPARISON_SHADOW, 1);
+
 	DirectX::XMFLOAT4X4 wvp[3];
 	ComponentHandle<Camera> useCamera;
 	ComponentHandle<Position> cameraPosition;
@@ -244,31 +272,25 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		}
 	}
 
+	// !!!New!!!
 	ShaderList::SectorDecalGPU decalGPU[kMaxSectorDecals];
-	// 登録用のキー配列
 	std::unordered_map<std::string, int> decalTextureKeyMap;
 
-
-	// 予めテクスチャを登録
 	int textureCount = 0;
 	ComponentView decalView = a_chunk.GetView<ComponentTypes<Position, Rotation, SectorDecal>>();
-	for(auto it : decalView)
+	for (auto it : decalView)
 	{
-		// テクスチャキーを取得
 		ComponentHandle<SectorDecal> decal = a_chunk.GetComponent<SectorDecal>(it);
 		std::string textureKey = decal.Look().decalTextureKey;
-		// 既に登録されている場合は再登録しない
-		if(decalTextureKeyMap.find(textureKey) != decalTextureKeyMap.end())
+		if (decalTextureKeyMap.find(textureKey) != decalTextureKeyMap.end())
 		{
 			continue;
 		}
 
-		// テクスチャのキーを登録
 		decalTextureKeyMap.insert(
-			{decal.Look().decalTextureKey, decalTextureKeyMap.size()} 
+			{ decal.Look().decalTextureKey, decalTextureKeyMap.size() }
 		);
 
-		// 追加した分だけカウントを加算
 		textureCount++;
 		if (textureCount >= kMaxSectorDecals)
 		{
@@ -276,21 +298,18 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		}
 	}
 
-	// デカール配列を追加
 	int decalCount = 0;
 	for (auto it : decalView)
-	{	
+	{
 		ComponentHandle<Position> position = a_chunk.GetComponent<Position>(it);
 		ComponentHandle<Rotation> rotation = a_chunk.GetComponent<Rotation>(it);
 		ComponentHandle<SectorDecal> decal = a_chunk.GetComponent<SectorDecal>(it);
 
-		// テクスチャが存在しない場合は抜ける
-		if(decalTextureKeyMap.find(decal->decalTextureKey) == decalTextureKeyMap.end())
+		if (decalTextureKeyMap.find(decal->decalTextureKey) == decalTextureKeyMap.end())
 		{
 			continue;
 		}
 
-		// GPU向けデータを登録
 		decalGPU[decalCount] = ShaderList::SectorDecalGPU(
 			DirectX::XMFLOAT3(position.Look().x, position.Look().y, position.Look().z),
 			rotation.Look().yaw,
@@ -305,8 +324,6 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			decalTextureKeyMap.at(decal.Look().decalTextureKey)
 		);
 
-
-		// 追加した分だけカウントを加算
 		decalCount++;
 		if (decalCount >= kMaxSectorDecals)
 		{
@@ -314,17 +331,13 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		}
 	}
 
-	// 登録用に配列を作成
 	std::vector<Texture*> decalTextureVextor;
 	decalTextureVextor.resize(textureCount);
-	for(auto it : decalTextureKeyMap)
+	for (auto it : decalTextureKeyMap)
 	{
-		// テクスチャを取得して登録
 		std::shared_ptr<Texture> tex = a_context.uiCache.GetTexture(it.first);
 		decalTextureVextor[it.second] = tex.get();
 	}
-
-
 
 	auto it = cameraView.begin();
 	auto end = cameraView.end();
@@ -399,8 +412,6 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			wvp[0], floatPos, floatScale, floatRot, true,
 			key.Look().offset, useLocalOffset);
 
-		ComponentHandle<AlphaBlendComponent> alphaBlend = a_chunk.GetComponent<AlphaBlendComponent>(it);
-
 		// Modelの取得
 		std::shared_ptr<Model> itModel = a_context.modelCache.GetModel(key.Look().key);
 		if (!itModel)
@@ -408,23 +419,22 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			continue;
 		}
 
-		// シェーダーを設定
-		bool isGhost = a_chunk.GetComponent<UseGhostShader>(it).IsValid();
-		bool isAlpha = alphaBlend.IsValid();
-		bool isShadow = a_chunk.GetComponent<UseShadowShader>(it).IsValid();
 
-		ShaderList::VSKind vsKind = key.Look().useAnime ? ShaderList::VS_ANIME : ShaderList::VS_WORLD;
-		ShaderList::PSKind psKind;
-		if (isGhost) psKind = ShaderList::PS_GHOST;
-		else if (isAlpha && isShadow && shadowMapReady) psKind = ShaderList::PS_ALPHA_SHADOW;
-		else if (isAlpha) psKind = ShaderList::PS_ALPHA;
-		else if (isShadow && shadowMapReady) psKind = ShaderList::PS_SHADOW_RECEIVE;
-		else psKind = ShaderList::PS_SPECULAR;
-		// 定数バッファを登録
+		// 頂点シェーダーを選択
+		ShaderList::VSKind vsKind = SetVertexShader(it, a_chunk);
+
+		// ピクセルシェーダーを選択
+		ShaderList::PSKind psKind = SetPixelShader(it, a_chunk, shadowMapReady);
+
+
+		// シェーダーを登録
 		ShaderList::SetWVP(wvp);
 		itModel->SetVertexShader(ShaderList::GetVS(vsKind));
 		itModel->SetPixelShader(ShaderList::GetPS(psKind));
-		// !!!New!!!
+		
+
+		// TODO ここを綺麗にする
+		// 影とデカールを追加
 		if (psKind == ShaderList::PS_SHADOW_RECEIVE && shadowMapReady)
 		{
 			ShaderList::GetPS(psKind)->SetTexture(1, a_shadowMap->GetDepthStencil());
@@ -434,7 +444,8 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			ShaderList::GetPS(psKind)->SetTexture(2, a_shadowMap->GetDepthStencil());
 			ShaderList::SetSectorDecals(decalGPU, decalCount, decalTextureVextor.data(), textureCount);
 		}
-		// 深度バッファ作成
+
+		// 深度設定
 		if (key.Look().modelDrawFlag & MODEL_DRAW_NOTDEPTH)
 		{
 			SetDepthTest(DEPTH_TEST_FALSE);
@@ -443,6 +454,7 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		{
 			SetDepthTest(DEPTH_TEST_TRUE);
 		}
+
 		// 描画処理
 		for (unsigned int i = 0; i < itModel->GetMeshNum(); i++)
 		{
@@ -474,8 +486,9 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			// 描画
 			if (itModel)
 			{
-				if (alphaBlend.IsValid())
+				if (IsAlphaShader(psKind))
 				{
+					ComponentHandle<AlphaBlendComponent> alphaBlend = a_chunk.GetComponent<AlphaBlendComponent>(it);
 					auto texture1 = a_context.uiCache.GetTexture(alphaBlend.Look().textureKey1);
 					auto texture2 = a_context.uiCache.GetTexture(alphaBlend.Look().textureKey2);
 					itModel->DrawAlphaBlend(texture1.get(), texture2.get());
@@ -495,6 +508,7 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 // TODO UIだけでなくSpriteとしても描画できるようにする
 void SpriteDraw(Chunk& a_chunk, const SystemContext& a_context)
 {
+
 	ComponentHandle<Camera> cameraHandle;
 	ComponentHandle<Position> cameraPosHandle;
 	ComponentView cameraView = a_chunk.GetView<ComponentTypes<Camera>>();
@@ -517,6 +531,11 @@ void SpriteDraw(Chunk& a_chunk, const SystemContext& a_context)
 	{
 		return;
 	}
+
+	SetBlendMode(BLEND_ALPHA);
+	SetDepthTest(DEPTH_TEST_TRUE);
+	SetSamplerState(SAMPLER_LINEAR, 0);
+	SetSamplerState(SAMPLER_LINEAR, 1);
 
 	ComponentView view = a_chunk.GetView<ComponentTypes<SpriteComponent, Position, Scale, Rotation>>();
 	for (auto it : view)
@@ -585,6 +604,39 @@ void SpriteDraw(Chunk& a_chunk, const SystemContext& a_context)
 			);
 
 		}
+
+		ComponentHandle<WaveShader> wave = a_chunk.GetComponent<WaveShader>(it);
+		bool isWave = wave.IsValid();
+		ShaderList::VSKind vsKind;
+		if (isWave) vsKind = ShaderList::VSKind::VS_WAVE_SPRITE;
+		else vsKind = ShaderList::VSKind::VS_WORLD;
+
+		if (isWave)
+		{
+			//DirectX::XMFLOAT4X4 wvp[3] = {
+			//	worldMat,
+			//	viewMat,
+			//	projMat
+			//};
+			//ShaderList::SetWVP(wvp);
+			//ShaderList::SetWave(wave.Look().duration * wave.Look().speed, wave.Look().power, DirectX::XMFLOAT2(wave.Look().waveSize.x, wave.Look().waveSize.y), DirectX::XMFLOAT2(wave.Look().referencePos.x, wave.Look().referencePos.y));
+			//ShaderList::SetSpriteParam(
+			//	DirectX::XMFLOAT2(offset.x, offset.y),
+			//	DirectX::XMFLOAT2(size.x, size.y),
+			//	DirectX::XMFLOAT2(uvPos.x, uvPos.y),
+			//	DirectX::XMFLOAT2(uvScale.x, uvScale.y),
+			//	DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f)
+			//);
+			//Sprite::SetVertexShader(ShaderList::GetVS(vsKind));
+			//Sprite::SetMeshType(Sprite::MeshType::MeshHighPoly);
+		}
+		else
+		{
+			Sprite::SetMeshType(Sprite::MeshType::MeshDefault);
+			// Sprite::SetVertexShader(nullptr);
+		}
+
+
 		Sprite::SetWorld(worldMat);
 		Sprite::SetView(viewMat);
 		Sprite::SetProjection(projMat);
@@ -594,6 +646,8 @@ void SpriteDraw(Chunk& a_chunk, const SystemContext& a_context)
 		Sprite::SetTexture(uiTexture.get());
 		Sprite::SetUVPos({ uvPos.x, uvPos.y });
 		Sprite::SetUVScale({ uvScale.x, uvScale.y });
+		
+
 		
 		Sprite::Draw();
 
@@ -633,8 +687,6 @@ void UIDraw(Chunk& a_chunk, const SystemContext& a_context)
 		float3 upVector = float3(0.0f, 1.0f, 0.0f);
 
 
-
-
 		DrawMatrix::CreateWorldMatrix(
 			worldMat,
 			float3(0.0f, 0.0f, 1.0f),
@@ -645,6 +697,17 @@ void UIDraw(Chunk& a_chunk, const SystemContext& a_context)
 		DirectX::XMStoreFloat4x4(&viewMat, DirectX::XMMatrixIdentity());
 		DirectX::XMStoreFloat4x4(&projMat, DirectX::XMMatrixIdentity());
 
+
+		DirectX::XMFLOAT4X4 wvp[3] = {
+			worldMat,
+			viewMat,
+			projMat
+		};
+		ShaderList::SetWVP(wvp);
+
+		Sprite::SetVertexShader(nullptr);
+		Sprite::SetMeshType(Sprite::MeshType::MeshDefault);
+
 		Sprite::SetWorld(worldMat);
 		Sprite::SetView(viewMat);
 		Sprite::SetProjection(projMat);
@@ -654,6 +717,7 @@ void UIDraw(Chunk& a_chunk, const SystemContext& a_context)
 		Sprite::SetTexture(uiTexture.get());
 		Sprite::SetUVPos(dxUVPos);
 		Sprite::SetUVScale(dxUVScale);
+
 
 		Sprite::Draw();
 
@@ -756,6 +820,8 @@ void EffectDraw(Chunk& a_chunk, const SystemContext& a_context)
 	GetEffectManager()->Draw(drawParameter);
 	GetEffectRenderer()->EndRendering();
 }
+
+
 
 void PolylineDraw(Chunk& a_chunk, const SystemContext& a_context)
 {
@@ -942,7 +1008,6 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 
 	if (!useCamera.IsValid() || !cameraPosition.IsValid()) return;
 
-	// Zバッファ対策に描画モードを変更
 	SetDepthTest(DEPTH_TEST_WRITE_OFF);
 	SetBlendMode(BLEND_ALPHA);
 
@@ -1117,6 +1182,63 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		drawSectorMesh(telegraphEntity, progress, startup.Look().startupDuration, kTelegraphHighlightSeconds, color, Geometory::SectorShaderType::Telegraph);
 	}
 
-	// 描画モードを基に戻す
 	SetDepthTest(DEPTH_TEST_TRUE);
+}
+
+
+// 頂点シェーダーを設定する
+ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk)
+{
+	// コンポーネントを取得
+	ComponentHandle<WaveShader> wave = a_chunk.GetComponent<WaveShader>(a_entity);
+	ComponentHandle<ModelKey> key = a_chunk.GetComponent<ModelKey>(a_entity);
+	bool isWave = wave.IsValid();
+
+	// シェーダーの種類を取得
+	ShaderList::VSKind vsKind;
+	if (isWave) // 波
+	{
+		vsKind = ShaderList::VSKind::VS_WAVE;
+	}
+	else if (key.Look().useAnime) // アニメーション
+	{
+		vsKind = ShaderList::VSKind::VS_ANIME;
+	}
+	else // 通常
+	{
+		vsKind = ShaderList::VSKind::VS_WORLD;
+	}
+
+	// バッファにデータを登録
+	if (isWave)
+	{
+		ShaderList::SetWave(wave.Look().duration * wave.Look().speed, wave.Look().power, DirectX::XMFLOAT2(wave.Look().waveSize.x, wave.Look().waveSize.y), DirectX::XMFLOAT2(wave.Look().referencePos.x, wave.Look().referencePos.y));
+	}
+
+	return vsKind;
+}
+
+ShaderList::PSKind SetPixelShader(Entity a_entity, Chunk& a_chunk, bool shadowMapReady)
+{
+	// 各コンポーネントを取得
+	ComponentHandle<AlphaBlendComponent> alphaBlend = a_chunk.GetComponent<AlphaBlendComponent>(a_entity);
+	bool isGhost = a_chunk.GetComponent<UseGhostShader>(a_entity).IsValid();
+	bool isAlpha = alphaBlend.IsValid();
+	bool isShadow = a_chunk.GetComponent<UseShadowShader>(a_entity).IsValid();
+
+	// シェーダーを選択
+	ShaderList::PSKind psKind;
+	if (isGhost) psKind = ShaderList::PS_GHOST;
+	else if (isAlpha && isShadow && shadowMapReady) psKind = ShaderList::PS_ALPHA_SHADOW;
+	else if (isAlpha) psKind = ShaderList::PS_ALPHA;
+	else if (isShadow && shadowMapReady) psKind = ShaderList::PS_SHADOW_RECEIVE;
+	else psKind = ShaderList::PS_SPECULAR;
+
+	// 値を返す
+	return psKind;
+}
+
+bool IsAlphaShader(ShaderList::PSKind kind)
+{
+	return kind == ShaderList::PSKind::PS_ALPHA || kind == ShaderList::PSKind::PS_ALPHA_SHADOW;
 }

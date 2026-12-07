@@ -7,6 +7,7 @@
 
 namespace
 {
+	// UTF8から変換
 	std::wstring Utf8ToWide(const std::string& a_utf8)
 	{
 		if (a_utf8.empty())
@@ -14,7 +15,6 @@ namespace
 			return std::wstring();
 		}
 
-		// !!!New!!!
 		int size = MultiByteToWideChar(CP_UTF8, 0, a_utf8.c_str(), -1, nullptr, 0);
 		if (size <= 0)
 		{
@@ -26,6 +26,7 @@ namespace
 		return result;
 	}
 
+	// どのモデルを読み込むかを取得
 	void RegisterModelsFromJson(LoadDatas& a_loadDatas, const nlohmann::json& a_array)
 	{
 		if (!a_array.is_array())
@@ -33,7 +34,7 @@ namespace
 			return;
 		}
 
-		// !!!New!!!
+		// データを取得
 		for (const nlohmann::json& entry : a_array)
 		{
 			if (!entry.is_object())
@@ -51,6 +52,7 @@ namespace
 		}
 	}
 
+	// どのテクスチャを読み込むかを取得
 	void RegisterTexturesFromJson(LoadDatas& a_loadDatas, const nlohmann::json& a_array)
 	{
 		if (!a_array.is_array())
@@ -58,7 +60,7 @@ namespace
 			return;
 		}
 
-		// !!!New!!!
+		// データを取得
 		for (const nlohmann::json& entry : a_array)
 		{
 			if (entry.is_string())
@@ -80,6 +82,7 @@ namespace
 		}
 	}
 
+	// どのエフェクトを読み込むかを取得
 	void RegisterEffectsFromJson(LoadDatas& a_loadDatas, const nlohmann::json& a_array)
 	{
 		if (!a_array.is_array())
@@ -87,7 +90,7 @@ namespace
 			return;
 		}
 
-		// !!!New!!!
+		// データを取得
 		for (const nlohmann::json& entry : a_array)
 		{
 			if (!entry.is_object())
@@ -106,6 +109,7 @@ namespace
 		}
 	}
 
+	// どのフォントを読み込むかを取得
 	void RegisterTextFormatsFromJson(LoadDatas& a_loadDatas, const nlohmann::json& a_array)
 	{
 		if (!a_array.is_array())
@@ -113,7 +117,7 @@ namespace
 			return;
 		}
 
-		// !!!New!!!
+		// データを取得
 		for (const nlohmann::json& entry : a_array)
 		{
 			if (!entry.is_object())
@@ -135,6 +139,8 @@ namespace
 		}
 	}
 
+
+	// どのテキストをUiとして読み込むかを取得
 	void RegisterTextUIsFromJson(LoadDatas& a_loadDatas, const nlohmann::json& a_array)
 	{
 		if (!a_array.is_array())
@@ -142,7 +148,7 @@ namespace
 			return;
 		}
 
-		// !!!New!!!
+		// データを取得
 		for (const nlohmann::json& entry : a_array)
 		{
 			if (!entry.is_object())
@@ -165,24 +171,27 @@ namespace
 	}
 }
 
+// 外部から登録先を取得
 LoadDataJsonRegistrar::LoadDataJsonRegistrar(LoadDatas& a_loadDatas)
 	: loadDatas(a_loadDatas)
 {
 }
 
+// Json内容を全て読み込んでLoadDatasに保存
 bool LoadDataJsonRegistrar::RegisterFromManifest(const LoadManifestPaths& a_paths)
 {
+	// パスがない場合抜ける
 	if (a_paths.path.empty())
 	{
 		return false;
 	}
 
+	// jsonを開く
 	std::ifstream stream(a_paths.path);
 	if (!stream.is_open())
 	{
 		return false;
 	}
-
 	nlohmann::json json;
 	stream >> json;
 	if (!json.is_object())
@@ -190,7 +199,7 @@ bool LoadDataJsonRegistrar::RegisterFromManifest(const LoadManifestPaths& a_path
 		return false;
 	}
 
-	// !!!New!!!
+	// 各要素を読み込む
 	if (json.contains("models"))
 	{
 		RegisterModelsFromJson(loadDatas, json["models"]);

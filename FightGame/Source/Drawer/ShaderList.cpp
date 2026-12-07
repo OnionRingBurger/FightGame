@@ -30,15 +30,15 @@ void ShaderList::Init()
 {
 	MakeWorldVS();
 	MakeAnimeVS();
+	MakeWaveVS();
+	MakeWaveSpriteVS();
 	MakeLambertPS();
 	MakeSpecularPS();
 	MakeToonPS();
 	MakeFogPS();
 	MakeGhostPS();
 	MakeAlphaBlend();
-	// !!!New!!!
 	MakeShadowReceivePS();
-	// !!!New!!!
 	MakeAlphaShadowPS();
 
 	DirectX::XMFLOAT4X4 mat[250];
@@ -61,17 +61,14 @@ void ShaderList::Init()
 	SetFog(DirectX::XMFLOAT4(1.0f, 1.0f, 1.0f, 1.0f), 50.0f, 50.0f);
 	SetArea(std::vector<GhostArea>());
 	SetGhostFade(20.0f);
-	// !!!New!!!
 	DirectX::XMFLOAT4X4 identity;
 	DirectX::XMStoreFloat4x4(&identity, DirectX::XMMatrixIdentity());
 	SetShadow(&identity, &identity, 0.001f, 1.0f / static_cast<float>(kShadowMapSize));
-	// !!!New!!!
 	SetSectorDecals(nullptr, 0, nullptr, 0);
 }
 
 void ShaderList::Uninit()
 {
-	// !!!New!!!
 	ReleaseSectorDecalArray();
 	for (int i = 0; i < VS_KIND_MAX; ++i)
 	{
@@ -201,7 +198,6 @@ void ShaderList::SetShadow(DirectX::XMFLOAT4X4* lightView, DirectX::XMFLOAT4X4* 
 	m_pPS[PS_ALPHA_SHADOW]->WriteBuffer(3, &param);
 }
 
-// デカールに扇形の範囲を設定
 void ShaderList::ReleaseSectorDecalArray()
 {
 	SAFE_RELEASE(m_pSectorDecalArraySRV);
@@ -371,6 +367,30 @@ void ShaderList::SetSectorDecals(const SectorDecalGPU* decals, int count, Textur
 	BindSectorDecalSRV(m_pSectorDecalArraySRV);
 }
 
+
+void ShaderList::SetWave(float waveTime, float wavePower, DirectX::XMFLOAT2 waveSizePos, DirectX::XMFLOAT2 referencePos)
+{
+	DirectX::XMFLOAT4 buffer[2]{
+		{waveTime, wavePower, waveSizePos.x, waveSizePos.y},
+		{referencePos.x, referencePos.y, 0.0f, 0.0f}
+	};
+
+	m_pVS[VSKind::VS_WAVE]->WriteBuffer(1, &buffer);
+	m_pVS[VSKind::VS_WAVE_SPRITE]->WriteBuffer(2, &buffer);
+}
+
+void ShaderList::SetSpriteParam(DirectX::XMFLOAT2 offset, DirectX::XMFLOAT2 size, DirectX::XMFLOAT2 uvPos, DirectX::XMFLOAT2 uvScale, DirectX::XMFLOAT4 color)
+{
+	DirectX::XMFLOAT4 buffer[3]
+	{
+		{offset.x, offset.y, size.x, size.y},
+		{uvPos.x, uvPos.y, uvScale.x, uvScale.y},
+		color
+	};
+
+	m_pVS[VSKind::VS_WAVE_SPRITE]->WriteBuffer(1, buffer);
+}
+
 void ShaderList::MakeWorldVS()
 {
 	const char* code = R"EOT(
@@ -455,6 +475,125 @@ VS_OUT main(VS_IN vin) {
 })EOT";
 	m_pVS[VS_ANIME] = new VertexShader();
 	m_pVS[VS_ANIME]->Compile(code);
+}
+
+void ShaderList::MakeWaveVS()
+{
+	const char* code = R"EOT(
+struct VS_IN {
+	float3 pos : POSITION;
+	float3 normal : NORMAL0;
+	float2 uv : TEXCOORD0;
+	float4 color : COLOR0;
+};
+struct VS_OUT {
+	float4 pos : SV_POSITION;
+	float3 normal : NORMAL0;
+	float2 uv : TEXCOORD0;
+	float4 color : COLOR0;
+	float4 wPos : POSITION0;
+};
+cbuffer WVP : register(b0) {
+	float4x4 world;
+	float4x4 view;
+	float4x4 proj;
+};
+cbuffer Wave : register(b1) {
+	float waveTime;
+	float wavePower;
+	float2 waveSize;
+	float2 referencePos;
+	float2 dummy;
+};
+
+VS_OUT main(VS_IN vin) {
+	VS_OUT vout;
+	vout.pos = float4(vin.pos, 1.0f);
+	vout.pos = mul(vout.pos, world);
+	// 位置から波の大きさを取得
+	float2 relativePos = float2(vout.pos.x - referencePos.x, vout.pos.z - referencePos.y);
+	float2 wavePoint = float2(relativePos.x / waveSize.x, relativePos.y / waveSize.y);
+	float wavePosOffset = sqrt(pow(wavePoint.x, 2.0f) + pow(wavePoint.y, 2.0f));
+	// 時間分進める
+	float t = fmod(wavePosOffset * waveTime, 1.0f) * 3.1415f * 2.0f;
+	float normalizeT = fmod(t, 3.1415f * 2.0f);
+	float waveOffset = sin(normalizeT) * wavePower;
+	// 座標を加算
+	vout.pos.y += waveOffset;
+	vout.wPos = vout.pos;
+	vout.pos = mul(vout.pos, view);
+	vout.pos = mul(vout.pos, proj);
+	vout.normal = mul(vin.normal, (float3x3)world);
+	vout.uv = vin.uv;
+	vout.color = vin.color;
+
+
+	return vout;
+})EOT";
+	m_pVS[VS_WAVE] = new VertexShader();
+  	m_pVS[VS_WAVE]->Compile(code);
+}
+
+void ShaderList::MakeWaveSpriteVS()
+{
+	const char* code = R"EOT(
+struct VS_IN {
+	float3 pos : POSITION0;
+	float2 uv : TEXCOORD0;
+};
+struct VS_OUT {
+	float4 pos : SV_POSITION;
+	float2 uv : TEXCOORD0;
+	float4 color : COLOR0;
+};
+cbuffer Matrix : register(b0) {
+	float4x4 world;
+	float4x4 view;
+	float4x4 proj;
+};
+cbuffer Param : register(b1) {
+	float2 offset;
+	float2 size;
+	float2 uvPos;
+	float2 uvScale;
+	float4 color;
+};
+cbuffer Wave : register(b2) {
+	float waveTime;
+	float wavePower;
+	float2 waveSize;
+	float2 referencePos;
+	float2 dummy;
+};
+VS_OUT main(VS_IN vin) {
+	VS_OUT vout;
+	vout.pos = float4(vin.pos, 1.0f);
+	vout.pos.xy *= size;
+	vout.pos.xy += offset;
+	vout.pos = mul(vout.pos, world);
+
+	// 位置から波の大きさを取得
+	float2 relativePos = float2(vout.pos.x - referencePos.x, vout.pos.y - referencePos.y);
+	float2 wavePoint = float2(relativePos.x / waveSize.x, relativePos.y / waveSize.y);
+	float wavePosOffset = sqrt(pow(wavePoint.x, 2.0f) + pow(wavePoint.y, 2.0f));
+	// 時間分進める
+	float t = fmod(wavePosOffset * waveTime, 1.0f) * 3.1415f * 2.0f;
+	float normalizeT = fmod(t, 3.1415f * 2.0f);
+	float waveOffset = sin(normalizeT) * wavePower;
+	// 座標を加算
+	vout.pos.y += waveOffset;
+
+	vout.pos = mul(vout.pos, view);
+	vout.pos = mul(vout.pos, proj);
+	vout.uv = vin.uv;
+	vout.uv *= uvScale;
+	vout.uv += uvPos;
+	vout.color = color;
+	return vout;
+})EOT";
+
+	m_pVS[VS_WAVE_SPRITE] = new VertexShader();
+	m_pVS[VS_WAVE_SPRITE]->Compile(code);
 }
 
 
@@ -797,7 +936,6 @@ float4 main(PS_IN pin) : SV_TARGET
 
 void ShaderList::MakeShadowReceivePS()
 {
-	// !!!New!!!
 	const char* code = R"EOT(
 struct PS_IN {
 	float4 pos : SV_POSITION;
@@ -883,7 +1021,6 @@ float4 main(PS_IN pin) : SV_TARGET
 	}
 	shadow /= 9.0f;
 	color.rgb *= lerp(0.35f, 1.0f, shadow);
-
 	int decalCount = (int)decalInfo.x;
 	[loop]
 	for (int i = 0; i < decalCount; ++i)
@@ -930,7 +1067,6 @@ float4 main(PS_IN pin) : SV_TARGET
 		float4 decalSample = decalTex.Sample(samp, float3(u, v, textureIndex));
 		float fade = saturate(remaining / max(maxDraw, 1e-5f));
 		float alpha = saturate(decalSample.a * decals[i].color.a * fade);
-		// !!!New!!!
 		float3 decalWhite = float3(1.0f, 1.0f, 1.0f);
 		color.rgb = lerp(color.rgb, decalSample.rgb * decalWhite, alpha);
 	}
@@ -971,7 +1107,6 @@ cbuffer Shadow : register(b3)
 	float4x4 lightProj;
 	float4 shadowParam;
 };
-// !!!New!!!
 struct SectorDecalGPU
 {
 	float4 posYaw;
@@ -990,7 +1125,6 @@ Texture2D shadowMap : register(t2);
 Texture2DArray decalTex : register(t3);
 SamplerState samp : register(s0);
 SamplerComparisonState shadowSamp : register(s1);
-// !!!New!!!
 float FrameHash(float2 p)
 {
 	return frac(sin(dot(p, float2(127.1f, 311.7f))) * 43758.5453f);
@@ -1034,8 +1168,6 @@ float4 main(PS_IN pin) : SV_TARGET
 	}
 	shadow /= 9.0f;
 	color.rgb *= lerp(0.35f, 1.0f, shadow);
-
-	// !!!New!!!
 	int decalCount = (int)decalInfo.x;
 	[loop]
 	for (int i = 0; i < decalCount; ++i)
@@ -1062,7 +1194,6 @@ float4 main(PS_IN pin) : SV_TARGET
 		{
 			continue;
 		}
-		// !!!New!!!
 		bool isFullCircle = angle >= 360.0f;
 		float localX = dot(deltaXZ, right);
 		float localZ = dot(deltaXZ, forward);
@@ -1073,13 +1204,11 @@ float4 main(PS_IN pin) : SV_TARGET
 		{
 			continue;
 		}
-		// !!!New!!!
 		bool inFan = r >= minLength && r <= maxLength && cosTheta >= cosHalf;
 		if (!inFan)
 		{
 			continue;
 		}
-		// !!!New!!!
 		float rangeLength = max(maxLength - minLength, 1e-5f);
 		float outerRatio = (maxLength - r) / rangeLength;
 		float innerRatio = (r - minLength) / rangeLength;
@@ -1091,7 +1220,6 @@ float4 main(PS_IN pin) : SV_TARGET
 		float4 decalSample = decalTex.Sample(samp, float3(u, v, textureIndex));
 		float fade = saturate(remaining / max(maxDraw, 1e-5f));
 		float texAlpha = saturate(decalSample.a * decals[i].color.a * fade * edgeFade);
-		// !!!New!!!
 		float wobble = (FrameNoise(pin.wPos.xz * 3.0f) * 0.6f + FrameNoise(pin.wPos.xz * 9.0f) * 0.4f - 0.5f) * 0.2f;
 		float frameProgress = 1.0f - saturate((edgeRatio + wobble) / 0.3f);
 		float3 frameColor = float3(1.0f, 1.0f, 1.0f);
@@ -1115,7 +1243,6 @@ float4 main(PS_IN pin) : SV_TARGET
 				frameColor = frameSum / frameWeight;
 			}
 		}
-		// !!!New!!!
 		float frameRise = pow(saturate(frameProgress / 0.9f), 5.0f);
 		float frameTail = lerp(1.0f, 0.3f, saturate((frameProgress - 0.9f) / 0.1f));
 		float frameBoost = lerp(1.0f, 1.5f, saturate((frameProgress - 0.92f) / 0.05f));
