@@ -248,14 +248,14 @@
                     }
                 },
                 {
-                    "typeId": 1,
-                    "virsion": 0,
-                    "typeName": "EnemyTag"
-                },
-                {
                     "typeId": 129,
                     "virsion": 0,
                     "typeName": "ClearTarget"
+                },
+                {
+                    "typeId": 1,
+                    "virsion": 0,
+                    "typeName": "EnemyTag"
                 },
                 {
                     "typeId": 121,
@@ -309,16 +309,6 @@
                         "probeContinuePowRate": 1.5,
                         "holdContinuePowRate": 0.6000000238418579,
                         "escapeContinuePowRate": 2.5
-                    }
-                },
-                {
-                    "typeId": 176,
-                    "virsion": 0,
-                    "typeName": "ModelRotatoVelocity",
-                    "data": {
-                        "velocityX": 0.0,
-                        "velocityY": 1.5,
-                        "velocityZ": 0.0
                     }
                 },
                 {
@@ -809,14 +799,14 @@
                     }
                 },
                 {
-                    "typeId": 1,
-                    "virsion": 0,
-                    "typeName": "EnemyTag"
-                },
-                {
                     "typeId": 129,
                     "virsion": 0,
                     "typeName": "ClearTarget"
+                },
+                {
+                    "typeId": 1,
+                    "virsion": 0,
+                    "typeName": "EnemyTag"
                 },
                 {
                     "typeId": 121,
@@ -870,16 +860,6 @@
                         "probeContinuePowRate": 1.5,
                         "holdContinuePowRate": 0.6000000238418579,
                         "escapeContinuePowRate": 2.5
-                    }
-                },
-                {
-                    "typeId": 176,
-                    "virsion": 0,
-                    "typeName": "ModelRotatoVelocity",
-                    "data": {
-                        "velocityX": 0.0,
-                        "velocityY": 1.5,
-                        "velocityZ": 0.0
                     }
                 },
                 {
@@ -1168,14 +1148,14 @@
                     }
                 },
                 {
-                    "typeId": 1,
-                    "virsion": 0,
-                    "typeName": "EnemyTag"
-                },
-                {
                     "typeId": 129,
                     "virsion": 0,
                     "typeName": "ClearTarget"
+                },
+                {
+                    "typeId": 1,
+                    "virsion": 0,
+                    "typeName": "EnemyTag"
                 },
                 {
                     "typeId": 121,
@@ -1229,16 +1209,6 @@
                         "probeContinuePowRate": 1.5,
                         "holdContinuePowRate": 0.6000000238418579,
                         "escapeContinuePowRate": 2.5
-                    }
-                },
-                {
-                    "typeId": 176,
-                    "virsion": 0,
-                    "typeName": "ModelRotatoVelocity",
-                    "data": {
-                        "velocityX": 0.0,
-                        "velocityY": 1.5,
-                        "velocityZ": 0.0
                     }
                 },
                 {
@@ -3372,14 +3342,14 @@
                     }
                 },
                 {
-                    "typeId": 1,
-                    "virsion": 0,
-                    "typeName": "EnemyTag"
-                },
-                {
                     "typeId": 129,
                     "virsion": 0,
                     "typeName": "ClearTarget"
+                },
+                {
+                    "typeId": 1,
+                    "virsion": 0,
+                    "typeName": "EnemyTag"
                 },
                 {
                     "typeId": 121,
@@ -3433,16 +3403,6 @@
                         "probeContinuePowRate": 1.5,
                         "holdContinuePowRate": 0.6000000238418579,
                         "escapeContinuePowRate": 2.5
-                    }
-                },
-                {
-                    "typeId": 176,
-                    "virsion": 0,
-                    "typeName": "ModelRotatoVelocity",
-                    "data": {
-                        "velocityX": 0.0,
-                        "velocityY": 1.5,
-                        "velocityZ": 0.0
                     }
                 },
                 {

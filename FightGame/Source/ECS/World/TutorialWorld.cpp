@@ -285,18 +285,19 @@ Chunk TutorialWorld::CreateNewChunk(AIManager& a_aiManager)
 	);
 
 
+	// マップ下の海を生成
 	Entity sea = newChunk.CreateNewEntity(
 		MOVE_AND_TRANSFORM_COMPONENT(
-			float3(0.0f, -16.0f, 10.0f) + kDefaultWorldPosition,
+			float3(0.0f, -16.0f, 15.0f) + kDefaultWorldPosition,
 			float3(90.0f, 0.0f, 0.0f),
 			float3(1.0f, 1.0f, 1.0f)
 		),
-		UIComponent("Sea", float2(), float2(300.0f, 120.0f), 0.0f, 0.15f, float2(), float2(10.0f, 10.0f)),
+		UIComponent("Sea", float2(), float2(kDebugWorldSize.x * 10.0f, kDebugWorldSize.z * 6.0f), 0.0f, 0.15f, float2(), float2(10.0f, 10.0f)),
 		SpriteComponent(float3(0.0f, 0.0f, 0.0f), float3(0.0f, 0.0f, 0.0f), false),
 		Name("Sea"),
-		UVMove(float2(0.0015f, 0.0025f))
+		UVMove(float2(0.0015f, 0.0025f)),
+		WaveShader(1.0f, 0.8f, float2(10.0f, 10.0f), 0.01f, float2(kDefaultWorldPosition.x, kDefaultWorldPosition.z))
 	);
-
 
 	Entity underFloor = newChunk.CreateNewEntity(
 		MOVE_AND_TRANSFORM_COMPONENT(
@@ -304,7 +305,8 @@ Chunk TutorialWorld::CreateNewChunk(AIManager& a_aiManager)
 			float3(0.0f, 0.0f, 0.0f),
 			float3(kDebugWorldSize.x * 10.0f, 1.0, kDebugWorldSize.z * 6.0f)
 		),
-		ModelKey("Box"),
+		WaveShader(0.0f, 0.8f, float2(10.0f, 10.0f), 0.01f, float2(kDefaultWorldPosition.x, kDefaultWorldPosition.z)),
+		ModelKey("Sea"),
 		AlphaBlendComponent("White", "Blue")
 	);
 
@@ -434,6 +436,7 @@ void TutorialWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, System
 	DecalDrawSystem(a_chunk, a_context);
 	SpawnEfkEffectSystem(a_chunk, a_context);
 	UpdateEfkEffectSystem(a_chunk, a_context);
+	UpdateWaveSystem(a_chunk, a_context);
 
 	// ステージ読み込み
 	SpawnJsonSystem(a_chunk, a_context, a_response);

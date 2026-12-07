@@ -78,7 +78,7 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 			float3(0.0f, 0.0f, 0.0f),
 			float3(1.0f, 1.0f, 1.0f)
 		),
-		ModelKey("Player", float3(0.0f, 0.2f, 0.0f), float3(0.0f, 0.0f, 0.0f)),
+		ModelKey("Player", float3(0.0f, 0.0f, 0.0f), float3(0.0f, 0.0f, 0.0f)),
 		InputSource(InputOrigin::Device),
 		InputMove(kPlayerMoveSpeed),
 		MoveInputResult(),
@@ -107,6 +107,19 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 		EntryAction(120.0f),
 		GameOverTarget()
 	);
+
+	//Entity turret = newChunk.CreateNewEntity(
+	//	MOVE_AND_TRANSFORM_COMPONENT(
+	//		float3(0.0f, 0.0f, 0.0f),
+	//		float3(0.0f, 0.0f, 0.0f),
+	//		float3(1.0f, 1.0f, 1.0f)
+	//	),
+	//	FollowPosition(float3(0.0f, 0.6f, 0.0f), player, FOLLOW_POS_LOCALOFFSET),
+	//	FollowRotation(float3(), player),
+	//	PosePosState(POSE_POS_FOLLOW),
+	//	PoseRotState(POSE_ROT_FOLLOW),
+	//	ModelKey("PlayerTurret")
+	//);
 
 	// 敵用のマーカー
 	Entity targetMarker = newChunk.CreateNewEntity(

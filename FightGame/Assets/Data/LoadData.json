@@ -3,10 +3,9 @@
     { "key": "Box", "scale": 1.0 },
     { "key": "Ball", "scale": 1.0 },
     { "key": "Floor", "scale":  1.0 },
-    { "key": "Enemy", "scale": 0.15 },
-    { "key": "Player", "scale":  1.8},    
+    { "key": "Enemy", "scale": 1.0 },
+    { "key": "Player", "scale":  1.0},    
     { "key": "Sea", "scale":  1.0 }
-
 
   ],
   "textures": [
