@@ -71,7 +71,7 @@ namespace
 					a_attackPower.maxLowness
 				),
 				AddDamageComponent(a_attackPower.damageValue),
-				FollowPosition(a_attackPower.followOffset, a_attacker, FOLLOW_POS_LOCALOFFSET),
+				FollowPosition(a_attackPower.followOffset, a_attacker, FOLLOW_POS_LOCALOFFSET | FOLLOW_POS_STATIBLE),
 				PosePosState(POSE_POS_FOLLOW),
 				AttackInstance(a_attacker, a_attackIndex, a_attackPower.lifeTime, true),
 				attackTelegraph
@@ -145,7 +145,7 @@ namespace
 				a_attackPower.maxLowness,
 				sectorKey
 			),
-			FollowPosition(a_attackPower.followOffset, a_attacker, FOLLOW_POS_LOCALOFFSET),
+			FollowPosition(a_attackPower.followOffset, a_attacker, FOLLOW_POS_LOCALOFFSET | FOLLOW_POS_STATIBLE),
 			PosePosState(POSE_POS_FOLLOW)
 		);
 	}
@@ -222,6 +222,12 @@ namespace
 		a_chunk.AddComponent(
 			a_attacker,
 			AttackStartupAction(a_attackPower.startupTime, a_attackIndex, telegraph));
+
+		a_chunk.SetComponent(
+			a_attacker,
+			ShakeComponent(float3(0.005f, 0.005f, 0.005f), float3(0.5f, 0.5f, 0.5f), a_attackPower.startupTime, 5.0f)
+		);
+		
 	}
 
 	// !!!New!!!
@@ -627,7 +633,7 @@ void AttackActionSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
-// !!!New!!!
+// 攻撃待機アクション
 void AttackWaitActionSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<AttackWaitAction>>();
@@ -682,7 +688,7 @@ void AttackStartupSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
-// !!!New!!!
+// 攻撃開始システム
 void CharacterAttackSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<MoveInputResult, Rotation, AttackStatus>>();

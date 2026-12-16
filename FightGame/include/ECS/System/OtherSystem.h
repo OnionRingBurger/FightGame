@@ -18,6 +18,6 @@ void TheWorldSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemRespo
 
 void SetFireTypeSystem(Chunk& a_chunk, const SystemContext& a_context);
 
-
+void TitleSpawnSystem(Chunk& a_chunk, const SystemContext& a_context);
 
 

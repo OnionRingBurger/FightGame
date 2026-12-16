@@ -51,6 +51,7 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 
 	ResetSound();
 
+	srand(time(nullptr));
 
 	Entity titleLogo = newChunk.CreateNewEntity(
 		UIComponent("TitleLogo", float2(0.0f, 0.4f), float2(1.7f, 0.7f), 0.0f),
@@ -86,12 +87,12 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 		DeadState(),
 		ActionMask(),
 		Velocity(),
-		Force(),
 		BoxCollider(float3(0.0f, 0.0f, 0.0f), float3(1.0f, 1.0f, 1.0f)),
 		OBBCollider(),
 		HitInfomation(),
 		AlphaBlendComponent("Red", "Red"),
-		EntryAction(0.1f)
+		EntryAction(0.1f),
+		Force(float3(0.0f, -1.2f / 60.0f, 0.0f))
 	);
 
 	Entity enemy1 = newChunk.CreateNewEntity(
@@ -173,10 +174,10 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 		AlphaBlendComponent("Sky", "Blue")
 	);
 
-	// 演出用重力
-	Entity worldPower = newChunk.CreateNewEntity(
-		WorldPower(float3(0.0f, -1.2f / 60.0f, 0.0f), float3(0.5f, 1.0f, 0.5f))
-	);
+	//// 演出用重力
+	//Entity worldPower = newChunk.CreateNewEntity(
+	//	WorldPower(float3(0.0f, -1.2f / 60.0f, 0.0f), float3(0.5f, 1.0f, 0.5f))
+	//);
 
 	// タイトルロゴ
 	Entity title = newChunk.CreateNewEntity(
@@ -196,6 +197,65 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 
 	// BGM再生
 	PlaySound(LoadSound("Assets/Sound/title.mp3", true));
+
+
+	for (int i = 0; i < 30; i++)
+	{
+		float3 rot(
+			(float)(std::rand() % 180 - 90),
+			(float)(std::rand() % 360),
+			0.0f
+		);
+
+		Entity fire = newChunk.CreateNewEntity(
+			MOVE_AND_TRANSFORM_COMPONENT(
+				float3(5.0f, -8.5f, 0.0f),
+				rot,
+				float3(0.024f, 0.024f, 0.24f)
+			),
+			ModelKey("Floor"),
+			MoveForward(0.039f, 0.993f),
+			Force(float3(0.0f, -0.000025f, 0.0f), 1.0f),
+			AlphaBlendComponent("Blue", "Alpha"),
+			LifeTime(370.0f)
+		);
+	}
+
+	for (int i = 0; i < 30; i++)
+	{
+		float3 rot(
+			(float)(std::rand() % 180 - 90),
+			(float)(std::rand() % 360),
+			0.0f
+		);
+
+		Entity fire = newChunk.CreateNewEntity(
+			MOVE_AND_TRANSFORM_COMPONENT(
+				float3(-3.0f, -7.5f, 0.0f),
+				rot,
+				float3(0.024f, 0.024f, 0.24f)
+			),
+			ModelKey("Floor"),
+			MoveForward(0.052f, 0.993f),
+			Force(float3(0.0f, -0.000025f, 0.0f), 1.0f),
+			AlphaBlendComponent("Red", "Alpha"),
+			LifeTime(280.0f)
+		);
+	}
+
+	Entity titleSpawner = newChunk.CreateNewEntity(
+		Position(0.0f, -8.0f, 0.0f),
+		TitleSpawner(float3(5.0f, 1.0f, 3.0f), 30, 300.0f)
+	);
+
+	Entity titleSpawner2 = newChunk.CreateNewEntity(
+		Position(0.0f, -8.0f, 0.0f),
+		TitleSpawner(float3(5.0f, 1.0f, 3.0f), 30, 225.0f)
+	);
+
+	PlaySound(LoadSound("Assets/Sound/titleeffect.mp3"));
+
+
 	return newChunk;
 }
 
@@ -230,6 +290,7 @@ void TitleWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, SystemRespo
 	// Transform適用
 	TransformSystem(a_chunk, a_context);
 
+	
 	SpawnJsonSystem(a_chunk, a_context, a_response);
 
 	EnemyAttackLoadSystem(a_chunk, a_context);
@@ -308,6 +369,7 @@ void TitleWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 	UILerpSystem(a_chunk, a_context);
 	UVMoveSystem(a_chunk, a_context);
 	UIShakeSystem(a_chunk, a_context);
+	TitleSpawnSystem(a_chunk, a_context);
 
 	CursorSelectSystem(a_chunk, a_context, a_response, a_aiManager, a_serialize);
 	SoundSystem(a_chunk, a_context);

@@ -330,9 +330,11 @@ void FollowTransformSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 
 		float3 pos(0.0f, 0.0f, 0.0f);
-		if (!(followData.Look().flag & FOLLOW_POS_FIXED_X)) pos.x = targetPose.Look().pos.x;
-		if (!(followData.Look().flag & FOLLOW_POS_FIXED_Y)) pos.y = targetPose.Look().pos.y;
-		if (!(followData.Look().flag & FOLLOW_POS_FIXED_Z)) pos.z = targetPose.Look().pos.z;
+		float3 target = followData.Look().flag & FOLLOW_POS_STATIBLE ? targetPose.Look().stablePos : TOFLOAT3(targetPose.Look());
+
+		if (!(followData.Look().flag & FOLLOW_POS_FIXED_X)) pos.x = target.x;
+		if (!(followData.Look().flag & FOLLOW_POS_FIXED_Y)) pos.y = target.y;
+		if (!(followData.Look().flag & FOLLOW_POS_FIXED_Z)) pos.z = target.z;
 
 		float3 targetPos = pos + worldOffset;
 		ComponentHandle<FollowLeap> leap = a_chunk.GetComponent<FollowLeap>(it);
@@ -660,7 +662,6 @@ void PhysicsPoseSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 void LatePhysicsPoseSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
-	// !!!New!!!
 	// ColliderBack の MotionResult を Pose に反映してから Position へ確定する。
 	ComponentView view = a_chunk.GetView<ComponentTypes<Velocity, Pose, FixedResult, MotionResult, EphemeralResult, Position>>();
 
@@ -679,6 +680,7 @@ void LatePhysicsPoseSystem(Chunk& a_chunk, const SystemContext& a_context)
 		pos->x = pose.Look().pos.x;
 		pos->y = pose.Look().pos.y;
 		pos->z = pose.Look().pos.z;
+		pos->stablePos = pose.Look().stablePos;
 	}
 }
 
@@ -800,9 +802,9 @@ void SetPosePos(Entity a_entity, Chunk& a_chunk)
 		// Stateを取得
 	ComponentHandle<PosePosState> posePosState = a_chunk.GetComponent<PosePosState>(a_entity);
 
-		// 基本座標を
+	// 基本座標を追加
 	pose->pos = fixedResult.Look().newPos;
-		// 自動移動分を更新して加算
+	// 自動移動分を更新して加算
 	if (motionResult.Look().isWarp)
 	{
 		motionTransform->motionPos = motionResult.Look().warpPos - pose->pos;
@@ -810,7 +812,11 @@ void SetPosePos(Entity a_entity, Chunk& a_chunk)
 	motionTransform->motionPos += motionResult.Look().posOffset;
 	pose->pos += motionTransform.Look().motionPos;
 
-	// 1フレーム分の揺れを加算
+	// 基本座標を追加
+	pose->stablePos = pose.Look().pos;
+
+
+	// 1フレーム限定の移動を加算
 	pose->pos += ephemeralResult.Look().posOffset;
 
 }
@@ -854,6 +860,7 @@ void SetCurrentPosePos(Entity a_entity, Chunk& a_chunk)
 	if (!pose.IsValid()) return;
 
 	pose->pos = TOFLOAT3(pos.Look());
+	pose->stablePos = pos.Look().stablePos;
 }
 
 void SetCurrentPoseRot(Entity a_entity, Chunk& a_chunk)
@@ -965,6 +972,8 @@ void ApplyPoseToTransform(Chunk& a_chunk)
 			pos->x = pose.Look().pos.x;
 			pos->y = pose.Look().pos.y;
 			pos->z = pose.Look().pos.z;
+
+			pos->stablePos = pose.Look().stablePos;
 		}
 		ComponentHandle<Rotation> rot = a_chunk.GetComponent<Rotation>(it);
 		if (rot.IsValid())

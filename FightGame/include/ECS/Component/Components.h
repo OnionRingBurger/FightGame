@@ -292,21 +292,19 @@ namespace Component
 	{
 		static constexpr TypeID kTypeId = 12;
 		static constexpr const char* kTypeName = "Position";
-		static constexpr int kVersion = 0;
+		static constexpr int kVersion = 1;
 
 		float x;
 		float y;
 		float z;
 
-		Position()
-			: Position(0.0f, 0.0f, 0.0f)
-		{
-		}
+		float3 stablePos;
 
 		Position(float a_x, float a_y, float a_z)
 			: x(a_x)
 			, y(a_y)
 			, z(a_z)
+			, stablePos(x, y, z)
 		{
 		}
 
@@ -314,6 +312,12 @@ namespace Component
 			: x(a_pos.x)
 			, y(a_pos.y)
 			, z(a_pos.z)
+			, stablePos(a_pos)
+		{
+		}
+
+		Position()
+			: Position(0.0f, 0.0f, 0.0f)
 		{
 		}
 	};
@@ -981,7 +985,7 @@ namespace Component
 		STAGE_CLEAR_MOVIE,
 		WHITEWAVESTART,
 		WHITEWAVEEND,
-		EFFECT_NONE,
+		EFFECT_NONE
 	};
 	// エフェクト生成
 	struct CreateEffect
@@ -1295,7 +1299,8 @@ namespace Component
 		FOLLOW_POS_FIXED_X = 1 << 0,
 		FOLLOW_POS_FIXED_Y = 1 << 1,
 		FOLLOW_POS_FIXED_Z = 1 << 2,
-		FOLLOW_POS_LOCALOFFSET = 1 << 3
+		FOLLOW_POS_LOCALOFFSET = 1 << 3,
+		FOLLOW_POS_STATIBLE = 1 << 4
 	};
 
 	// 座標追従
@@ -1678,10 +1683,13 @@ namespace Component
 		static constexpr int kVersion = 0;
 
 		float3 pos;
+		float3 stablePos;
+
 		float3 rot;
 
 		Pose()
 			: pos()
+			, stablePos()
 			, rot()
 		{
 		}
@@ -4042,6 +4050,31 @@ namespace Component
 		{
 
 		}
+	};
+
+	struct TitleSpawner
+	{
+		static constexpr TypeID kTypeId = 178;
+		static constexpr const char* kTypeName = "WaveComponent";
+		static constexpr int kVersion = 0;
+
+		// 生成位置、生成数
+		float3 spawnRange;
+		int spawnCount;
+
+		// 頻度
+		float duration;
+		float maxCooltime;
+
+
+		TitleSpawner(float3 a_spawnRange, int a_spawnCount, float a_maxCooltime)
+			: spawnRange(a_spawnRange)
+			, spawnCount(a_spawnCount)
+			, duration(0.0f)
+			, maxCooltime(a_maxCooltime)
+		{
+		}
+
 	};
 };
 

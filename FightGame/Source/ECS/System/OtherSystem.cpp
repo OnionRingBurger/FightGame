@@ -1,8 +1,10 @@
 #include "OtherSystem.h"
 
+#include <ctime>
 #include "DebugConsole.h"
 
-
+bool UpdateTitleSpawnerDuration(ComponentHandle<TitleSpawner>& a_spawner, const SystemContext& a_context);
+void SpawnTitleEffect(ComponentHandle<TitleSpawner>& a_spawner, ComponentHandle<Position>& a_position, Chunk& a_chunk);
 
 void ResetConsoleSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
@@ -276,4 +278,78 @@ void TheWorldSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemRespo
 	if (!isStandKey) return;
 	a_systemResponse.AddStopTime(0.5f, 0.5f, 0.1f);
 	
+}
+
+void TitleSpawnSystem(Chunk& a_chunk, const SystemContext& a_context)
+{
+	ComponentView view = a_chunk.GetView<ComponentTypes<Position, TitleSpawner>>();
+	for(auto it : view)
+	{
+		ComponentHandle<TitleSpawner> spawner = a_chunk.GetComponent<TitleSpawner>(it);
+
+		// クールタイム更新
+		bool isSpawn = UpdateTitleSpawnerDuration(spawner, a_context);
+		if (!isSpawn) continue;
+
+		ComponentHandle<Position> pos = a_chunk.GetComponent<Position>(it);
+		SpawnTitleEffect(spawner, pos, a_chunk);
+	}
+}
+
+bool UpdateTitleSpawnerDuration(ComponentHandle<TitleSpawner>& a_spawner, const SystemContext& a_context)
+{
+	// 継続時間を更新、待機する場合は抜ける
+	a_spawner->duration += a_context.deltaTime;
+	if (a_spawner.Look().duration < a_spawner.Look().maxCooltime) return false;
+
+	// 継続時間を初期化し、trueを返す
+	a_spawner->duration = 0.0f;
+	return true;
+}
+
+void SpawnTitleEffect(ComponentHandle<TitleSpawner>& a_spawner, ComponentHandle<Position>& a_position, Chunk& a_chunk)
+{
+	std::vector<std::string> colors = {
+	"Blue",
+	"Red",
+	"Purple",
+	"Green"
+	};
+
+	int rand = std::rand();
+	int colorType = rand % 4;
+
+	float3 defaultPos(TOFLOAT3(a_position.Look()));
+	float3 range = a_spawner.Look().spawnRange;
+	float3 randPos(
+		std::fmodf((float)rand, range.x * 2.0f) - range.x,
+		std::fmodf((float)rand, range.y * 2.0f) - range.y,
+		std::fmodf((float)rand, range.z * 2.0f) - range.z
+	);
+	float3 spawnPos = defaultPos + randPos;
+
+	for (int i = 0; i < a_spawner.Look().spawnCount; i++)
+	{
+		float3 rot(
+			(float)(std::rand() % 180 - 90),
+			(float)(std::rand() % 360),
+			0.0f
+		);
+
+		Entity fire = a_chunk.CreateNewEntity(
+			MOVE_AND_TRANSFORM_COMPONENT(
+				spawnPos,
+				rot,
+				float3(0.024f, 0.024f, 0.24f)
+			),
+			ModelKey("Floor"),
+			MoveForward(0.052f, 0.993f),
+			Force(float3(0.0f, -0.000025f, 0.0f), 1.0f),
+			AlphaBlendComponent(colors[colorType], "Alpha"),
+			LifeTime(210.0f)
+		);
+	}
+
+	PlaySound(LoadSound("Assets/Sound/titleeffect.mp3"));
+
 }

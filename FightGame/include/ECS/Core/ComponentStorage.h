@@ -70,7 +70,9 @@ public:
 
 	virtual bool Has(const Entity&) override;
 	virtual void Delete(Entity) override;
-	void Add(Entity, T components);
+	void Add(Entity a_entityID, T components);
+	void Set(Entity a_entityID, T a_component);
+
 	ComponentHandle<T> Get(Entity);
 
 	virtual std::vector<Entity>& GetHaveEntities() override;
@@ -154,6 +156,21 @@ inline void ComponentStorage<T>::Add(Entity a_entityID, T a_component)
 
 	components.push_back(ComponentPack(a_component, 0));
 	
+}
+
+template<typename T>
+inline void ComponentStorage<T>::Set(Entity a_entityID, T a_component)
+{
+	// •Û‚µ‚Ä‚¢‚È‚©‚Á‚½ê‡’Ç‰Á‚µ‚Ä”²‚¯‚é
+	if (!Has(a_entityID))
+	{
+		Add(a_entityID, a_component);
+		return;
+	};
+
+	// •Û‚µ‚Ä‚¢‚½ê‡‚Íã‘‚«
+	components.at(indexMap.at(a_entityID)) = ComponentPack(a_component, 0);
+
 }
 
 template<typename T>

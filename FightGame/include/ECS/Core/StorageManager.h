@@ -26,6 +26,10 @@ public:
 	
 	template<typename T>
 	void AddComponent(Entity, T);
+
+	template<typename T>
+	inline void SetComponent(Entity enitity, T component);
+
 	/**
 	 * @fn
 	 * コンポーネントを削除する
@@ -84,7 +88,25 @@ inline void StorageManager::AddComponent(Entity entity, T components)
 	storage->Add(entity, components);
 }
 
+template<typename T>
+inline void StorageManager::SetComponent(Entity entity, T component)
+{
+	// ハッシュ値を作成しStorageが存在するか確認
+	TypeID id = T::kTypeId;
+	auto it = storages.find(id);
 
+	// 存在しなかった場合新たにStorageを作成
+	if (it == storages.end())
+	{
+		storages[id] = std::make_shared<ComponentStorage<T>>();
+	}
+
+	// storagesをキャストし、値を返す
+	ComponentStorage<T>* storage = static_cast<ComponentStorage<T>*>(storages.at(id).get());
+
+	// 上書き追加
+	storage->Set(entity, component);
+}
 
 
 template<typename UseComponentTypes>

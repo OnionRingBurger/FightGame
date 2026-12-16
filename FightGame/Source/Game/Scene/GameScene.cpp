@@ -9,7 +9,7 @@
 #include "TutorialWorld.h"
 #include "StartupWorld.h"
 
-constexpr const char* kStartWorld = "Title";
+constexpr const char* kStartWorld = "Startup";
 
 GameScene::GameScene(
 	IModelCacheAcquisition& a_modelCache,

@@ -297,6 +297,18 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 		UseShadowShader()
 	);
 
+	Entity floor6 = newChunk.CreateNewEntity(
+		MOVE_AND_TRANSFORM_COMPONENT(
+			float3(-kDebugWorldSize.x / 2.0f - 9.5f, -40.0f, -9.5f) + kDefaultWorldPosition,
+			float3(7.0f, 3.0f, -2.0f),
+			float3(1.2f, 69.0f, 2.2f)
+		),
+		RailFly(1.0f, 0.014f),
+		ModelKey("Floor"),
+		floorColor,
+		UseShadowShader()
+	);
+
 
 	// ï«ñ Çê∂ê¨
 	Entity wall = newChunk.CreateNewEntity(
@@ -446,15 +458,6 @@ void ProtoWorld::StageToComponent(std::vector<std::string>& phaseKeys, Component
 
 void ProtoWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, SystemResponse& a_response, AIManager& a_aiManager, ComponentsSerialize& a_serialize)
 {
-	// ??Åg??n???????????????Å˜???s??
-	// Physics?n?????????s??
-	//WorldPowerSystem(a_chunk, a_context);
-	//VelocitySystem(a_chunk, a_context); //oo
-	//AngularVelocitySystem(a_chunk, a_context);
-	////ColliderSystem(a_chunk, a_context);
-	////ColliderCheckSystem(a_chunk, a_context);
-	//SectorCheckSystem(a_chunk, a_context);
-	//ColliderBackSystem(a_chunk, a_context);//o
 
 
 	// ?ÅN???ÅgÅg?????ÅÒ????????????L???ÅÒ?N?^?[???X?e?[?g????Åf?????

@@ -368,6 +368,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			break;
 		}
 
+
 		}
 
 

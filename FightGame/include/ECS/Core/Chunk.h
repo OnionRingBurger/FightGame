@@ -26,8 +26,13 @@ public:
 	template<typename T>
 	ComponentHandle<T> GetComponent(Entity);
 
+	// 新しくコンポーネントを上書きして登録する
 	template<typename T>
 	void AddComponent(Entity, T);
+
+	// 既に存在しているコンポーネントを上書きして登録する
+	template<typename T>
+	void SetComponent(Entity, T);
 
 	void DeleteChunkEntity(Entity);
 
@@ -81,6 +86,14 @@ inline void Chunk::AddComponent(Entity a_entity, T a_component)
 	if (!entitesManager.IsEntityIsAlive(a_entity)) return;
 
 	storageManager.AddComponent<T>(a_entity, a_component);
+}
+
+template<typename T>
+inline void Chunk::SetComponent(Entity a_entity, T a_component)
+{
+	if (!entitesManager.IsEntityIsAlive(a_entity)) return;
+
+	storageManager.SetComponent(a_entity, a_component);
 }
 
 template<typename UseComponentsTypes>
