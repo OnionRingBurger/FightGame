@@ -16,6 +16,7 @@ void SetCurrentPoseRot(Entity a_entity, Chunk& a_chunk);
 bool IsSetFixedPos(const ComponentHandle<PosePosState>& a_posePosState, const std::vector<PosePosStateEnum>& a_setPoseState);
 bool IsSetFixedRot(const ComponentHandle<PoseRotState>& a_posePosState, const std::vector<PoseRotStateEnum>& a_setPoseState);
 float3 GetLookRot(Chunk& a_chunk, const Entity user, const Entity target);
+float ShakeCorrection(float a_rate, ShakeType type);
 
 // “ü—ÍˆÚ“®
 void InputMoveSystem(Chunk& a_chunk, const SystemContext& a_context)
@@ -617,9 +618,10 @@ void ShakeSystem(Chunk& a_chunk, const SystemContext& a_context)
 		// Šp“x‚ğ‚Á‚Ä‚¢‚éê‡‚ÍŒü‚¢‚Ä‚é•ûŒü‚Éi‚Ş‚æ‚¤‚É‚·‚é
 		ComponentHandle<Rotation> rot = a_chunk.GetComponent<Rotation>(it);
 
-		float powerRate = 1.0f;
-		powerRate = Lerp(1.0f, shake.Look().decayRate, shake.Look().elapsedTime / (shake.Look().elapsedTime + shake.Look().shakeTime));
+		float defaultRate = 1.0f;
+		defaultRate = Lerp(1.0f, shake.Look().decayRate, shake.Look().elapsedTime / (shake.Look().elapsedTime + shake.Look().shakeTime));
 
+		float powerRate = ShakeCorrection(defaultRate, shake.Look().type);
 
 		matrix *= DirectX::XMMatrixTranslation(
 			Noise((shake.Look().elapsedTime + kNoiseXTimeOffsert) * shake.Look().shakeAmplitude.x) * shake.Look().shakePower.x * powerRate,
@@ -638,6 +640,20 @@ void ShakeSystem(Chunk& a_chunk, const SystemContext& a_context)
 		result->posOffset.y += offset.y;
 		result->posOffset.z += offset.z;
 	}
+}
+
+float ShakeCorrection(float a_rate, ShakeType type)
+{
+	// í—Ş‚É‰‚¶‚Ä•â³‚ğ‘‚¯‚é
+	switch (type)
+	{
+		// 2æ
+	case SHAKE_POW:
+		return std::pow(a_rate, 2.0f);
+
+	}
+
+	return a_rate;
 }
 
 void PhysicsPoseSystem(Chunk& a_chunk, const SystemContext& a_context)

@@ -31,7 +31,7 @@ void PlayerDeadSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemRes
 		float3 shakeAmp = float3(2.5f, 2.5f, 2.5f);
 		float shakeTime = 300.0f;
 		
-		AddShakeEffect(a_chunk, it, shakePower, shakeAmp, shakeTime, 1.0f);
+		a_chunk.SetComponent(it, ShakeComponent(shakePower, shakeAmp, shakeTime, 1.0f));
 
 		// Ž€–SŽž‚Ì‰¹‚ð—¬‚·
 		PlaySound(LoadSound("Assets/Sound/dead.mp3"));

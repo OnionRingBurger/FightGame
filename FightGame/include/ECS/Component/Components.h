@@ -2024,12 +2024,18 @@ namespace Component
 
 	};
 
+	enum ShakeType
+	{
+		SHAKE_DEFAULT,
+		SHAKE_POW
+	};
+
 	// U“®‹@”\
 	struct ShakeComponent
 	{
 		static constexpr TypeID kTypeId = 95;
 		static constexpr const char* kTypeName = "ShakeComponent";
-		static constexpr int kVersion = 0;
+		static constexpr int kVersion = 1;
 
 		// U“®ŠÔ
 		float shakeTime;
@@ -2041,13 +2047,16 @@ namespace Component
 		float elapsedTime;
 		//! U“®•Ï‰»‚ÌÅI”{—¦
 		float decayRate;
+		// U“®ƒ^ƒCƒv
+		ShakeType type;
 
-		ShakeComponent(float3 a_shakePower, float3 a_shakeAmplitude, float shakeTime, float a_decayRate)
+		ShakeComponent(float3 a_shakePower, float3 a_shakeAmplitude, float shakeTime, float a_decayRate, ShakeType a_type = SHAKE_DEFAULT)
 			: shakePower(a_shakePower)
 			, shakeAmplitude(a_shakeAmplitude)
 			, shakeTime(shakeTime)
 			, elapsedTime(0.0f)
 			, decayRate(a_decayRate)
+			, type(a_type)
 		{
 		}
 

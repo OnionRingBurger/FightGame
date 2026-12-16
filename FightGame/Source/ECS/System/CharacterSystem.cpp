@@ -223,9 +223,11 @@ namespace
 			a_attacker,
 			AttackStartupAction(a_attackPower.startupTime, a_attackIndex, telegraph));
 
+		// プレイヤーを振動させる
+		float shakePower = a_attackPower.damageValue / 2.0f + 1.5f;
 		a_chunk.SetComponent(
 			a_attacker,
-			ShakeComponent(float3(0.005f, 0.005f, 0.005f), float3(0.5f, 0.5f, 0.5f), a_attackPower.startupTime, 5.0f)
+			ShakeComponent(float3(0.002f, 0.002f, 0.002f), float3(0.4f, 0.4f, 0.4f), a_attackPower.startupTime, shakePower, SHAKE_POW)
 		);
 		
 	}
@@ -1340,16 +1342,16 @@ void AttackHitSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResp
 			float3 cameraShakePower = isGuard ? float3(0.15f, 0.15f, 0.0f) : float3(0.025f, 0.025f, 0.00f) * cameraPowerRate;
 			float3 cameraShakeAmp = float3(0.15f, 0.15f, 0.15f);
 			float cameraShakeTime = isGuard ? 4.0f : 6.0f;
-			AddShakeEffect(a_chunk, camera, cameraShakePower, cameraShakeAmp, cameraShakeTime, 0.5f);
+			a_chunk.SetComponent(camera, ShakeComponent(cameraShakePower, cameraShakeAmp, cameraShakeTime, 0.5f));
 
-
+			// キャラクターを揺らす
 			float3 shakePower = isGuard ? float3(0.15f, 0.15f, 0.15f) : float3(0.05f, 0.05f, 0.05f);
 			float3 shakeAmp = float3(0.5f, 0.5f, 0.5f);
 			float shakeTime = isGuard ? 15.0f : 21.0f;
 			ComponentHandle<ShakeComponent> hitterShake = a_chunk.GetComponent<ShakeComponent>(it);
-			AddShakeEffect(a_chunk, it, shakePower, shakeAmp, shakeTime, 0.5f);
+			a_chunk.SetComponent(it, ShakeComponent(shakePower, shakeAmp, shakeTime, 0.5f));
 
-
+			// ヒットストップ
 			a_response.AddStopTime(waitTime, 10.0f, 0.05f);
 
 

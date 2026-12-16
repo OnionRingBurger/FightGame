@@ -120,7 +120,7 @@ void BossDeadSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemRespo
 		float3 shakeAmp = float3(0.20f, 0.20f, 0.0f);
 		float shakeTime = 30.0f;
 		
-		AddShakeEffect(a_chunk, camera, shakePower, shakeAmp, shakeTime, 0.5f);
+		a_chunk.SetComponent(camera, ShakeComponent(shakePower, shakeAmp, shakeTime, 0.5f));
 
 		// ResetSound();
 
@@ -138,7 +138,7 @@ void BossDeadSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemRespo
 
 		// U“®Aˆê’â~‚ğ’Ç‰Á
 		a_response.AddStopTime(300.0f, 300.0f, 0.03f);
-		AddShakeEffect(a_chunk, it, float3(0.02f, 0.02f, 0.02f), float3(2.5f, 2.5f, 2.5f), 600.0f, 15.5f);
+		a_chunk.SetComponent(it, ShakeComponent(float3(0.02f, 0.02f, 0.02f), float3(2.5f, 2.5f, 2.5f), 600.0f, 15.5f));
 
 
 		Entity effect = a_chunk.CreateNewEntity(

@@ -198,22 +198,6 @@ void RegisterAllAttackSectorsFromAttackData(int a_circumferenceCount)
 	}
 }
 
-void AddShakeEffect(Chunk& a_chunk, Entity a_entity, float3 a_power, float3 a_amp, float a_time, float a_rate)
-{
-	ComponentHandle<ShakeComponent> hitterShake = a_chunk.GetComponent<ShakeComponent>(a_entity);
-	if (hitterShake.IsValid())
-	{
-		hitterShake->shakePower = a_power;
-		hitterShake->shakeAmplitude = a_amp;
-		hitterShake->elapsedTime = 0.0f;
-		hitterShake->shakeTime = a_time;
-		hitterShake->decayRate = a_rate;
-	}
-	else
-	{
-		a_chunk.AddComponent(a_entity, ShakeComponent(a_power, a_amp, a_time, a_rate));
-	}
-}
 
 void AddUIShakeEffect(Chunk& a_chunk, Entity a_entity, float2 a_basePos, float2 a_power, float2 a_amp, float a_maxShakeTime, float a_maxStopTime, float a_rate)
 {

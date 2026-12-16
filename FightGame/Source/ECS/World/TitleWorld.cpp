@@ -198,64 +198,6 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 	// BGMÄ¶
 	PlaySound(LoadSound("Assets/Sound/title.mp3", true));
 
-
-	for (int i = 0; i < 30; i++)
-	{
-		float3 rot(
-			(float)(std::rand() % 180 - 90),
-			(float)(std::rand() % 360),
-			0.0f
-		);
-
-		Entity fire = newChunk.CreateNewEntity(
-			MOVE_AND_TRANSFORM_COMPONENT(
-				float3(5.0f, -8.5f, 0.0f),
-				rot,
-				float3(0.024f, 0.024f, 0.24f)
-			),
-			ModelKey("Floor"),
-			MoveForward(0.039f, 0.993f),
-			Force(float3(0.0f, -0.000025f, 0.0f), 1.0f),
-			AlphaBlendComponent("Blue", "Alpha"),
-			LifeTime(370.0f)
-		);
-	}
-
-	for (int i = 0; i < 30; i++)
-	{
-		float3 rot(
-			(float)(std::rand() % 180 - 90),
-			(float)(std::rand() % 360),
-			0.0f
-		);
-
-		Entity fire = newChunk.CreateNewEntity(
-			MOVE_AND_TRANSFORM_COMPONENT(
-				float3(-3.0f, -7.5f, 0.0f),
-				rot,
-				float3(0.024f, 0.024f, 0.24f)
-			),
-			ModelKey("Floor"),
-			MoveForward(0.052f, 0.993f),
-			Force(float3(0.0f, -0.000025f, 0.0f), 1.0f),
-			AlphaBlendComponent("Red", "Alpha"),
-			LifeTime(280.0f)
-		);
-	}
-
-	Entity titleSpawner = newChunk.CreateNewEntity(
-		Position(0.0f, -8.0f, 0.0f),
-		TitleSpawner(float3(5.0f, 1.0f, 3.0f), 30, 300.0f)
-	);
-
-	Entity titleSpawner2 = newChunk.CreateNewEntity(
-		Position(0.0f, -8.0f, 0.0f),
-		TitleSpawner(float3(5.0f, 1.0f, 3.0f), 30, 225.0f)
-	);
-
-	PlaySound(LoadSound("Assets/Sound/titleeffect.mp3"));
-
-
 	return newChunk;
 }
 
