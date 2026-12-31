@@ -69,7 +69,6 @@ void BeginDrawDirectX();
 void EndDrawDirectX();
 
 void SetRenderTargets(UINT num, RenderTarget** ppViews, DepthStencil* pView);
-// !!!New!!!
 void SetDepthStencilTarget(DepthStencil* pView);
 void RestoreDefaultRenderTargets();
 void SetCullingMode(D3D11_CULL_MODE cull);

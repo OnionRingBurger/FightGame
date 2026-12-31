@@ -12,6 +12,7 @@ constexpr const char* startWorld = "GameControllerUI";
 CreateGameWorld::CreateGameWorld(IModelCacheAcquisition& a_modelCache,
 	IUICacheAcquisition& a_uiCache,
 	IEffectCacheAcquisition& a_effectCache,
+	IAnimationCacheAcquisition& a_animationCache,
 	std::function<void(int)> a_tutorialRequest,
 	Input& a_input,
 	ComponentsSerialize& a_serialize,
@@ -19,6 +20,7 @@ CreateGameWorld::CreateGameWorld(IModelCacheAcquisition& a_modelCache,
 	World(a_modelCache,
 		a_uiCache,
 		a_effectCache,
+		a_animationCache,
 		a_tutorialRequest,
 		a_input,
 		a_serialize,
@@ -63,7 +65,6 @@ void CreateGameWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, System
 
 void CreateGameWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemResponse& a_systemResponse, AIManager& a_aiManager, ComponentsSerialize& a_serialize)
 {
-	// !!!New!!!
 	if (isLoad)
 	{
 		isLoad = false;
@@ -120,7 +121,6 @@ void CreateGameWorld::HandleSystemResponse(SystemResponse& a_response)
 		isSave = true;
 	}
 
-	// !!!New!!!
 	if (response.IsLoad())
 	{
 		isLoad = true;

@@ -9,14 +9,11 @@ public:
 	DrawResources();
 	~DrawResources();
 
-	// !!!New!!!
 	HRESULT Init();
 
-	// !!!New!!!
 	ShadowMap* GetShadowMap();
 	const ShadowMap* GetShadowMap() const;
 
-	// !!!New!!!
 	void BeginShadowWrite();
 	void EndShadowWrite();
 

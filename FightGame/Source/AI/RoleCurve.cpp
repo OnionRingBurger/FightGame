@@ -31,28 +31,24 @@ float ClampRoleKnob01(float value)
 	return std::clamp(value, 0.0f, 1.0f);
 }
 
-// !!!New!!!
 float DistFocusToCoefficient(float distFocus01)
 {
 	const float t = ClampRoleKnob01(distFocus01);
 	return Lerp(kDistCoeffLoose, kDistCoeffTight, t);
 }
 
-// !!!New!!!
 float FarnessPrefToCoefficient(float farnessPref01)
 {
 	const float t = ClampRoleKnob01(farnessPref01);
 	return Lerp(kFarnessCoeffClose, kFarnessCoeffFar, t);
 }
 
-// !!!New!!!
 float HitSensitivityToCoefficient(float hitSensitivity01)
 {
 	const float t = ClampRoleKnob01(hitSensitivity01);
 	return Lerp(kHitCoeffSlow, kHitCoeffFast, t);
 }
 
-// !!!New!!!
 float StanceStickinessToCoefficient(float stanceStickiness01)
 {
 	const float t = ClampRoleKnob01(stanceStickiness01);

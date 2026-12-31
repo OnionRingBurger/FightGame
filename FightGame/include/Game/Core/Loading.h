@@ -12,15 +12,22 @@
 #include "DebugConsole.h"
 #include "ECSTypes.h"
 #include "ComponentsSerialize.h"
-// TODO 苦肉の策
-#include "UICache.h"
+#include "Animation.h"
 #include "FontFileLoadCache.h"
 #include <wrl/client.h>
-// !!!New!!!
 #include "ThreadSafeQueue.h"
+// TODO 苦肉の策で使ってる
+#include "UICache.h"
 
-using modelLoadData = std::pair<std::string, float>;
 using Microsoft::WRL::ComPtr;
+
+/////////////////////////////////////////
+// LoadData
+// 各データ読み込むうえで必要な情報
+// どのような順番でも読み込めるよう、
+// 事前にJobにする内容を保持する構造体
+/////////////////////////////////////////
+using modelLoadData = std::pair<std::string, float>;
 
 struct effectLoadData
 {
@@ -51,6 +58,19 @@ struct JsonPrefabLoadData
 	std::string key;
 };
 
+struct AnimationLoadData
+{
+	std::string key;
+	std::string fileName;
+};
+
+
+///////////////////////////////////////
+// Job
+// 実際に読み込む際に受け渡し、
+// 読み込み状態を保持する構造体
+// 読み込み中かどうかもこれで確認する
+///////////////////////////////////////
 struct ModelLoadJob
 {
 	std::string key;
@@ -155,7 +175,6 @@ struct TextUILoadJob
 	std::string formatKey;
 	float width;
 	float height;
-	// !!!New!!!
 	ComPtr<IDWriteTextFormat> format;
 
 	TextUILoadJob(
@@ -193,6 +212,35 @@ struct JsonPrefabLoadJob
 	{
 	}
 };
+
+struct AnimationLoadJob
+{
+	std::shared_ptr<std::atomic_bool> const endFlagPointer;
+	std::string key;
+	std::string fileName;
+
+	AnimationLoadJob(
+		std::shared_ptr<std::atomic_bool> const a_endFlagPointer,
+		std::string a_key,
+		std::string a_fileName
+	)
+		: endFlagPointer(a_endFlagPointer)
+		, key(a_key)
+		, fileName(a_fileName)
+	{
+
+	}
+};
+
+
+//////////////////////////////////
+// Result
+// 読み込み結果を登録する構造体
+// このデータをメインループに
+// 結果として返すことでCacheに
+// 読み込んだデータが登録される
+//////////////////////////////////
+
 
 struct ModelLoadResult
 {
@@ -296,7 +344,7 @@ struct TextUILoadResult
 
 };
 
-// JsonでPrefabを読み込む際のもの
+// JsonでPrefabを読み込むための構造体
 struct JsonPrefabLoadResult
 {
 	// 読み込んだScene毎のPrefab
@@ -313,7 +361,29 @@ struct JsonPrefabLoadResult
 	}
 };
 
-// !!!New!!!
+// アニメーションを
+struct AnimationLoadResult
+{
+	// 読み込み終わったキー
+	std::string key;
+	// 読み込み終わったアニメーション
+	std::unique_ptr<Animation> animation;
+
+	AnimationLoadResult(
+		std::string a_key,
+		std::unique_ptr<Animation> a_animation)
+		: key(a_key)
+		, animation(std::move(a_animation))
+	{
+	}
+
+	AnimationLoadResult()
+		: key()
+		, animation()
+	{
+	}
+};
+
 struct LoadJobQueues
 {
 	ThreadSafeQueue<ModelLoadJob> model;
@@ -323,9 +393,9 @@ struct LoadJobQueues
 	ThreadSafeQueue<TextFormatLoadJob> textFormat;
 	ThreadSafeQueue<TextUILoadJob> textUI;
 	ThreadSafeQueue<JsonPrefabLoadJob> jsonPrefab;
+	ThreadSafeQueue<AnimationLoadJob> animation;
 };
 
-// !!!New!!!
 struct LoadResultQueues
 {
 	ThreadSafeQueue<ModelLoadResult> model;
@@ -335,6 +405,7 @@ struct LoadResultQueues
 	ThreadSafeQueue<TextFormatLoadResult> textFormat;
 	ThreadSafeQueue<TextUILoadResult> textUI;
 	ThreadSafeQueue<JsonPrefabLoadResult> jsonPrefab;
+	ThreadSafeQueue<AnimationLoadResult> animation;
 };
 
 // ロードする内容
@@ -346,6 +417,8 @@ struct LoadDatas
 	std::vector<textFormatData> textFormat;
 	std::vector<textUILoadData> textUI;
 	std::vector<JsonPrefabLoadData> jsonPrefab;
+	std::vector<AnimationLoadData> animation;
+
 };
 
 // 読み込みパス
@@ -362,7 +435,6 @@ EffectLoadResult LoadEffect(const EffectLoadJob& job);
 TextFormatLoadResult LoadFormat(const TextFormatLoadJob& a_job, FontFileLoadCache& a_fontFileCache);
 TextUILoadResult LoadTextUI(const TextUILoadJob& a_job);
 
-// !!!New!!!
 void WorkerLoop(
 	LoadJobQueues& a_jobQueues,
 	LoadResultQueues& a_resultQueues,

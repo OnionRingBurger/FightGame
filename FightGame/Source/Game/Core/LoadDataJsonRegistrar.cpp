@@ -169,6 +169,32 @@ namespace
 			a_loadDatas.textUI.push_back(data);
 		}
 	}
+
+	void RegisterAnimationFromJson(LoadDatas& a_loadDatas, const nlohmann::json& a_array)
+	{
+		if (!a_array.is_array())
+		{
+			return;
+		}
+
+		// データを取得
+		for (const nlohmann::json& entry : a_array)
+		{
+			if (!entry.is_object())
+			{
+				continue;
+			}
+			if (!entry.contains("key") || !entry["key"].is_string())
+			{
+				continue;
+			}
+
+			AnimationLoadData data;
+			data.key = entry["key"].get<std::string>();
+			data.fileName = entry["fileName"].get<std::string>();
+			a_loadDatas.animation.push_back(data);
+		}
+	}
 }
 
 // 外部から登録先を取得
@@ -223,6 +249,10 @@ bool LoadDataJsonRegistrar::RegisterFromManifest(const LoadManifestPaths& a_path
 	if (json.contains("jsonPrefab") && json["jsonPrefab"].is_string())
 	{
 		loadDatas.jsonPrefab.push_back({ json["jsonPrefab"].get<std::string>() });
+	}
+	if (json.contains("animation"))
+	{
+		RegisterAnimationFromJson(loadDatas, json["animation"]);
 	}
 
 	return true;

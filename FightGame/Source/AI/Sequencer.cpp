@@ -1,6 +1,5 @@
 #include "AI/Sequencer.h"
 
-// !!!New!!!
 Sequencer::Sequencer() 
 	: CompositeNode()
 {

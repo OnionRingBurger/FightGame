@@ -14,13 +14,11 @@ public:
 
 	virtual void ResetRequest() override;
 
-	// !!!New!!!
 	void StageRequest(int a_index);
 	bool IsStageRequest();
 	int GetStageIndex();
 
 private:
-	// !!!New!!!
 	bool isStageRequest;
 	int stageIndex;
 };

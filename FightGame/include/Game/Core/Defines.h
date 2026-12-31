@@ -8,6 +8,7 @@
 
 static const int FPS = 60;
 static const float fFPS = static_cast<float>(FPS);
+constexpr float kMaxDeltaTime = 10.0f;
 
 // リソースパス
 #define ASSET(path)	"Assets/"path
@@ -41,6 +42,7 @@ constexpr const char* kSaveDataPath = "Assets/Data/SaveData.json";
 
 constexpr const char* kTestEffect = "Freeze.efk";
 
+constexpr const char* kAnimationAssetPath = "Assets/Animation/";
 constexpr const char* kSoundAssetPath = "Assets/Sound/";
 constexpr const char* kFontAssetPath = "Assets/Font/";
 

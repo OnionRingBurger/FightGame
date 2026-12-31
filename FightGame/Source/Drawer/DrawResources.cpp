@@ -36,7 +36,6 @@ const ShadowMap* DrawResources::GetShadowMap() const
 
 void DrawResources::BeginShadowWrite()
 {
-	// !!!New!!!
 	if (!m_shadowMap.IsValid())
 	{
 		return;
@@ -47,6 +46,5 @@ void DrawResources::BeginShadowWrite()
 
 void DrawResources::EndShadowWrite()
 {
-	// !!!New!!!
 	RestoreDefaultRenderTargets();
 }

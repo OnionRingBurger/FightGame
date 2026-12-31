@@ -1,6 +1,5 @@
 #include "AI/RootNode.h"
 
-// !!!New!!!
 RootNode::RootNode()
 {
 	SetNodePosition(0, 0);
@@ -12,7 +11,6 @@ RootNode::~RootNode()
 
 bool RootNode::AddNode(std::unique_ptr<Node> child)
 {
-	// !!!New!!!
 	if (!child)
 	{
 		return false;
@@ -29,7 +27,6 @@ bool RootNode::AddNode(std::unique_ptr<Node> child)
 
 Node::Status RootNode::Tick(AIContext& context, const AIBlackboard& blackBord, AIMind& mind, const AISystemInfo& systemInfo, AIResult& result, float deltaTime)
 {
-	// !!!New!!!
 	// Root のみが Context に自身(0)と最初の子カーソル(0)を登録する
 	if (context.nodeIndexes.empty())
 	{

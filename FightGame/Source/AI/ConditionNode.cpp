@@ -1,6 +1,5 @@
 #include "AI/ConditionNode.h"
 
-// !!!New!!!
 ConditionNode::ConditionNode()
 {
 }

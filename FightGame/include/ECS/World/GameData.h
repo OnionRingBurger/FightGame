@@ -63,3 +63,27 @@ constexpr const char* kDecalTextureKey = "Decal";
 constexpr int kMaxSectorDecals = 8;
 constexpr float3 kSectorDecalColor = float3(0.15f, 0.05f, 0.02f);
 constexpr float kSectorDecalAlpha = 0.55f;
+
+// ÉgÉåÉCÉãÇÃê›íË
+constexpr int kTrailVertexSize = 16;
+constexpr int kTrailAtlasSize = 6;
+constexpr const char* kTraileTextureKey = "DamageEffectAtlas";
+
+enum GameDrawPriority
+{
+	PriorityDefaultDraw,
+	PriorityEffectDrawLow,
+	PriorityEffectDraw,
+	PriorityEffectDrawHigh,
+	PriorityUIDrawLow,
+	PriorityUIDraw,
+	PriorityUIDrawHigh,
+	PriorityResultDrawLow,
+	PriorityResultDraw,
+	PriorityResultDrawHigh,
+	PriorityFadeDrawLow,
+	PriorityFadeDraw,
+	PriorityFadeDrawHigh
+
+
+};

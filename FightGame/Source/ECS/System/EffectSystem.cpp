@@ -122,11 +122,11 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		{
 			// フェードイン画像を生成速度を分けて2枚重ねて出す
 			Entity whiteFade = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
+				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_UP, 0.01f)
 			);
 			Entity whiteBack = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
+				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_UP, 0.006f)
 			);
 
@@ -137,12 +137,12 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		{
 			// 生成速度を2毎分けてフェードを解除
 			Entity whiteFadeClear = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_DOWN, 0.03f)
 			);
 
 			Entity whiteBackClear = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_DOWN, 0.0225f)
 			);
 
@@ -153,12 +153,12 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		{
 			// 上のフェードの高速版
 			Entity whiteMiniFade = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
+				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_UP, 0.02f)
 			);
 
 			Entity whiteMiniBack = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
+				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_UP, 0.015f)
 			);
 
@@ -168,12 +168,12 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		{
 			// 上のフェード解除の高速版
 			Entity whiteMiniFadeClear = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("WhiteFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_DOWN, 0.08f)
 			);
 
 			Entity whiteMiniBackClear = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_DOWN, 0.12f)
 			);
 
@@ -186,11 +186,11 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			// 上のフェードの暗い版
 			// フェードイン画像を生成速度を分けて2枚重ねて出す
 			Entity darkFadeMini = a_chunk.CreateNewEntity(
-				UIComponent("DarkFadeMini", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
+				UIComponent("DarkFadeMini", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_UP, 0.005f)
 			);
 			Entity darkFade = a_chunk.CreateNewEntity(
-				UIComponent("DarkFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f),
+				UIComponent("DarkFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_UP, 0.004f)
 			);
 
@@ -202,11 +202,11 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			// 上のフェードの暗い版
 			// 生成速度を2毎分けてフェードを解除
 			Entity darkFadeMiniClear = a_chunk.CreateNewEntity(
-				UIComponent("DarkFadeMini", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("DarkFadeMini", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_DOWN, 0.02f)
 			);
 			Entity darkFadeClear = a_chunk.CreateNewEntity(
-				UIComponent("DarkFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("DarkFade", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 				FadeUI(FADE_DOWN, 0.006f)
 			);
 
@@ -266,7 +266,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 		{
 			// 戦闘開始演出
 			Entity battleStart = a_chunk.CreateNewEntity(
-				UIComponent("BattleStart", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("BattleStart", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDraw),
 				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset, 18.0f),
 				UIScaleLerp(float2(0.6f * 5.8f, 0.48f * 5.8f), float2(0.6f, 0.48f), 18.0f),
 				LifeTime(130.0f),
@@ -283,20 +283,20 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 			// 半透明の背景
 			Entity gameClearBack = a_chunk.CreateNewEntity(
-				UIComponent("ClearBack", float2(0.0f, 0.0f) + posOffset, float2(4.0f, 4.0f * (SCREEN_WIDTH / SCREEN_HEIGHT)), -10.0f + angleOffset, 0.3f, float2(), float2(7.0f, 7.0f)),
+				UIComponent("ClearBack", float2(0.0f, 0.0f) + posOffset, float2(4.0f, 4.0f * (SCREEN_WIDTH / SCREEN_HEIGHT)), -10.0f + angleOffset, 0.3f, float2(), float2(7.0f, 7.0f), true, PriorityResultDrawLow),
 				UVMove(float2(0.02f, 0.0f)),
 				LifeTime(100.0f)
 			);
 			
 			// クリア時の上からUIを落とす演出
 			Entity gameClearFream = a_chunk.CreateNewEntity(
-				UIComponent("GameEndFrame", float2(0.0f, 0.2f) + posOffset, float2(1.5f, 1.5f), 0.0f + angleOffset, 1.0f),
+				UIComponent("GameEndFrame", float2(0.0f, 0.2f) + posOffset, float2(1.5f, 1.5f), 0.0f + angleOffset, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDraw),
 				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset + 0.01f, 25.0f),
 				UIScaleLerp(float2(2.1f * 5.8f, 1.5f * 5.8f), float2(2.1f, 1.5f), 25.0f),
 				LifeTime(100.0f)
 			);
 			Entity gameClear = a_chunk.CreateNewEntity(
-				UIComponent("GameEnd", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("GameEnd", float2(0.0f, 4.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDraw),
 				UIPosLerp(float2(0.0f, 2.0f) + posOffset, posOffset, 25.0f),
 				UIScaleLerp(float2(1.0f * 5.8f, 0.66f * 5.8f), float2(1.0, 0.66f), 25.0f),
 				LifeTime(100.0f)
@@ -324,7 +324,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 					float3(-1.0f, 0.0f, 0.0f),
 					float3(1.0f, 1.0f, 1.0f)
 				),
-				UIComponent("StageClear",float2(), float2(3.35f, 1.0f), 0.0f),
+				UIComponent("StageClear",float2(), float2(3.35f, 1.0f), 0.0f, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDraw),
 				SpriteComponent(float3(), float3(0.0f, 30.0f, 0.0f), true),
 				LeapPosComponent(true, float3(0.0f, 1.6f, 20.0f) + kClearWorldPosition, float3(0.0f, 1.7f, 2.0f) + kClearWorldPosition, 45.0f),
 				PosePosState(POSE_POS_LEAP),
@@ -342,7 +342,7 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			float2 endPos = float2(0.0f, 0.0f) + posOffset;
 
 			Entity clearCameraWave = a_chunk.CreateNewEntity(
-				UIComponent("ClearCameraChange", startPos, float2(3.5f, 3.0f), 90.0f + angleOffset, 1.0f),
+				UIComponent("ClearCameraChange", startPos, float2(3.5f, 3.0f), 90.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDraw),
 				UIPosLerp(startPos, endPos, 15.00)
 			);
 
@@ -356,13 +356,38 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 			float2 endPos = float2(3.0f, 0.0f) + posOffset;
 
 			Entity clearCameraWave = a_chunk.CreateNewEntity(
-				UIComponent("ClearCameraChange", startPos, float2(3.5f, 3.0f), 90.0f + angleOffset, 1.0f, float2(1.0f, 0.0f)),
+				UIComponent("ClearCameraChange", startPos, float2(3.5f, 3.0f), 90.0f + angleOffset, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDraw),
 				UIPosLerp(startPos, endPos, 9.00)
 			);
 
 			Entity whiteMiniBackClear = a_chunk.CreateNewEntity(
-				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				UIComponent("WhiteFadeBack", float2(0.0f, 0.0f) + posOffset, float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDraw),
 				FadeUI(FADE_DOWN, 0.12f)
+			);
+
+			break;
+		}
+
+		case THUNDER_FADE:
+		{
+			// シーン雷のフラッシュバック演出
+			Entity thunderFade = a_chunk.CreateNewEntity(
+				Name("ThunderFade"),
+				UIComponent("ThunderFade", float2(0.0f, 0.0f), float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				FadeUI(FADE_DOWN, 0.02f),
+				LifeTime(120.0f)
+			);
+
+			Entity thunderFlash = a_chunk.CreateNewEntity(
+				Name("ThunderFlash"),
+				UIComponent("ThunderFlash", float2(0.0f, 0.0f), float2(2.0f, 2.0f), 0.0f + angleOffset, 1.0f),
+				FadeUI(FADE_DOWN, 0.05f),
+				LifeTime(120.0f)
+			);
+
+
+			Entity thunderSE = a_chunk.CreateNewEntity(
+				SoundKey(false, 0.0f, "thunder")
 			);
 
 			break;
@@ -381,19 +406,37 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context)
 }
 
 // トレイル
+void TrailInitSystem(Chunk& a_chunk, SystemContext& a_context)
+{
+	// !!!New!!!
+	ComponentView trailView = a_chunk.GetView<ComponentTypes<TrailComponent>>();
+	for (auto trailIt : trailView)
+	{
+		RegisterTrail(a_chunk, a_context, trailIt);
+	}
+}
+
 void TrailSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	// 外部のトレイル要素を更新
 	a_context.trailEffect->Update();
 
-	ComponentView view = a_chunk.GetView<ComponentTypes<TrailComponent, Position>>();
+	ComponentView view = a_chunk.GetView<ComponentTypes<TrailComponent, Position, Rotation>>();
 	for (auto it : view)
 	{
 		// ラインを追加
-		float3 pos = reinterpret_cast<const float3&>(a_chunk.GetComponent<Position>(it).Look());
 		ComponentHandle<TrailComponent> trailHandle = a_chunk.GetComponent<TrailComponent>(it);
+		ComponentHandle<Rotation> rotation = a_chunk.GetComponent<Rotation>(it);
 
-		TrailUpdateData data(pos, trailHandle.Look().size, trailHandle.Look().shrinkageRate);
+		// !!!New!!!
+		float3 offset = GetForward(float3(rotation.Look().pitch, rotation.Look().yaw, rotation.Look().roll)) * trailHandle.Look().offsetScale;
+
+		TrailUpdateData data(
+			a_chunk.GetComponent<Position>(it).Look().stablePos + offset,
+			trailHandle.Look().size,
+			trailHandle.Look().shrinkageRate,
+			trailHandle.Look().move
+		);
 
 		a_context.trailEffect->AddUpdateLine(trailHandle.Look().id, data);
 	}
@@ -1165,5 +1208,30 @@ void UpdateWaveSystem(Chunk& a_chunk, const SystemContext& a_context)
 	{
 		ComponentHandle<WaveShader> wave = a_chunk.GetComponent<WaveShader>(it);
 		wave->duration += a_context.deltaTime / 60.0f;
+	}
+}
+
+void EffectSpawnerSystem(Chunk& a_chunk, const SystemContext& a_context)
+{
+	ComponentView view = a_chunk.GetView<ComponentTypes<EffectSpawnerComponent>>();
+
+	for (auto it : view)
+	{
+		ComponentHandle<EffectSpawnerComponent> spawner = a_chunk.GetComponent<EffectSpawnerComponent>(it);
+
+		spawner->count += a_context.deltaTime;
+		if (spawner.Look().count < spawner.Look().wait)
+		{
+			continue;
+		}
+
+		// !!!New!!!
+		a_chunk.CreateNewEntity(
+			CreateEffect(spawner.Look().type)
+		);
+
+		spawner->count = 0.0f;
+		const float u = (float)(std::rand() % 10001) / 10000.0f;
+		spawner->wait = spawner.Look().freq + (u - 0.5f) * spawner.Look().range;
 	}
 }

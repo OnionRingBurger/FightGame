@@ -13,7 +13,6 @@ public:
 	FontFileLoadCache() = default;
 	~FontFileLoadCache() = default;
 
-	// !!!New!!!
 	ComPtr<IDWriteFontFile> GetFontFile(const std::wstring& a_key) const;
 	void RegisterFontFile(const std::wstring& a_key, ComPtr<IDWriteFontFile> a_fontFile);
 

@@ -11,7 +11,6 @@
 class Geometory
 {
 public:
-	// !!!New!!!
 	enum class SectorShaderType
 	{
 		Telegraph,
@@ -29,7 +28,6 @@ private:
 		float pos[3];
 		float uv[2];
 	};
-	// !!!New!!!
 	struct SectorShape
 	{
 		float minLength;
@@ -64,7 +62,6 @@ private:
 	static void MakeLineShader();
 	static void MakeLine();
 	static void MakeSectorShader();
-	// !!!New!!!
 	static void MakeAttackSectorShader();
 
 private:
@@ -84,7 +81,6 @@ private:
 	static Shader* m_pPS;
 	static Shader* m_sectorVS;
 	static Shader* m_sectorPS;
-	// !!!New!!!
 	static Shader* m_attackSectorVS;
 	static Shader* m_attackSectorPS;
 	static Shader* m_pLineShader[2];
@@ -92,7 +88,6 @@ private:
 	static void* m_pLineVtx;
 	static int m_lineCnt;
 	static std::unordered_map<std::string, MeshBuffer*> m_sectorBuffers;
-	// !!!New!!!
 	static std::unordered_map<std::string, SectorShape> m_sectorShapes;
 	static std::unordered_map<std::string, Vertex*> m_dynamicVertexSource;
 	static std::unordered_map<std::string, int*> m_dynamicIndexSource;

@@ -7,6 +7,7 @@ public:
 	ProtoWorld(IModelCacheAcquisition& a_modelCache,
 		IUICacheAcquisition& a_uiCache,
 		IEffectCacheAcquisition& a_effectCache,
+		IAnimationCacheAcquisition& a_animationCache,
 		std::function<void(int)> a_tutorialRequest,
 		std::function<void(std::string)> a_worldRequest,
 		std::function<void(int)> a_stageRequest,
@@ -30,7 +31,9 @@ protected:
 
 	virtual void HandleSystemResponse(SystemResponse& a_response) override;
 
-	virtual void SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, AIManager& a_aiManager, const SpawnRequest& a_request) override;
+	virtual void SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, SystemContext& a_context, AIManager& a_aiManager, const SpawnRequest& a_request) override;
+
+	virtual void StageToEntity(Chunk& a_chunk);
 
 	std::function<void(std::string)> worldRequest;
 	std::function<void(int)> stageRequest;

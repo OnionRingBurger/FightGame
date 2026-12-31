@@ -20,10 +20,11 @@ using namespace Component;
 /// <param name="a_input">入力</param>
 /// <param name="a_serialize">コンポーネント変換機</param>
 /// <param name="a_prefabManager">プレファブ管理機能</param>
-TitleWorld::TitleWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, std::function<void(int)> a_stageRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
+TitleWorld::TitleWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, IAnimationCacheAcquisition& a_animationCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, std::function<void(int)> a_stageRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
 	: World(a_modelCache,
 		a_uiCache,
 		a_effectCache,
+		a_animationCache,
 		a_tutorialRequest,
 		a_input,
 		a_serialize,
@@ -78,11 +79,11 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 
 	Entity character = newChunk.CreateNewEntity(
 		MOVE_AND_TRANSFORM_COMPONENT(
-			float3(-2.0f, 65.5f, -6.0f),
+			float3(-2.0f, 20.0f, -6.0f),
 			float3(0.0f, 0.0f, 0.0f),
 			float3(1.0f, 1.0f, 1.0f)
 		),
-		ModelKey("Box"),
+		ModelKey("Player"),
 		GroundedState(),
 		DeadState(),
 		ActionMask(),
@@ -92,7 +93,9 @@ Chunk TitleWorld::CreateNewChunk(AIManager& a_aiManager)
 		HitInfomation(),
 		AlphaBlendComponent("Red", "Red"),
 		EntryAction(0.1f),
-		Force(float3(0.0f, -1.2f / 60.0f, 0.0f))
+		Force(float3(0.0f, -1.2f / 60.0f, 0.0f))/*,
+		CharacterAnimeKeys("PlayerIdle", "", "", "", "", "", "PlayerMove"),
+		Animator()*/
 	);
 
 	Entity enemy1 = newChunk.CreateNewEntity(
@@ -315,6 +318,8 @@ void TitleWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 
 	CursorSelectSystem(a_chunk, a_context, a_response, a_aiManager, a_serialize);
 	SoundSystem(a_chunk, a_context);
+
+	AnimatorSystem(a_chunk, a_context);
 
 	CameraViewSystem(a_chunk, a_context);
 	FadeUISystem(a_chunk, a_context);

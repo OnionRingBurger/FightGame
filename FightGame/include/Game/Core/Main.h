@@ -12,6 +12,7 @@
 #include "UICache.h"
 #include "FontFileLoadCache.h"
 #include "EffectCache.h"
+#include "AnimationCache.h"
 #include "IScene.h"
 
 class MainGame
@@ -85,6 +86,7 @@ private:
 	UICache uiCache;
 	FontFileLoadCache fontFileLoadCache;
 	EffectCache effectCache;
+	AnimationCache animationCache;
 
 	Input input;
 	ComponentsSerialize serialize;

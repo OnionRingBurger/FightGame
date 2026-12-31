@@ -5,6 +5,7 @@ CreateGameScene::CreateGameScene(
 	IModelCacheAcquisition& modelCache,
 	IUICacheAcquisition& uiCache,
 	IEffectCacheAcquisition& effectCache,
+	IAnimationCacheAcquisition& animationCache,
 	Input& a_input,
 	ComponentsSerialize& a_serialize,
 	PrefabManager& a_prefabManager)
@@ -15,6 +16,7 @@ CreateGameScene::CreateGameScene(
 		modelCache,
 		uiCache,
 		effectCache,
+		animationCache,
 		[this](int a_id) {},
 		a_input,
 		a_serialize,

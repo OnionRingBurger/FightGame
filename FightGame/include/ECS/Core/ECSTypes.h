@@ -98,3 +98,27 @@ constexpr Entity kInvalidEntity = {
 	static_cast<EntityID>(-1),
 	static_cast<EntityID>(-1)
 };
+
+// Entityに優先度を追加し、priority_queue等で扱うための構造体
+struct PriorityEntity
+{
+	Entity entity;
+	size_t drawPriority;
+};
+
+// priority_queueの判定処理のための構造体
+struct PriorityCheckerMin
+{
+	bool operator()(const PriorityEntity& a_left, const PriorityEntity& a_right) const
+	{
+		return a_left.drawPriority < a_right.drawPriority;
+	}
+};
+
+struct PriorityCheckerMax
+{
+	bool operator()(const PriorityEntity& a_left, const PriorityEntity& a_right) const
+	{
+		return a_left.drawPriority > a_right.drawPriority;
+	}
+};

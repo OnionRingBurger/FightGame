@@ -4,9 +4,17 @@
 #include "MeshBuffer.h"
 #include "Shader.h"
 #include <DirectXMath.h>
+#include <map>
 
 class PolylineEffect
 {
+
+public:
+	using LineID = int;
+
+public:
+	static const LineID LINE_NONE = -1; // ラインが生成出来なかったときの情報
+
 protected:
 	// ポリライン制御用の点
 	struct ControlPoint
@@ -34,13 +42,8 @@ protected:
 		DirectX::XMFLOAT2	uvOffset;		// ポリラインに貼り付けるUVのオフセット
 		Vertex*				ptr;			// 頂点情報
 	};
-	using Lines = std::vector<Line>;
+	using Lines = std::map<LineID, Line>;
 
-public:
-	using LineID = int;
-
-public:
-	static const LineID LINE_NONE = -1; // ラインが生成出来なかったときの情報
 
 public:	
 	// ポリライン全体で使用する頂点数
@@ -51,14 +54,22 @@ public:
 	void Draw();
 
 	// 制御点の数を指定して内部で扱うポリラインを生成
-	LineID AddLine(int controlPointNum, DirectX::XMFLOAT3 startPos);
+	LineID AddLine(int controlPointNum, DirectX::XMFLOAT3 startPos, int atlasSize, int atlasIndex);
+
+	void DeleteLine(LineID id);
 
 	void SetView(DirectX::XMFLOAT4X4 view);
 	void SetProjection(DirectX::XMFLOAT4X4 proj);
+
+	// カメラ方向などを登録し、その方向にポリラインが見えるようにする
+	void SetNormal(DirectX::XMFLOAT3 normal);
+
 	void SetTexture(Texture* pTexture);
 	void SetVertexShader(VertexShader* vs);
 	void SetPixelShader(PixelShader* ps);
 
+	// トレイルを表示できるかどうか
+	bool HaveTrail();
 
 
 protected:
@@ -79,12 +90,16 @@ private:
 	int			m_useVtxCount;	// 使用済み頂点数
 	MeshBuffer*	m_pMesh;		// 表示メッシュ
 	Vertex*		m_pVertices;	// 頂点データ
+	LineID      m_nextID;       // 次のID
 
 	// 表示情報
 	VertexShader* m_pVS;
 	PixelShader* m_pPS;
 	DirectX::XMFLOAT4X4 m_matrix[2];
+	DirectX::XMFLOAT3 m_normal;
 	Texture* m_pTexture;
+
+	static const int SYUKUTAI = 2;
 };
 
 #endif // __POLYLINE_EFFECT_H__

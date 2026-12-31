@@ -1,6 +1,5 @@
 #include "AI/Selector.h"
 
-// !!!New!!!
 Selector::Selector()
 {
 }

@@ -2,7 +2,6 @@
 
 #include "CompositeNode.h"
 
-// !!!New!!!
 class Sequencer : public CompositeNode
 {
 public:

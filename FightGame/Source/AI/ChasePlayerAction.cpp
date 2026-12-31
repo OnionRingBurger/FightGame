@@ -4,7 +4,6 @@
 
 #include "MathAssist.h"
 
-// !!!New!!!
 ChasePlayerAction::ChasePlayerAction(float a_magnitube)
 	: magnitube(a_magnitube)
 {
@@ -25,7 +24,6 @@ Node::Status ChasePlayerAction::Tick(AIContext& context, const AIBlackboard& bla
 	result.UseAttack = false;
 	result.UseGuard = false;
 	result.Magnitube = 0.0f;
-	// !!!New!!!
 	result.AttackIndex = 0;
 
 	// ƒvƒŒƒCƒ„[‚ª€‚ñ‚Å‚¢‚½ê‡¸”s

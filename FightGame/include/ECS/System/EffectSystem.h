@@ -11,6 +11,8 @@ void CreateEffectSystem(Chunk& a_chunk, const SystemContext& a_context);
 
 void TrailSystem(Chunk& a_chunk, const SystemContext& a_context);
 
+void TrailInitSystem(Chunk& a_chunk, SystemContext& a_context);
+
 void UIMoveSystem(Chunk& a_chunk, const SystemContext& a_context);
 
 void UVMoveSystem(Chunk& a_chunk, const SystemContext& a_context);
@@ -46,3 +48,5 @@ void DecalDrawSystem(Chunk& a_chunk, const SystemContext& a_context);
 void ControllerInputUISystem(Chunk& a_chunk, const SystemContext& a_context);
 
 void UpdateWaveSystem(Chunk& a_chunk, const SystemContext& a_context);
+
+void EffectSpawnerSystem(Chunk& a_chunk, const SystemContext& a_context);

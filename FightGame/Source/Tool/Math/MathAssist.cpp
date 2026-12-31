@@ -224,7 +224,6 @@ float3 Normalize(const float3& a_vector)
 
 float2 Normalize(const float2& a_vector)
 {
-	// !!!New!!!
 	float lengthSq = a_vector.x * a_vector.x + a_vector.y * a_vector.y;
 
 	if (lengthSq < 1e-8f)
@@ -260,7 +259,6 @@ float3 NormalizeAngle(float3 radAngle)
 
 float DeltaDeg(float a_fromDeg, float a_toDeg)
 {
-	// !!!New!!!
 	float delta = a_toDeg - a_fromDeg;
 	while (delta > 180.0f)
 	{
@@ -344,13 +342,11 @@ float GetLength(float3 thisPos, float3 otherPos)
 
 float GetLength(const float2& a_vector)
 {
-	// !!!New!!!
 	return std::sqrtf(a_vector.x * a_vector.x + a_vector.y * a_vector.y);
 }
 
 float GetLength(float2 a_thisPos, float2 a_otherPos)
 {
-	// !!!New!!!
 	const float dx = a_thisPos.x - a_otherPos.x;
 	const float dy = a_thisPos.y - a_otherPos.y;
 	return std::sqrtf(dx * dx + dy * dy);
@@ -358,7 +354,6 @@ float GetLength(float2 a_thisPos, float2 a_otherPos)
 
 float GetLengthSq(const float2& a_vector)
 {
-	// !!!New!!!
 	return a_vector.x * a_vector.x + a_vector.y * a_vector.y;
 }
 

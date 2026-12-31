@@ -2,7 +2,6 @@
 
 #include "LeafNode.h"
 
-// !!!New!!!
 // —t: ğŒ”»’èƒm[ƒh
 class ConditionNode : public LeafNode
 {

@@ -133,3 +133,8 @@ std::string Model::GetDirectory(const char* file)
 	directory = directory.substr(0, directory.find_last_of('\\') + 1);
 	return directory;
 }
+
+float Model::GetModelSize()
+{
+	return m_loadScale;
+}

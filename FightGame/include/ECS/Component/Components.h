@@ -4,6 +4,7 @@
 #include <vector>
 #include <limits>
 #include <unordered_set>
+#include <cstdlib>
 #include "imgui.h"
 #include "MathAssist.h"
 #include "ECSTypes.h"
@@ -181,7 +182,10 @@
 	X(Light) \
 	X(UseShadowShader) \
 	X(ModelRotatoVelocity) \
-	X(SectorDecal)
+	X(SectorDecal) \
+	X(CharacterAnimeKeys) \
+	X(Animator) \
+	X(EffectSpawnerComponent)
 
 // ビットフラグ
 using BitFlag = unsigned int;
@@ -985,6 +989,7 @@ namespace Component
 		STAGE_CLEAR_MOVIE,
 		WHITEWAVESTART,
 		WHITEWAVEEND,
+		THUNDER_FADE,
 		EFFECT_NONE
 	};
 	// エフェクト生成
@@ -1456,6 +1461,18 @@ namespace Component
 		MODEL_DRAW_LOCAL_OFFSET = 1 << 2,
 	};
 
+	enum TrailTextureType
+	{
+		PlayerTrail,
+		Enemy1Trail,
+		Enemy2Trail,
+		Enemy3Trail,
+		Enemy4Trail,
+		Enemy5Trail
+
+
+	};
+
 	// トレイル
 	struct TrailComponent
 	{
@@ -1466,16 +1483,22 @@ namespace Component
 		TrailEffect::LineID id;
 		float shrinkageRate;
 		float size;
+		float3 move;
+		float offsetScale;
+		TrailTextureType textureType;
 
 		TrailComponent()
-			: TrailComponent(static_cast<TrailEffect::LineID>(0), 0.0f, 0.0f)
+			: TrailComponent(TrailEffect::LINE_NONE, 0.0f, 0.0f, float3(), 0.0f, TrailTextureType::PlayerTrail)
 		{
 		}
 
-		TrailComponent(TrailEffect::LineID a_id, float a_shrinkageRate, float a_size)
+		TrailComponent(TrailEffect::LineID a_id, float a_shrinkageRate, float a_size, float3 a_move, float a_offsetScale, TrailTextureType a_textureType)
 			: id(a_id)
 			, shrinkageRate(a_shrinkageRate)
 			, size(a_size)
+			, move(a_move)
+			, offsetScale(a_offsetScale)
+			, textureType(a_textureType)
 		{
 		}
 	};
@@ -1515,7 +1538,7 @@ namespace Component
 	{
 		static constexpr TypeID kTypeId = 52;
 		static constexpr const char* kTypeName = "UIComponent";
-		static constexpr int kVersion = 2;
+		static constexpr int kVersion = 3;
 
 		std::string key;
 		float2 uiPos;
@@ -1525,13 +1548,15 @@ namespace Component
 		float2 uvPos;
 		float2 uvScale;
 		bool isActiv;
+		// !!!New!!!
+		size_t drawPriority;
 
 		UIComponent()
 			: UIComponent("", float2(), float2(), 0.0f, 1.0f)
 		{
 		}
 
-		UIComponent(std::string a_key, float2 a_pos, float2 a_scale, float a_rotation, float a_alpha = 1.0f, float2 a_uvPos = { 0.0f, 0.0f }, float2 a_uvScale = { 1.0f, 1.0f }, bool a_isActiv = true)
+		UIComponent(std::string a_key, float2 a_pos, float2 a_scale, float a_rotation, float a_alpha = 1.0f, float2 a_uvPos = { 0.0f, 0.0f }, float2 a_uvScale = { 1.0f, 1.0f }, bool a_isActiv = true, size_t a_drawPriority = 0)
 			: key(a_key)
 			, uiPos(a_pos)
 			, uiScale(a_scale)
@@ -1540,6 +1565,7 @@ namespace Component
 			, uvPos(a_uvPos)
 			, uvScale(a_uvScale)
 			, isActiv(a_isActiv)
+			, drawPriority(a_drawPriority)
 		{
 		}
 	};
@@ -4085,6 +4111,121 @@ namespace Component
 		}
 
 	};
+
+	// キャラクターの行動に対応するアニメーションのキー
+	struct CharacterAnimeKeys
+	{
+		static constexpr TypeID kTypeId = 179;
+		static constexpr const char* kTypeName = "CharacterAnimeKeys";
+		static constexpr int kVersion = 0;
+
+		// 通常
+		std::string idle;
+		// 攻撃
+		std::string lightAttack;
+		std::string heavyAttack;
+		// アクション
+		std::string guard;
+		std::string jump;
+		// 被弾
+		std::string damage;
+		// 移動
+		std::string move;
+
+		CharacterAnimeKeys()
+			: CharacterAnimeKeys(
+				"",
+				"",
+				"",
+				"",
+				"",
+				"",
+				""
+			)
+		{
+		}
+
+		CharacterAnimeKeys(
+			std::string a_idle,
+			std::string a_lightAttack,
+			std::string a_heavyAttack,
+			std::string a_guard,
+			std::string a_jump,
+			std::string a_damage,
+			std::string a_move
+			)
+			: idle(a_idle)
+			, lightAttack(a_lightAttack)
+			, heavyAttack(a_heavyAttack)
+			, guard(a_guard)
+			, jump(a_jump)
+			, damage(a_damage)
+			, move(a_move)
+		{
+		}
+
+	};
+
+	struct Animator
+	{
+		static constexpr TypeID kTypeId = 180;
+		static constexpr const char* kTypeName = "Animator";
+		static constexpr int kVersion = 0;
+
+		// 通常状態のキー
+		std::string idleKey;
+
+		// 再生中のアニメーション
+		std::string currentAnimation;
+		float currentTime;
+
+		// アニメーションリクエスト
+		std::string request;
+		// 通常アニメーション変更リクエスト
+		std::string idleRequest;
+
+		Animator()
+			: idleKey()
+			, currentAnimation()
+			, request()
+			, idleRequest()
+			, currentTime(0.0f)
+		{
+
+		}
+	};
+
+	struct EffectSpawnerComponent
+	{
+		static constexpr TypeID kTypeId = 181;
+		static constexpr const char* kTypeName = "EffectSpawnerComponent";
+		static constexpr int kVersion = 0;
+
+		// !!!New!!!
+		EffectType type;
+		float freq;
+		float range;
+		float wait;
+		float count;
+
+		EffectSpawnerComponent()
+			: EffectSpawnerComponent(EFFECT_NONE, 0.0f, 0.0f)
+		{
+		}
+
+		// !!!New!!!
+		EffectSpawnerComponent(EffectType a_type, float a_freq, float a_range)
+			: type(a_type)
+			, freq(a_freq)
+			, range(a_range)
+			, wait(0.0f)
+			, count(0.0f)
+		{
+			const float u = (float)(std::rand() % 10001) / 10000.0f;
+			wait = freq + (u - 0.5f) * range;
+		}
+	};
+
 };
 
 

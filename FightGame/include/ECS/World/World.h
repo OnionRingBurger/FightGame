@@ -17,6 +17,7 @@
 #include "IModelCacheAcquisition.h"
 #include "IUICacheAcquisition.h"
 #include "IEffectCacheAcquisition.h"
+#include "IAnimationCacheAcquisition.h"
 #include "AI/AIManager.h"
 #include "ComponentsSerialize.h"
 #include "EntitySpawnPort.h"
@@ -40,6 +41,7 @@ public:
 		IModelCacheAcquisition& modelCache,
 		IUICacheAcquisition& uiCache,
 		IEffectCacheAcquisition& effectCache,
+		IAnimationCacheAcquisition& animationCache,
 		std::function<void(int)> tutorialRequest,
 		Input& a_input,
 		ComponentsSerialize& a_serialize,
@@ -99,7 +101,7 @@ protected:
 
 	virtual void HandleSystemResponse(SystemResponse& a_response);
 
-	virtual void SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, AIManager& a_aiManager, const SpawnRequest& a_request);
+	virtual void SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, SystemContext& a_context, AIManager& a_aiManager, const SpawnRequest& a_request);
 };
 
 #endif // !

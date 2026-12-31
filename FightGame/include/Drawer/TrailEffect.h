@@ -11,15 +11,20 @@ struct TrailUpdateData
 	float widthSize;
 	//! •‚Ìûk—¦
 	float widthShrinkage;
+	// !!!New!!!
+	float3 move;
 
 	TrailUpdateData(
 		float3 a_currentPos,
 		float a_widthSize,
-		float a_widthShrinkage
+		float a_widthShrinkage,
+		float3 a_move
 	)
 		: currentPos(a_currentPos)
 		, widthSize(a_widthSize)
 		, widthShrinkage(a_widthShrinkage)
+		// !!!New!!!
+		, move(a_move)
 	{
 	}
 };

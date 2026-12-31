@@ -10,7 +10,6 @@
 using BTMap = std::unordered_map<std::string, std::unique_ptr<BehaviorTree>>;
 using RuntimeMap = std::unordered_map<Entity, AIRuntime>;
 
-// !!!New!!!
 class AIManager
 {
 public:

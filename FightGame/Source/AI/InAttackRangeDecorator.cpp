@@ -2,7 +2,6 @@
 
 #include "AI/AttackRangeCheck.h"
 
-// !!!New!!!
 InAttackRangeDecorator::InAttackRangeDecorator(std::unique_ptr<Node> child)
 	: DecoratorNode(std::move(child))
 {

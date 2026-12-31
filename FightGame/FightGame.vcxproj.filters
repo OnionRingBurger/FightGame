@@ -465,6 +465,24 @@
     <ClInclude Include="include\Drawer\DrawResources.h">
       <Filter>ヘッダー ファイル\Drawer</Filter>
     </ClInclude>
+    <ClInclude Include="include\Drawer\Animation.h">
+      <Filter>ヘッダー ファイル\Drawer</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Drawer\SkeletonNode.h">
+      <Filter>ヘッダー ファイル\Drawer</Filter>
+    </ClInclude>
+    <ClInclude Include="include\DataManager\AnimationCache.h">
+      <Filter>ヘッダー ファイル\DataManager</Filter>
+    </ClInclude>
+    <ClInclude Include="include\DataManager\IAnimationCacheAcquisition.h">
+      <Filter>ヘッダー ファイル\DataManager</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ECS\System\AnimationSystem.h">
+      <Filter>ヘッダー ファイル\ECS\System</Filter>
+    </ClInclude>
+    <ClInclude Include="include\ECS\Core\DeleteComponentView.h">
+      <Filter>ヘッダー ファイル\ECS\Core</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\DataManager\AssimpModelLorder.cpp">
@@ -826,6 +844,21 @@
     </ClCompile>
     <ClCompile Include="Source\Drawer\DrawResources.cpp">
       <Filter>ソース ファイル\Drawer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Drawer\Animation.cpp">
+      <Filter>ソース ファイル\Drawer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Drawer\SkeletonNode.cpp">
+      <Filter>ソース ファイル\Drawer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\DataManager\AnimationCache.cpp">
+      <Filter>ソース ファイル\DataManager</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\ECS\System\AnimationSystem.cpp">
+      <Filter>ソース ファイル\ECS\System</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\ECS\Core\DeleteComponentView.cpp">
+      <Filter>ソース ファイル\ECS\Core</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>

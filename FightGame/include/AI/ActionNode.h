@@ -2,7 +2,6 @@
 
 #include "LeafNode.h"
 
-// !!!New!!!
 // 葉: 動作を実行するアクションノード
 class ActionNode : public LeafNode
 {

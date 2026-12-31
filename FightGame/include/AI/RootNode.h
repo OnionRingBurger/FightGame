@@ -4,7 +4,6 @@
 
 #include "Node.h"
 
-// !!!New!!!
 // ツリー入口。子は1つのみ。Context に自身のパスを登録する。
 class RootNode : public Node
 {

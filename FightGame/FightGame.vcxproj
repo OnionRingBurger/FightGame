@@ -252,6 +252,12 @@
     <ClInclude Include="include\Game\Core\LoadDataJsonRegistrar.h" />
     <ClInclude Include="include\Drawer\ShadowMap.h" />
     <ClInclude Include="include\Drawer\DrawResources.h" />
+    <ClInclude Include="include\Drawer\Animation.h" />
+    <ClInclude Include="include\Drawer\SkeletonNode.h" />
+    <ClInclude Include="include\DataManager\AnimationCache.h" />
+    <ClInclude Include="include\DataManager\IAnimationCacheAcquisition.h" />
+    <ClInclude Include="include\ECS\System\AnimationSystem.h" />
+    <ClInclude Include="include\ECS\Core\DeleteComponentView.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\DataManager\AssimpModelLorder.cpp" />
@@ -374,6 +380,11 @@
     <ClCompile Include="Source\Game\Core\LoadDataJsonRegistrar.cpp" />
     <ClCompile Include="Source\Drawer\ShadowMap.cpp" />
     <ClCompile Include="Source\Drawer\DrawResources.cpp" />
+    <ClCompile Include="Source\Drawer\Animation.cpp" />
+    <ClCompile Include="Source\Drawer\SkeletonNode.cpp" />
+    <ClCompile Include="Source\DataManager\AnimationCache.cpp" />
+    <ClCompile Include="Source\ECS\System\AnimationSystem.cpp" />
+    <ClCompile Include="Source\ECS\Core\DeleteComponentView.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

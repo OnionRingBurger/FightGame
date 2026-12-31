@@ -19,6 +19,7 @@ public:
 		IModelCacheAcquisition& a_modelCache,
 		IUICacheAcquisition& a_uiCache,
 		IEffectCacheAcquisition& effectCache,
+		IAnimationCacheAcquisition& animationCache,
 		Input& a_input,
 		ComponentsSerialize& a_serialize,
 		PrefabManager& a_prefabManager);
@@ -31,9 +32,7 @@ public:
 
 private:
 	bool inited;
-	// !!!New!!!
 	bool presentationReady;
-	// !!!New!!!
 	bool manifestRegistered;
 	std::vector<std::shared_ptr<std::atomic_bool>> useDataLoadEndFlags;
 	std::function<void(std::string)> sceneChange;
@@ -41,9 +40,7 @@ private:
 	std::unique_ptr<World> world;
 	int maxLoadCount;
 	LoadJobQueues& jobQueues;
-	// !!!New!!!
 	IUICacheAcquisition& uiCache;
-	// !!!New!!!
 	LoadManifestPaths manifestPaths;
 	LoadDatas loadDatas;
 

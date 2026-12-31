@@ -2,7 +2,6 @@
 
 #include "CompositeNode.h"
 
-// !!!New!!!
 class ReactiveSelector : public CompositeNode
 {
 public:

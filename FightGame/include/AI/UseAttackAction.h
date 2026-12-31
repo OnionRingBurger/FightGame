@@ -2,7 +2,6 @@
 
 #include "ActionNode.h"
 
-// !!!New!!!
 class UseAttackAction : public ActionNode
 {
 public:

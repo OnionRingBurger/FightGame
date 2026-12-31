@@ -5,7 +5,6 @@
 #include "AIData.h"
 #include "RootNode.h"
 
-// !!!New!!!
 class BehaviorTree
 {
 public:

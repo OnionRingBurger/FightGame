@@ -2,7 +2,6 @@
 
 #include "ActionNode.h"
 
-// !!!New!!!
 // ノード固定の duration 経過まで RUNNING、満了で SUCCESS
 // BB の waitTime 経過まで RUNNING、満了で SUCCESS !!!Old!!!
 class WaitAction : public ActionNode

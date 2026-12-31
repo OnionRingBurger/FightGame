@@ -6,10 +6,11 @@
 
 using namespace Component;
 
-ResultWorld::ResultWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
+ResultWorld::ResultWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, IAnimationCacheAcquisition& a_animationCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
 	: World(a_modelCache,
 		a_uiCache,
 		a_effectCache,
+		a_animationCache,
 		a_tutorialRequest,
 		a_input,
 		a_serialize,
@@ -30,7 +31,7 @@ Chunk ResultWorld::CreateNewChunk(AIManager& a_aiManager)
 	PlaySound(LoadSound("Assets/Sound/gameoverback.mp3", false));
 
 	Entity gameOverLogo = newChunk.CreateNewEntity(
-		UIComponent("GameOver", float2(0.0f, 0.4f), float2(1.5f, 1.2f), 0.0f, 0.0f),
+		UIComponent("GameOver", float2(0.0f, 0.4f), float2(1.65f, 1.2f), 0.0f, 0.0f),
 		FadeUI(FADE_UP, 0.01f),
 		UIRailFly(float2(0.0f, 0.4f), 0.025f, 0.01f)
 	);

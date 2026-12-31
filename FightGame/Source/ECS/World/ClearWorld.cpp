@@ -6,10 +6,11 @@
 
 using namespace Component;
 
-ClearWorld::ClearWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
+ClearWorld::ClearWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, IAnimationCacheAcquisition& a_animationCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
 	: World(a_modelCache,
 		a_uiCache,
 		a_effectCache,
+		a_animationCache,
 		a_tutorialRequest,
 		a_input,
 		a_serialize,

@@ -214,6 +214,16 @@ void Chunk::ImGuiOutPut()
 	entitesManager.DefaultImGuiOutPut();
 }
 
+DeleteView Chunk::GetDeleteView()
+{
+	return deleteEntities.begin();
+}
+
+DeleteComponentView Chunk::GetDeleteComponentView(TypeID id)
+{
+	return storageManager.CreateDeleteComponentView(id, deleteEntities, deleteComponents);
+}
+
 void Chunk::DeleteChunkComponent(Entity a_entity, TypeID a_typeId)
 {
 	// íœ—\’è‚ÌComponentType‚Æ‘Î‰‚·‚éEntity‚ğ“o˜^

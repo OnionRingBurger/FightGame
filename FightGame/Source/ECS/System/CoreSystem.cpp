@@ -4,7 +4,6 @@
 
 using namespace Component;
 
-// TODO Resetは本来ECS側の役目であるため、時間がある時に改修する
 void ResetSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView viewHitInfomation = a_chunk.GetView<ComponentTypes<HitInfomation>>();
@@ -54,7 +53,6 @@ void ResetSystem(Chunk& a_chunk, const SystemContext& a_context)
 		result->rotOffset = float3(0.0f, 0.0f, 0.0f);
 	}
 
-	// !!!New!!!
 	ComponentView viewMoveInputResult = a_chunk.GetView<ComponentTypes<MoveInputResult>>();
 	for (auto it : viewMoveInputResult)
 	{
@@ -74,7 +72,17 @@ void ResetSystem(Chunk& a_chunk, const SystemContext& a_context)
 		result->knockBackDir = float2(0.0f, 0.0f);
 		result->knockbackTime = 0.0f;
 	}
+
+
+	// 削除されるコンポーネントの跡片付け
+	DeleteComponentView deleteTrailView = a_chunk.GetDeleteComponentView(TrailComponent::kTypeId);
+	for (auto it : deleteTrailView)
+	{
+		ComponentHandle<TrailComponent> trail = a_chunk.GetComponent<TrailComponent>(it);
+		a_context.trailEffect->DeleteLine(trail.Look().id);
+	}
 }
+
 
 void CreateLifeEndEffect(Chunk& a_chunk, Entity a_entity)
 {
@@ -257,7 +265,7 @@ void RaySystem(Chunk& a_chunk, const SystemContext& a_context)
 				colliderRot.Look().roll * RAD);
 
 			// AABB half size
-			DirectX::XMMATRIX invColliderRotMat = DirectX::XMMatrixTranspose(colliderRotMat); // ??]?s?????t = ?]?u
+			DirectX::XMMATRIX invColliderRotMat = DirectX::XMMatrixTranspose(colliderRotMat); // 回転行列の逆 = 転置
 
 			// Ray方向をColliderローカルへ
 			DirectX::XMVECTOR rayLocalDir = DirectX::XMVector3TransformNormal(rayDir, invColliderRotMat);

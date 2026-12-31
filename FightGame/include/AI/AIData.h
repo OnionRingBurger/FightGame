@@ -35,13 +35,12 @@ struct AIBlackboard
 		// 攻撃データ
 		std::vector<BBAttackData> attackDatas;
 
-		// Role（性質・0?1つまみ）。技キットと同じ袋。モード変更時は一緒に書き換える
+		// Role（性質・0～1つまみ）。技キットと同じ袋。モード変更時は一緒に書き換える
 		float distFocus = 0.5f;
 		float farnessPref = 0.5f;
 		float hitSensitivity = 0.5f;
 		float stanceStickiness = 0.5f;
 
-		// !!!New!!!
 		float distCoefficient = 1.0f;
 		float farnessCoefficient = 1.0f;
 		float hitCoefficient = 3.0f;
@@ -52,7 +51,6 @@ struct AIBlackboard
 		float holdContinuePowRate = 0.6f;
 		float escapeContinuePowRate = 2.5f;
 
-		// !!!New!!!
 		bool profileReady = false;
 	};
 

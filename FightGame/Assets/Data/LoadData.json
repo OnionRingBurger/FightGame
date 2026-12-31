@@ -4,7 +4,7 @@
     { "key": "Ball", "scale": 1.0 },
     { "key": "Floor", "scale":  1.0 },
     { "key": "Enemy", "scale": 1.0 },
-    { "key": "Player", "scale":  1.0},    
+    { "key": "Player", "scale":  1.00},    
     { "key": "Sea", "scale":  1.0 }
 
   ],
@@ -89,8 +89,9 @@
     "ufo",
     "Decal",
     "Sky",
-    "Texture_Ufo",
-    "UFO low-poly_Texture"
+    "DamageEffectAtlas",
+    "ThunderFade",
+    "ThunderFlash"
   ],
   "effects": [
     { "key": "Freeze.efk", "magnificent": 1.0 },
@@ -242,5 +243,15 @@
       "height": 96.0
     }
   ],
-  "jsonPrefab": "Assets/Data/EntityData.json"
+  "jsonPrefab": "Assets/Data/EntityData.json",
+  "animation": [
+    {
+      "key": "PlayerIdle",
+      "fileName": "Angry"
+    },
+    {
+      "key": "PlayerMove",
+      "fileName": "Angry"
+    }
+  ]
 }

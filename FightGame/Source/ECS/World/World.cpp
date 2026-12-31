@@ -19,6 +19,7 @@ World::World(
 	IModelCacheAcquisition& a_modelCache,
 	IUICacheAcquisition& a_uiCache,
 	IEffectCacheAcquisition& effectCache,
+	IAnimationCacheAcquisition& animationCache,
 	std::function<void(int)> a_tutorialRequest,
 	Input& a_input, 
 	ComponentsSerialize& a_serialize,
@@ -28,7 +29,7 @@ World::World(
 	, systemResponse()
 	, m_state(USECHUNK)
 	, isMouseLock(true)
-	, context(a_modelCache, a_uiCache, effectCache, a_tutorialRequest, a_input) // TODO System側が勝手にリクエストを触れないようにする
+	, context(a_modelCache, a_uiCache, effectCache, animationCache, a_tutorialRequest, a_input) // TODO System側が勝手にリクエストを触れないようにする
 	, isGameEnd(false)
 	, serialize(a_serialize)
 {
@@ -90,6 +91,16 @@ void World::ContextUpdate(float a_delatTime)
 {
 	// DeltaTimeの更新
 	float normalizeDeltatime = a_delatTime / 15.0f;
+	static int debugCount = 0;
+	if (normalizeDeltatime > kMaxDeltaTime)
+	{
+		debugCount++;
+		DebugConsole::SetDrawPos(23, 1);
+		std::cout << "DeltaTimeOverCount : " << debugCount;
+		DebugConsole::SetDrawPos(23, 2);
+		std::cout << "DeltaTime : " << normalizeDeltatime;
+	}
+	normalizeDeltatime = std::min(normalizeDeltatime, kMaxDeltaTime);
 	context.effectStepTime = normalizeDeltatime;
 	context.deltaTime = normalizeDeltatime;
 	
@@ -149,7 +160,7 @@ void World::RequestSpawn()
 		prefabManager.TryGetPrefabScene(incomingRequest.key, requestData);
 	
 		std::vector<Entity> entities = spawnPort.AddEntities(chunk, requestData);
-		SpawnPostProcessing(entities, chunk, aiManager, incomingRequest);
+		SpawnPostProcessing(entities, chunk, context, aiManager, incomingRequest);
 	}
 }
 
@@ -206,7 +217,7 @@ void World::HandleSystemResponse(SystemResponse& a_response)
 
 }
 
-void World::SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, AIManager& a_aiManager, const SpawnRequest& a_request)
+void World::SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, SystemContext& a_context, AIManager& a_aiManager, const SpawnRequest& a_request)
 {
 }
 

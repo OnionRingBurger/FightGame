@@ -6,6 +6,7 @@ public:
 	CreateGameWorld(IModelCacheAcquisition& a_modelCache,
 		IUICacheAcquisition& a_uiCache,
 		IEffectCacheAcquisition& a_effectCache,
+		IAnimationCacheAcquisition& a_animationCache,
 		std::function<void(int)> a_tutorialRequest,
 		Input& a_input, 
 		ComponentsSerialize& a_serialize,
@@ -31,7 +32,6 @@ private:
 	std::string name;
 
 	bool isSave;
-	// !!!New!!!
 	bool isLoad;
 };
 

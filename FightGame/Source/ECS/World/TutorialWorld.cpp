@@ -13,10 +13,11 @@
 
 #include <fstream>
 
-TutorialWorld::TutorialWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
+TutorialWorld::TutorialWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, IAnimationCacheAcquisition& a_animationCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager)
 	: World(a_modelCache,
 		a_uiCache,
 		a_effectCache,
+		a_animationCache,
 		a_tutorialRequest,
 		a_input,
 		a_serialize,
@@ -59,6 +60,11 @@ void TutorialWorld::InitAI(AIManager& a_aiManager)
 
 void TutorialWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, SystemResponse& a_response, AIManager& a_aiManager, ComponentsSerialize& a_serialize)
 {
+	// トレイルを登録
+	TrailInitSystem(a_chunk, a_context);
+
+
+
 	// 物理挙動の結果に基づいてキャラクターのステートを決定する
 	GroundedSystem(a_chunk, a_context);
 	CharacterActionMaskSystem(a_chunk, a_context);
@@ -133,7 +139,8 @@ Chunk TutorialWorld::CreateNewChunk(AIManager& a_aiManager)
 		LookOnState(7.0f, 7.8f),
 		AlphaBlendComponent("Red", "Red"),
 		EntryAction(120.0f),
-		GameOverTarget()
+		GameOverTarget(),
+		TrailComponent(TrailEffect::LINE_NONE, 0.9f, 0.5f, float3(0.0f, 0.002f, 0.0f), 0.0f, TrailTextureType::PlayerTrail)
 	);
 
 	//Geometory::RegisterSector("Player1Attack1", 0.0f, 1.7f, 160.0f, 0.5f, 0.5f, kSectorVertexCount);
@@ -457,10 +464,13 @@ void TutorialWorld::HandleSystemResponse(SystemResponse& a_response)
 	worldRequest(a_response.GetWorldRequest());
 }
 
-void TutorialWorld::SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, AIManager& a_aiManager, const SpawnRequest& a_request)
+void TutorialWorld::SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, SystemContext& a_context, AIManager& a_aiManager, const SpawnRequest& a_request)
 {
 	for (auto it : entities)
 	{
+		// トレイルを登録
+		RegisterTrail(a_chunk, a_context, it);
+
 		ComponentHandle<LeapPosComponent> leap = a_chunk.GetComponent<LeapPosComponent>(it);
 		if (leap.IsValid())
 		{

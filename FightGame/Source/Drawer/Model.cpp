@@ -201,10 +201,10 @@ void Model::DrawAlphaBlend(Texture* texture1, Texture* texture2, int meshNo)
 	// •`‰æ
 	for (UINT i = meshNo; i < drawNum; ++i)
 	{
-		if (isAutoTexture) {
-			m_pPS->SetTexture(0, texture1);
-			m_pPS->SetTexture(1, texture2);
-		}
+	
+		m_pPS->SetTexture(0, texture1);
+		m_pPS->SetTexture(1, texture2);
+		
 		m_meshes[i].pMesh->Draw();
 	}
 }

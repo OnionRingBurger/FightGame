@@ -42,7 +42,6 @@ public:
 
 	using GhostAreas = std::vector<GhostArea>;
 
-	// !!!New!!!
 	struct SectorDecalGPU
 	{
 		DirectX::XMFLOAT4 posYaw;
@@ -122,15 +121,10 @@ private:
 private:
 	static VertexShader* m_pVS[VS_KIND_MAX];
 	static PixelShader* m_pPS[PS_KIND_MAX];
-	// !!!New!!!
 	static ID3D11Texture2D* m_pSectorDecalArrayTex;
-	// !!!New!!!
 	static ID3D11ShaderResourceView* m_pSectorDecalArraySRV;
-	// !!!New!!!
 	static UINT m_sectorDecalArrayWidth;
-	// !!!New!!!
 	static UINT m_sectorDecalArrayHeight;
-	// !!!New!!!
 	static DXGI_FORMAT m_sectorDecalArrayFormat;
 };
 

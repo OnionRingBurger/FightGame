@@ -5,6 +5,7 @@
 #include "EntityManager.h"
 #include "StorageManager.h"
 #include "ComponentView.h"
+#include "DeleteComponentView.h"
 #include <vector>
 
 using DeleteView = std::vector<Entity>::const_iterator;
@@ -45,6 +46,8 @@ public:
 	ComponentView GetView();
 
 	DeleteView GetDeleteView();
+
+	DeleteComponentView GetDeleteComponentView(TypeID id);
 
 	void DeleteChunkComponent(Entity, TypeID a_typeId);
 

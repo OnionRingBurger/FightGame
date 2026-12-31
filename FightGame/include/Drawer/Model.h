@@ -16,6 +16,7 @@
 #include "Shader.h"
 #include "MeshBuffer.h"
 #include <functional>
+#include "Animation.h"
 
 #if _DEBUG && 0
 #define MODEL_FORCE_ERROR (1) // エラーメッセージ強制表示
@@ -405,6 +406,12 @@ public:
 	* @return アニメーション情報
 	*/
 	const AnimePlayInfo* GetPlayAnimeInfo();
+
+	/*
+	* @brief 読み込み時のモデル倍率取得
+	* @return 読み込み時のモデル倍率
+	*/
+	float GetModelSize();
 
 private:
 	//========================================

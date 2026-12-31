@@ -88,7 +88,6 @@ void Shader::SetTexture(UINT slot, Texture* tex)
 	}
 }
 
-// !!!New!!!
 void Shader::SetTextureSRV(UINT slot, ID3D11ShaderResourceView* srv)
 {
 	if (slot >= m_pTextures.size()) {

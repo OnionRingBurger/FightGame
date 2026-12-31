@@ -1,6 +1,5 @@
 #include "AI/LeafNode.h"
 
-// !!!New!!!
 LeafNode::LeafNode()
 {
 }

@@ -6,6 +6,7 @@
 #include "Sprite.h"
 #include "GameData.h"
 #include "Defines.h"
+#include <queue>
 
 using namespace Component;
 
@@ -21,12 +22,18 @@ void EffectDraw(Chunk& a_chunk, const SystemContext& a_context);
 
 
 
+struct VertexShaderItem
+{
+	Animation* anime;
+};
+
 // ヘルパー
-ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk);
+ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk, const SystemContext& a_context, std::shared_ptr<Model> itModel, VertexShaderItem& item);
 
 ShaderList::PSKind SetPixelShader(Entity a_entity, Chunk& a_chunk, bool shadowMapReady);
 
 bool IsAlphaShader(ShaderList::PSKind kind);
+
 
 
 
@@ -55,7 +62,7 @@ void DrawSystem(Chunk& a_chunk, const SystemContext& a_context, DrawResources& a
 	EffectDraw(a_chunk, a_context);
 
 	// ポリライン描画
-	// PolylineDraw(a_chunk, a_context);
+	PolylineDraw(a_chunk, a_context);
 
 	// UI描画
 	UIDraw(a_chunk, a_context);
@@ -75,7 +82,6 @@ bool LightShadowWrite(Chunk& a_chunk, const SystemContext& a_context, DrawResour
 	if (lightIt != lightView.end())
 	{
 		light = a_chunk.GetComponent<Light>(*lightIt);
-		// !!!New!!!
 		ComponentHandle<Position> lightPos = a_chunk.GetComponent<Position>(*lightIt);
 		if (lightPos.IsValid())
 		{
@@ -104,7 +110,6 @@ bool LightShadowWrite(Chunk& a_chunk, const SystemContext& a_context, DrawResour
 	const float3& lightDirSrc = light.Look().direction;
 	DirectX::XMVECTOR lightDir = DirectX::XMVector3Normalize(
 		DirectX::XMVectorSet(lightDirSrc.x, lightDirSrc.y, lightDirSrc.z, 0.0f));
-	// !!!New!!!
 	DirectX::XMVECTOR focus = DirectX::XMVectorSet(lightFocus.x, lightFocus.y, lightFocus.z, 0.0f);
 	DirectX::XMVECTOR eye = DirectX::XMVectorSubtract(
 		focus, DirectX::XMVectorScale(lightDir, kShadowLightDistance));
@@ -139,7 +144,6 @@ bool LightShadowWrite(Chunk& a_chunk, const SystemContext& a_context, DrawResour
 
 void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentView entityView, DrawResources& a_drawResources, const ComponentHandle<Light>& a_light, const DirectX::XMFLOAT4X4& a_lightView, const DirectX::XMFLOAT4X4& a_lightProj)
 {
-	// !!!New!!!
 	ShadowMap* shadowMap = a_drawResources.GetShadowMap();
 	if (!shadowMap || !shadowMap->IsValid())
 	{
@@ -177,7 +181,6 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 		{
 			continue;
 		}
-		// !!!New!!!
 		if (a_chunk.GetComponent<UseShadowShader>(it).IsValid())
 		{
 			continue;
@@ -201,8 +204,8 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 			wvp[0], floatPos, floatScale, floatRot, true,
 			key.Look().offset, useLocalOffset);
 
-
-		ShaderList::VSKind vsKind = SetVertexShader(it, a_chunk);
+		VertexShaderItem item;
+		ShaderList::VSKind vsKind = SetVertexShader(it, a_chunk, a_context, itModel, item);
 
 		ShaderList::SetWVP(wvp);
 		VertexShader* vs = ShaderList::GetVS(vsKind);
@@ -223,7 +226,7 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 				continue;
 			}
 
-			if (key.Look().useAnime)
+			if (vsKind == ShaderList::VSKind::VS_ANIME)
 			{
 				DirectX::XMFLOAT4X4 bones[200];
 				for (int boneIdx = 0; boneIdx < static_cast<int>(mesh->bones.size()); ++boneIdx)
@@ -231,7 +234,7 @@ void ShadowMapWrite(Chunk& a_chunk, const SystemContext& a_context, ComponentVie
 					const Model::Bone& bone = mesh->bones[boneIdx];
 					DirectX::XMStoreFloat4x4(
 						&bones[boneIdx],
-						DirectX::XMMatrixTranspose(bone.invOffset * itModel->GetBoneMatrix(bone.nodeIndex)));
+						DirectX::XMMatrixTranspose(bone.invOffset * item.anime->GetMeshBoneMatrix(bone.nodeIndex)));
 				}
 				ShaderList::SetBones(bones);
 			}
@@ -272,7 +275,6 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		}
 	}
 
-	// !!!New!!!
 	ShaderList::SectorDecalGPU decalGPU[kMaxSectorDecals];
 	std::unordered_map<std::string, int> decalTextureKeyMap;
 
@@ -421,19 +423,19 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 
 
 		// 頂点シェーダーを選択
-		ShaderList::VSKind vsKind = SetVertexShader(it, a_chunk);
+		VertexShaderItem item;
+		const ShaderList::VSKind vsKind = SetVertexShader(it, a_chunk, a_context, itModel, item);
 
 		// ピクセルシェーダーを選択
-		ShaderList::PSKind psKind = SetPixelShader(it, a_chunk, shadowMapReady);
+		const ShaderList::PSKind psKind = SetPixelShader(it, a_chunk, shadowMapReady);
 
 
 		// シェーダーを登録
 		ShaderList::SetWVP(wvp);
 		itModel->SetVertexShader(ShaderList::GetVS(vsKind));
 		itModel->SetPixelShader(ShaderList::GetPS(psKind));
-		
 
-		// TODO ここを綺麗にする
+		// TODO ここも綺麗にする
 		// 影とデカールを追加
 		if (psKind == ShaderList::PS_SHADOW_RECEIVE && shadowMapReady)
 		{
@@ -459,20 +461,25 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		for (unsigned int i = 0; i < itModel->GetMeshNum(); i++)
 		{
 			// メッシュを取得
-			Model::Mesh mesh = *itModel->GetMesh(i);
+			const Model::Mesh* mesh = itModel->GetMesh(i);
 
-			DirectX::XMFLOAT4X4 bones[200];
-			for (int boneIdx = 0; boneIdx < mesh.bones.size(); ++boneIdx)
+			if (vsKind == ShaderList::VSKind::VS_ANIME)
 			{
-				const Model::Bone& bone = mesh.bones[boneIdx];
-				DirectX::XMStoreFloat4x4(
-					&bones[boneIdx],
-					DirectX::XMMatrixTranspose(bone.invOffset * itModel->GetBoneMatrix(bone.nodeIndex)));
-			} ShaderList::SetBones(bones);
+				DirectX::XMFLOAT4X4 bones[200];
+				for (int boneIdx = 0; boneIdx < mesh->bones.size(); ++boneIdx)
+				{
+					const Model::Bone& bone = mesh->bones[boneIdx];
+					DirectX::XMStoreFloat4x4(
+						&bones[boneIdx],
+						DirectX::XMMatrixTranspose(bone.invOffset * item.anime->GetMeshBoneMatrix(bone.nodeIndex)));
+
+				} 
+				ShaderList::SetBones(bones);
+			}
 
 
 			// 対応するマテリアルの登録
-			Model::Material material = *itModel->GetMaterial(mesh.materialID);
+			Model::Material material = *itModel->GetMaterial(mesh->materialID);
 			if (!(flag & MODEL_DRAW_SHADOW))
 			{
 
@@ -491,11 +498,12 @@ void CameraDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 					ComponentHandle<AlphaBlendComponent> alphaBlend = a_chunk.GetComponent<AlphaBlendComponent>(it);
 					auto texture1 = a_context.uiCache.GetTexture(alphaBlend.Look().textureKey1);
 					auto texture2 = a_context.uiCache.GetTexture(alphaBlend.Look().textureKey2);
-					itModel->DrawAlphaBlend(texture1.get(), texture2.get());
+					itModel->DrawAlphaBlend(texture1.get(), texture2.get(), i);
 				}
 				else
 				{
-					itModel->Draw();
+					
+					itModel->Draw(i);
 				}
 				
 			}
@@ -660,14 +668,23 @@ void SpriteDraw(Chunk& a_chunk, const SystemContext& a_context)
 void UIDraw(Chunk& a_chunk, const SystemContext& a_context)
 {
 	SetDepthTest(DEPTH_TEST_FALSE);
-
+	
+	// 優先度順にEntityを登録
+	std::priority_queue<PriorityEntity, std::vector<PriorityEntity>, PriorityCheckerMax> priorityQueue;
 	ComponentView view = a_chunk.GetView<ComponentTypes<UIComponent>, ComponentTypes<SpriteComponent>>();
 	for (auto it : view)
 	{
 		const ComponentHandle<UIComponent> ui = a_chunk.GetComponent<UIComponent>(it);
-		// アクティブじゃなかったら抜ける
+		// アクティブじゃなかったら追加しない
 		if (!ui.Look().isActiv) continue;
+		priorityQueue.push(PriorityEntity{ it, ui.Look().drawPriority });
+	}
 
+	while (!priorityQueue.empty())
+	{
+		PriorityEntity entity = priorityQueue.top();
+		priorityQueue.pop();
+		const ComponentHandle<UIComponent> ui = a_chunk.GetComponent<UIComponent>(entity.entity);
 		std::shared_ptr<Texture> uiTexture = a_context.uiCache.GetTexture(ui.Look().key);
 
 		DirectX::XMFLOAT4X4 worldMat, viewMat, projMat;
@@ -825,6 +842,9 @@ void EffectDraw(Chunk& a_chunk, const SystemContext& a_context)
 
 void PolylineDraw(Chunk& a_chunk, const SystemContext& a_context)
 {
+	SetDepthTest(DEPTH_TEST_TRUE);
+	if (!a_context.trailEffect->HaveTrail()) return;
+
 	ComponentHandle<Camera> cameraHandle;
 	ComponentHandle<Position> cameraPosHandle;
 	ComponentView cameraView = a_chunk.GetView<ComponentTypes<Camera>>();
@@ -852,15 +872,21 @@ void PolylineDraw(Chunk& a_chunk, const SystemContext& a_context)
 
 	DrawMatrix::CreateViewMatrix(vp[0], float3{ cameraPosHandle->x, cameraPosHandle->y, cameraPosHandle->z }, cameraHandle->lookPosition, cameraHandle->upVector);
 	DrawMatrix::CreateProjectionMatrix(vp[1], cameraHandle->fovy, cameraHandle->aspect, cameraHandle->nearCrip, cameraHandle->farCrip);
+	
+	DirectX::XMFLOAT3 toCameraVector(
+		cameraPosHandle.Look().x - cameraHandle.Look().lookPosition.x ,
+		cameraPosHandle.Look().y - cameraHandle.Look().lookPosition.y,
+		cameraPosHandle.Look().z - cameraHandle.Look().lookPosition.z
+	);
 
 
+	a_context.trailEffect->SetNormal(toCameraVector);
 	a_context.trailEffect->SetView(vp[0]);
 	a_context.trailEffect->SetProjection(vp[1]);
-	a_context.trailEffect->SetTexture(a_context.uiCache.GetTexture("WhiteFadeBack").get());
+	a_context.trailEffect->SetTexture(a_context.uiCache.GetTexture(kTraileTextureKey).get());
 
-	SetDepthTest(DEPTH_TEST_FALSE);
+	SetBlendMode(BLEND_ALPHA);
 	a_context.trailEffect->Draw();
-	SetDepthTest(DEPTH_TEST_TRUE);
 }
 
 
@@ -987,7 +1013,6 @@ void OBBDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView camer
 
 void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView cameraView)
 {
-	// !!!New!!!
 	DirectX::XMFLOAT4X4 wvp[3];
 	ComponentHandle<Camera> useCamera;
 	ComponentHandle<Position> cameraPosition;
@@ -1019,7 +1044,6 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 	DirectX::XMFLOAT4 attackColor(1.0f, 0.4f, 0.0f, 1.0f);
 	DirectX::XMFLOAT4 waitColor(0.0f, 0.4f, 1.0f, 1.0f);
 	constexpr int kArcSegments = 16;
-	// !!!New!!!
 	constexpr float kTelegraphHighlightSeconds = 12.0f;
 
 	// 描画用ラムダ
@@ -1091,7 +1115,6 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 		}
 	};
 
-	// !!!New!!!
 	auto drawSectorMesh = [&](Entity a_entity, float a_progress, float a_maxTime, float a_highlightTime, float3 a_color, Geometory::SectorShaderType a_shaderType)
 	{
 		const ComponentHandle<AttackTelegraph> telegraph = a_chunk.GetComponent<AttackTelegraph>(a_entity);
@@ -1130,7 +1153,6 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			rot.Look().yaw,
 			attackColor);
 
-		// !!!New!!!
 		float progress = 1.0f;
 		float maxDuration = 0.0f;
 		const ComponentHandle<AttackInstance> attackInstance = a_chunk.GetComponent<AttackInstance>(sectorIt);
@@ -1166,7 +1188,6 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 			rot.Look().yaw,
 			attackColor);
 
-		// !!!New!!!
 		float progress = 0.0f;
 		if (startup.Look().startupDuration > 0.0f)
 		{
@@ -1187,22 +1208,32 @@ void SectorDraw(Chunk& a_chunk, const SystemContext& a_context, ComponentView ca
 
 
 // 頂点シェーダーを設定する
-ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk)
+ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk, const SystemContext& a_context, std::shared_ptr<Model> model,  VertexShaderItem& item)
 {
 	// コンポーネントを取得
 	ComponentHandle<WaveShader> wave = a_chunk.GetComponent<WaveShader>(a_entity);
 	ComponentHandle<ModelKey> key = a_chunk.GetComponent<ModelKey>(a_entity);
+	ComponentHandle<Animator> animator = a_chunk.GetComponent<Animator>(a_entity);
+	Animation* animation = nullptr;
+	if (animator.IsValid())
+	{
+		animation = a_context.animationCache.GetAnimation(animator.Look().currentAnimation);
+		item.anime = animation;
+	}
 	bool isWave = wave.IsValid();
-
+	
+	bool isAnime = animator.IsValid() &&
+		animation;
 	// シェーダーの種類を取得
 	ShaderList::VSKind vsKind;
 	if (isWave) // 波
 	{
 		vsKind = ShaderList::VSKind::VS_WAVE;
 	}
-	else if (key.Look().useAnime) // アニメーション
+	else if (isAnime) // アニメーション
 	{
 		vsKind = ShaderList::VSKind::VS_ANIME;
+
 	}
 	else // 通常
 	{
@@ -1213,6 +1244,16 @@ ShaderList::VSKind SetVertexShader(Entity a_entity, Chunk& a_chunk)
 	if (isWave)
 	{
 		ShaderList::SetWave(wave.Look().duration * wave.Look().speed, wave.Look().power, DirectX::XMFLOAT2(wave.Look().waveSize.x, wave.Look().waveSize.y), DirectX::XMFLOAT2(wave.Look().referencePos.x, wave.Look().referencePos.y));
+	}
+
+	// アニメーションにデータを設定
+	if (isAnime)
+	{
+		animation->SetTime(
+			animator.Look().currentTime,
+			animator.Look().idleKey == animator.Look().currentAnimation,
+			model->GetModelSize()
+		);
 	}
 
 	return vsKind;

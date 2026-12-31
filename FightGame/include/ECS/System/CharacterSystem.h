@@ -49,7 +49,6 @@ void KnockbackSystem(Chunk& a_chunk, const SystemContext& a_context);
 
 void KnockbackStateSystem(Chunk& a_chunk, const SystemContext& a_context);
 
-// !!!New!!!
 void LookOnStateSystem(Chunk& a_chunk, const SystemContext& a_context);
 
 // “ü—Í‚ðŠm’è‚·‚é

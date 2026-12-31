@@ -133,19 +133,19 @@ void CheckAliveTargetGameOverSystem(Chunk& a_chunk, const SystemContext& a_conte
 	}
 
 	Entity back = a_chunk.CreateNewEntity(
-		UIComponent("RetryBack", float2(), float2(2.0f, 2.0f), 0.9f, 0.0f),
+		UIComponent("RetryBack", float2(), float2(2.0f, 2.0f), 0.9f, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDrawLow),
 		FadeUI(FADE_UP, 0.035f / 7.0f, 0.9f, 1.0f),
 		FadeChange(FADE_CHANGE_FLICKER)
 	);
 
 	Entity backShadow = a_chunk.CreateNewEntity(
-		UIComponent("BackShadow", float2(0.0f, 0.3f), float2(3.35f, 3.92f) * 1.05f, 0.0f, 0.0f),
+		UIComponent("BackShadow", float2(0.0f, 0.3f), float2(3.35f, 3.92f) * 1.05f, 0.0f, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDrawLow),
 		FadeUI(FADE_UP, 0.035f / 7.0f),
 		FadeChange(FADE_CHANGE_FLICKER)
 	);
 
 	Entity retry = a_chunk.CreateNewEntity(
-		UIComponent("Retry", float2(0.0f, 0.3f), float2(1.25f, 0.8f) * 1.2f, 0.0f, 0.0f),
+		UIComponent("Retry", float2(0.0f, 0.3f), float2(1.25f, 0.8f) * 1.2f, 0.0f, 0.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDraw),
 		FadeUI(FADE_UP, 0.035f)
 	);
 
@@ -165,22 +165,22 @@ void CheckAliveTargetGameOverSystem(Chunk& a_chunk, const SystemContext& a_conte
 	//);
 
 	Entity cursor = a_chunk.CreateNewEntity(
-		UIComponent("SelectBack", float2(-0.4f, -0.8f), float2(0.3f, 0.25f) * 1.1f, 0.0f),
+		UIComponent("SelectBack", float2(-0.4f, -0.8f), float2(0.3f, 0.25f) * 1.1f, 0.0f, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDrawLow),
 		FadeUI(FADE_DOWN, 0.02f, 0.1f, 0.5f),
 		FadeChange(FADE_CHANGE_FLICKER)
 	);
 
 	Entity yes = a_chunk.CreateNewEntity(
-		UIComponent("Yes", float2(-0.402f, -0.805f), float2(0.3f, 0.3f), 0.0f, 1.0f),
+		UIComponent("Yes", float2(-0.402f, -0.805f), float2(0.3f, 0.3f), 0.0f, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDraw),
 		SelectBox(float2(-0.4f, -0.8f), float2(0.3f, 0.25f) * 1.1f),
-		SelectPlayCommand(SELECT_ALLSELECT_DELETE | SELECT_PLAYSOUND | SELECT_CREATEEFFECT | SELECT_CHANGESCENE, "Proto", 160.0f, WHITEMINIFADE_UP, "stageclear", "", 0.0f, 0)
+		SelectPlayCommand(SELECT_ALLSELECT_DELETE | SELECT_PLAYSOUND | SELECT_CREATEEFFECT | SELECT_CHANGESCENE, "Proto", 160.0f, WHITEMINIFADE_UP, "stageclear", "", 0.0f, 8)
 	);
 
 
 	Entity no = a_chunk.CreateNewEntity(
-		UIComponent("No", float2(0.4f, -0.8f), float2(0.25f, 0.22f), 0.0f, 1.0f),
+		UIComponent("No", float2(0.4f, -0.8f), float2(0.25f, 0.22f), 0.0f, 1.0f, float2(0.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityResultDraw),
 		SelectBox(float2(0.4f, -0.8f), float2(0.25f, 0.25f) * 1.1f),
-		SelectPlayCommand(SELECT_ALLSELECT_DELETE | SELECT_PLAYSOUND | SELECT_CREATEEFFECT | SELECT_CHANGESCENE, "Result", 160.0f, DARKFADE_UP, "", "", 0.0f, 0)
+		SelectPlayCommand(SELECT_ALLSELECT_DELETE | SELECT_PLAYSOUND | SELECT_CREATEEFFECT | SELECT_CHANGESCENE, "Result", 160.0f, DARKFADE_UP, "", "", 0.0f, 8)
 	);
 
 	a_chunk.AddComponent(cursor, SelectCursor(yes, true, 0.1f));
@@ -228,13 +228,20 @@ void CheckAliveTargetEnemySystem(Chunk& a_chunk, const SystemContext& a_context,
 	{
 		return;
 	}
-
+	// UIを削除
 	ComponentView uiView = a_chunk.GetView<ComponentTypes<UIComponent>>();
 	for (auto it : uiView)
 	{
 		a_chunk.DeleteChunkEntity(it);
 	}
 
+	// ステージエフェクトを削除
+	ComponentView effectSpawnrView = a_chunk.GetView<ComponentTypes<EffectSpawnerComponent>>();
+	for (auto it : effectSpawnrView)
+	{
+		a_chunk.DeleteChunkComponent(it, EffectSpawnerComponent::kTypeId);
+	}
+	// クリア状態を保存
 	ComponentView stageView = a_chunk.GetView<ComponentTypes<StageData>>();
 	for (auto it : stageView)
 	{
@@ -248,11 +255,6 @@ void CheckAliveTargetEnemySystem(Chunk& a_chunk, const SystemContext& a_context,
 	Entity battleClear = a_chunk.CreateNewEntity(
 		CreateEffect(GAMECLEAR, float2(0.0f, 0.0f), 0.0f, 0.0f)
 	);
-	// a_systemResponse.AddStopTime(200.0f, 200.0f, 0.0f);
-
-	//Entity backSound = a_chunk.CreateNewEntity(
-	//	SoundKey(false, 70.0f, "bassdrum")
-	//);
 
 	Entity sound = a_chunk.CreateNewEntity(
 		SoundKey(false, 70.0f, "clearbgm")

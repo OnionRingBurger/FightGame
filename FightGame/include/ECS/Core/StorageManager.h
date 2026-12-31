@@ -9,6 +9,7 @@
 #include "ComponentView.h"
 #include "HasView.h"
 #include "DebugConsole.h"
+#include "DeleteComponentView.h"
 
 template<typename... T>
 using ComponentTypes = std::tuple<T...>;
@@ -39,7 +40,12 @@ public:
 	 */
 	void DeleteComponent(Entity a_entity, const TypeID a_type);
 
-	
+	DeleteComponentView CreateDeleteComponentView(
+		TypeID id,
+		const std::vector<Entity>& deleteEntities,
+		const std::vector<std::pair<Entity, TypeID>>& deleteComponents
+	);
+
 	template<typename UseComponentTypes>
 	ComponentView GetView();
 

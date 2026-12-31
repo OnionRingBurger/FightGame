@@ -2,7 +2,6 @@
 
 #include "AI/AttackRangeCheck.h"
 
-// !!!New!!!
 UseBestDamageAttackAction::UseBestDamageAttackAction()
 {
 }
@@ -23,7 +22,6 @@ Node::Status UseBestDamageAttackAction::Tick(
 	(void)systemInfo;
 	(void)deltaTime;
 
-	// !!!New!!!
 	result.UseGuard = false;
 	result.MoveDir = float2(0.0f, 0.0f);
 	result.IsMove = false;

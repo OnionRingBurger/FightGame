@@ -122,7 +122,6 @@ void AIManager::WriteSenseProfile(const AISenseProfile& senseProfile)
 		enemyData.holdContinuePowRate = pair.second.holdContinuePowRate;
 		enemyData.escapeContinuePowRate = pair.second.escapeContinuePowRate;
 
-		// !!!New!!!
 		RoleCurveKnobs roleKnobs;
 		roleKnobs.distFocus = enemyData.distFocus;
 		roleKnobs.farnessPref = enemyData.farnessPref;

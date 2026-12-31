@@ -7,15 +7,10 @@
 
 VertexShader* ShaderList::m_pVS[VS_KIND_MAX];
 PixelShader* ShaderList::m_pPS[PS_KIND_MAX];
-// !!!New!!!
 ID3D11Texture2D* ShaderList::m_pSectorDecalArrayTex = nullptr;
-// !!!New!!!
 ID3D11ShaderResourceView* ShaderList::m_pSectorDecalArraySRV = nullptr;
-// !!!New!!!
 UINT ShaderList::m_sectorDecalArrayWidth = 0;
-// !!!New!!!
 UINT ShaderList::m_sectorDecalArrayHeight = 0;
-// !!!New!!!
 DXGI_FORMAT ShaderList::m_sectorDecalArrayFormat = DXGI_FORMAT_UNKNOWN;
 
 
@@ -145,7 +140,6 @@ void ShaderList::SetCamera(const DirectX::XMFLOAT3 pos, const  DirectX::XMFLOAT3
 	m_pPS[PS_SPECULAR]->WriteBuffer(2, param);
 	m_pPS[PS_TOON]->WriteBuffer(2, param);
 	m_pPS[PS_GHOST]->WriteBuffer(2, param);
-	// !!!New!!!
 	m_pPS[PS_SHADOW_RECEIVE]->WriteBuffer(2, param);
 }
 void ShaderList::SetFog(DirectX::XMFLOAT4 color, float start, float range)
@@ -182,7 +176,6 @@ void ShaderList::SetGhostFade(float ghostFadeRange)
 
 void ShaderList::SetShadow(DirectX::XMFLOAT4X4* lightView, DirectX::XMFLOAT4X4* lightProj, float bias, float texelSize)
 {
-	// !!!New!!!
 	struct ShadowParam
 	{
 		DirectX::XMFLOAT4X4 lightView;
@@ -194,7 +187,6 @@ void ShaderList::SetShadow(DirectX::XMFLOAT4X4* lightView, DirectX::XMFLOAT4X4* 
 	param.lightProj = *lightProj;
 	param.shadowParam = DirectX::XMFLOAT4(bias, texelSize, 0.0f, 0.0f);
 	m_pPS[PS_SHADOW_RECEIVE]->WriteBuffer(3, &param);
-	// !!!New!!!
 	m_pPS[PS_ALPHA_SHADOW]->WriteBuffer(3, &param);
 }
 
@@ -256,7 +248,6 @@ bool ShaderList::EnsureSectorDecalArray(UINT width, UINT height, DXGI_FORMAT for
 	return true;
 }
 
-// !!!New!!!
 static void BindSectorDecalSRV(ID3D11ShaderResourceView* srv)
 {
 	ShaderList::GetPS(ShaderList::PS_SHADOW_RECEIVE)->SetTextureSRV(2, srv);
@@ -282,7 +273,6 @@ void ShaderList::SetSectorDecals(const SectorDecalGPU* decals, int count, Textur
 		}
 	}
 	m_pPS[PS_SHADOW_RECEIVE]->WriteBuffer(4, &param);
-	// !!!New!!!
 	m_pPS[PS_ALPHA_SHADOW]->WriteBuffer(4, &param);
 
 	if (textures == nullptr || useTexCount <= 0)

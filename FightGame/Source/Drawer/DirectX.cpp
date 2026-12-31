@@ -260,7 +260,6 @@ HRESULT InitDirectX(HWND hWnd, UINT width, UINT height, bool fullscreen)
 		hr = g_pDevice->CreateSamplerState(&samplerDesc, &g_pSamplerState[i]);
 		if (FAILED(hr)) { return hr; }
 	}
-	// !!!New!!!
 	{
 		D3D11_SAMPLER_DESC shadowSamplerDesc = {};
 		shadowSamplerDesc.Filter = D3D11_FILTER_COMPARISON_MIN_MAG_LINEAR_MIP_POINT;
@@ -389,7 +388,6 @@ void SetRenderTargets(UINT num, RenderTarget** ppViews, DepthStencil* pView)
 
 void SetDepthStencilTarget(DepthStencil* pView)
 {
-	// !!!New!!!
 	ID3D11RenderTargetView* nullRTV = nullptr;
 	g_pContext->OMSetRenderTargets(1, &nullRTV, pView ? pView->GetView() : nullptr);
 
@@ -410,7 +408,6 @@ void SetDepthStencilTarget(DepthStencil* pView)
 
 void RestoreDefaultRenderTargets()
 {
-	// !!!New!!!
 	RenderTarget* pRTV = GetDefaultRTV();
 	DepthStencil* pDSV = GetDefaultDSV();
 	if (!pRTV)

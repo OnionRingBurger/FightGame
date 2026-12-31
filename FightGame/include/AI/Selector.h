@@ -2,7 +2,6 @@
 
 #include "CompositeNode.h"
 
-// !!!New!!!
 class Selector : public CompositeNode
 {
 public:

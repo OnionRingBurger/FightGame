@@ -1,6 +1,5 @@
 #include "AI/GuardNode.h"
 
-// !!!New!!!
 GuardNode::GuardNode()
 {
 }

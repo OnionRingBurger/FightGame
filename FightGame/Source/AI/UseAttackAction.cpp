@@ -2,7 +2,6 @@
 
 #include "AI/AttackRangeCheck.h"
 
-// !!!New!!!
 UseAttackAction::UseAttackAction()
 {
 }

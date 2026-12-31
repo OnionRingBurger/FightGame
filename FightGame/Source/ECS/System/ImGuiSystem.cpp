@@ -32,7 +32,6 @@ void SaveWorldSystem(Chunk& a_chunk, const SystemContext& a_context, SystemRespo
 	ImGui::SetNextWindowSize(ImVec2(220.0f, 220.0f), ImGuiCond_Once);
 	ImGui::Begin("Test");
 
-	// !!!New!!!
 	static int selectedKey = 0;
 	std::vector<std::string> keyStorage;
 	std::vector<const char*> keyPtrs;
@@ -67,7 +66,6 @@ void SaveWorldSystem(Chunk& a_chunk, const SystemContext& a_context, SystemRespo
 	const std::string selectedName = keyPtrs.empty() ? std::string("Stage1Phase1") : keyStorage[(size_t)selectedKey];
 
 
-	// !!!New!!!
 	if (ImGui::Button("LoadEntity", ImVec2(150.0f, 30.0f)))
 	{
 		debugSystemResponse.LoadRequest(selectedName);

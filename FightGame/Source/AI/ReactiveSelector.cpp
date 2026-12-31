@@ -2,7 +2,6 @@
 
 #include <vector>
 
-// !!!New!!!
 ReactiveSelector::ReactiveSelector()
 {
 }
@@ -13,7 +12,6 @@ ReactiveSelector::~ReactiveSelector()
 
 Node::Status ReactiveSelector::Tick(AIContext& context, const AIBlackboard& blackBord, AIMind& mind, const AISystemInfo& systemInfo, AIResult& result, float deltaTime)
 {
-	// !!!New!!!
 	if (context.nodeIndexes.size() <= static_cast<size_t>(hierarchy))
 	{
 		return NODE_FAILURE;

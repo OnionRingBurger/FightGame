@@ -5,7 +5,6 @@
 
 #include "Node.h"
 
-// !!!New!!!
 // 子を持てる論理ノード(Composite)
 class CompositeNode : public Node
 {

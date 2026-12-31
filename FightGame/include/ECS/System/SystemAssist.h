@@ -26,7 +26,7 @@ float3 GetEntityWorldPos(Chunk& a_chunk, Entity a_entity);
 // Pose 優先、無ければ Position。遅延系座標処理でのみ使う
 float3 GetEntityPosePos(Chunk& a_chunk, Entity a_entity);
 
-// !!!New!!! Pose 優先、無ければ Rotation（pitch/yaw/roll）
+// Pose 優先、無ければ Rotation（pitch/yaw/roll）
 float3 GetEntityPoseRot(Chunk& a_chunk, Entity a_entity);
 
 void ResetFixedPosState(ComponentHandle<Component::FixedResult> fixedResult, ComponentHandle<Component::MotionResult> motionResult);
@@ -46,11 +46,11 @@ void CancelPlayerAttackIfAble(Chunk& a_chunk, Entity a_entity);
 
 void ClearCharacterAttackOnDeath(Chunk& a_chunk, Entity a_entity);
 
-// !!!New!!!
 void WriteAISenseProfile(Chunk& a_chunk, AIManager& a_aiManager, Entity entity);
 
-// !!!New!!!
 void RegisterEnemyAI(Chunk& a_chunk, AIManager& a_aiManager, Entity entity);
+
+void RegisterTrail(Chunk& a_chunk, SystemContext& a_context, Entity entity);
 
 void RegisterAllAttackSectorsFromAttackData(int a_circumferenceCount);
 

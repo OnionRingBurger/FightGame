@@ -13,11 +13,11 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
-                        "y": 45.0,
+                        "y": 60.0,
                         "z": 3.0
                     }
                 },
@@ -77,7 +77,7 @@
                     "typeName": "MotionTransform",
                     "data": {
                         "motionPosX": 0.0,
-                        "motionPosY": 45.0,
+                        "motionPosY": 60.0,
                         "motionPosZ": 3.0,
                         "motionRotX": 0.0,
                         "motionRotY": 0.0,
@@ -90,7 +90,7 @@
                     "typeName": "Pose",
                     "data": {
                         "posX": 0.0,
-                        "posY": 45.0,
+                        "posY": 60.0,
                         "posZ": 3.0,
                         "rotX": 0.0,
                         "rotY": 0.0,
@@ -202,6 +202,21 @@
                     }
                 },
                 {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 2
+                    }
+                },
+                {
                     "typeId": 111,
                     "virsion": 0,
                     "typeName": "GroundedState",
@@ -248,14 +263,14 @@
                     }
                 },
                 {
-                    "typeId": 129,
-                    "virsion": 0,
-                    "typeName": "ClearTarget"
-                },
-                {
                     "typeId": 1,
                     "virsion": 0,
                     "typeName": "EnemyTag"
+                },
+                {
+                    "typeId": 129,
+                    "virsion": 0,
+                    "typeName": "ClearTarget"
                 },
                 {
                     "typeId": 121,
@@ -362,7 +377,7 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
@@ -570,6 +585,21 @@
                         "x": 5.0,
                         "y": 65.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 2
                     }
                 },
                 {
@@ -919,6 +949,21 @@
                         "x": -5.0,
                         "y": 85.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 3
                     }
                 },
                 {
@@ -1633,72 +1678,21 @@
             "number": 0,
             "components": [
                 {
-                    "typeId": 12,
+                    "typeId": 130,
                     "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Boss1"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
                         "y": 65.5,
                         "z": 4.5
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.2000000476837158,
-                        "y": 1.2000000476837158,
-                        "z": 1.2000000476837158
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 65.5,
-                        "motionPosZ": 4.5,
-                        "motionRotX": 0.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 0.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 65.5,
-                        "posZ": 4.5,
-                        "rotX": 0.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
                     }
                 },
                 {
@@ -1719,6 +1713,65 @@
                     }
                 },
                 {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.2000000476837158,
+                        "y": 1.2000000476837158,
+                        "z": 1.2000000476837158
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 0.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 65.5,
+                        "motionPosZ": 4.5,
+                        "motionRotX": 0.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 65.5,
+                        "posZ": 4.5,
+                        "rotX": 0.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -1729,14 +1782,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Boss1"
                     }
                 },
                 {
@@ -1785,14 +1830,87 @@
                     }
                 },
                 {
-                    "typeId": 1,
+                    "typeId": 147,
                     "virsion": 0,
-                    "typeName": "EnemyTag"
+                    "typeName": "EntryAction",
+                    "data": {
+                        "duration": 0.0,
+                        "maxDuration": 100.0,
+                        "canPlayEffect": true
+                    }
+                },
+                {
+                    "typeId": 93,
+                    "virsion": 0,
+                    "typeName": "DeadState",
+                    "data": {
+                        "isDead": false
+                    }
+                },
+                {
+                    "typeId": 29,
+                    "virsion": 0,
+                    "typeName": "OBBCollider",
+                    "data": {
+                        "centerX": 0.0,
+                        "centerY": 0.0,
+                        "centerZ": 0.0,
+                        "halfX": 0.0,
+                        "halfY": 0.0,
+                        "halfZ": 0.0,
+                        "obbBitFlag": 0
+                    }
+                },
+                {
+                    "typeId": 110,
+                    "virsion": 0,
+                    "typeName": "AttackHitRecord"
+                },
+                {
+                    "typeId": 92,
+                    "virsion": 0,
+                    "typeName": "HitPoint",
+                    "data": {
+                        "maxHP": 50.0,
+                        "currentHP": 50.0
+                    }
+                },
+                {
+                    "typeId": 28,
+                    "virsion": 0,
+                    "typeName": "GhostAreaComponent",
+                    "data": {
+                        "length": 2.0
+                    }
+                },
+                {
+                    "typeId": 111,
+                    "virsion": 0,
+                    "typeName": "GroundedState",
+                    "data": {
+                        "isGrounded": false
+                    }
+                },
+                {
+                    "typeId": 132,
+                    "virsion": 0,
+                    "typeName": "InterferenceResult",
+                    "data": {
+                        "useKnockback": false,
+                        "knockBackDirX": 0.0,
+                        "knockBackDirY": 0.0,
+                        "knockbackTime": 0.0
+                    }
                 },
                 {
                     "typeId": 129,
                     "virsion": 0,
                     "typeName": "ClearTarget"
+                },
+                {
+                    "typeId": 1,
+                    "virsion": 0,
+                    "typeName": "EnemyTag"
                 },
                 {
                     "typeId": 120,
@@ -1806,7 +1924,11 @@
                         "useAttack": false,
                         "attackIndex": 0,
                         "useJump": false,
-                        "useGuard": false
+                        "useGuard": false,
+                        "moveCamera": false,
+                        "cameraDirX": 0.0,
+                        "cameraDirY": 0.0,
+                        "cameraMagnitube": 0.0
                     }
                 },
                 {
@@ -1817,7 +1939,8 @@
                         "move": 2,
                         "attack": 2,
                         "jump": 2,
-                        "guard": 2
+                        "guard": 2,
+                        "camera": 0
                     }
                 },
                 {
@@ -1844,11 +1967,6 @@
                     "typeName": "HitInfomation"
                 },
                 {
-                    "typeId": 153,
-                    "virsion": 0,
-                    "typeName": "BossTag"
-                },
-                {
                     "typeId": 25,
                     "virsion": 0,
                     "typeName": "BoxCollider",
@@ -1862,26 +1980,9 @@
                     }
                 },
                 {
-                    "typeId": 29,
+                    "typeId": 153,
                     "virsion": 0,
-                    "typeName": "OBBCollider",
-                    "data": {
-                        "centerX": 0.0,
-                        "centerY": 0.0,
-                        "centerZ": 0.0,
-                        "halfX": 0.0,
-                        "halfY": 0.0,
-                        "halfZ": 0.0,
-                        "obbBitFlag": 0
-                    }
-                },
-                {
-                    "typeId": 93,
-                    "virsion": 0,
-                    "typeName": "DeadState",
-                    "data": {
-                        "isDead": false
-                    }
+                    "typeName": "BossTag"
                 },
                 {
                     "typeId": 126,
@@ -1898,46 +1999,11 @@
                     }
                 },
                 {
-                    "typeId": 111,
-                    "virsion": 0,
-                    "typeName": "GroundedState",
-                    "data": {
-                        "isGrounded": false
-                    }
-                },
-                {
                     "typeId": 112,
                     "virsion": 0,
                     "typeName": "ActionMask",
                     "data": {
                         "allowed": 511
-                    }
-                },
-                {
-                    "typeId": 132,
-                    "virsion": 0,
-                    "typeName": "InterferenceResult",
-                    "data": {
-                        "useKnockback": false,
-                        "knockBackDirX": 0.0,
-                        "knockBackDirY": 0.0
-                    }
-                },
-                {
-                    "typeId": 28,
-                    "virsion": 0,
-                    "typeName": "GhostAreaComponent",
-                    "data": {
-                        "length": 2.0
-                    }
-                },
-                {
-                    "typeId": 92,
-                    "virsion": 0,
-                    "typeName": "HitPoint",
-                    "data": {
-                        "maxHP": 50.0,
-                        "currentHP": 50.0
                     }
                 },
                 {
@@ -1950,21 +2016,6 @@
                         "attack1": "Boss1Attack2",
                         "attack2": "Boss1Attack3",
                         "attack3": "Boss1Attack4"
-                    }
-                },
-                {
-                    "typeId": 110,
-                    "virsion": 0,
-                    "typeName": "AttackHitRecord"
-                },
-                {
-                    "typeId": 147,
-                    "virsion": 0,
-                    "typeName": "EntryAction",
-                    "data": {
-                        "duration": 0.0,
-                        "maxDuration": 100.0,
-                        "canPlayEffect": true
                     }
                 },
                 {
@@ -1992,15 +2043,6 @@
             "number": 1,
             "components": [
                 {
-                    "typeId": 39,
-                    "virsion": 0,
-                    "typeName": "FadeUI",
-                    "data": {
-                        "fadeType": 0,
-                        "fadeSpeed": 0.10000000149011612
-                    }
-                },
-                {
                     "typeId": 130,
                     "virsion": 0,
                     "typeName": "Name",
@@ -2010,7 +2052,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "UIBack",
@@ -2024,81 +2066,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                }
-            ]
-        },
-        {
-            "number": 2,
-            "components": [
-                {
-                    "typeId": 12,
-                    "virsion": 0,
-                    "typeName": "Position",
-                    "data": {
-                        "x": 0.0,
-                        "y": 1.0,
-                        "z": 0.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 1.0,
-                        "motionPosZ": 0.0,
-                        "motionRotX": 0.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 0.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 1.0,
-                        "posZ": 0.0,
-                        "rotX": 0.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
+                        "isActiv": true,
+                        "drawPriority": 4
                     }
                 },
                 {
@@ -2107,7 +2076,53 @@
                     "typeName": "FadeUI",
                     "data": {
                         "fadeType": 0,
-                        "fadeSpeed": 0.10000000149011612
+                        "fadeSpeed": 0.10000000149011612,
+                        "progress": 0.0,
+                        "min": 0.0,
+                        "max": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "number": 2,
+            "components": [
+                {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "BossHP"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
+                    "typeName": "Position",
+                    "data": {
+                        "x": 0.0,
+                        "y": 1.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "typeId": 52,
+                    "virsion": 3,
+                    "typeName": "UIComponent",
+                    "data": {
+                        "key": "UIGauge",
+                        "uiPosX": 0.0,
+                        "uiPosY": -0.8999999761581421,
+                        "uiScaleX": 1.5,
+                        "uiScaleY": 0.10000000149011612,
+                        "uiRotation": 0.0,
+                        "alpha": 1.0,
+                        "uvPosX": 0.0,
+                        "uvPosY": 0.0,
+                        "uvScaleX": 1.0,
+                        "uvScaleY": 1.0,
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -2128,6 +2143,77 @@
                     }
                 },
                 {
+                    "typeId": 39,
+                    "virsion": 0,
+                    "typeName": "FadeUI",
+                    "data": {
+                        "fadeType": 0,
+                        "fadeSpeed": 0.10000000149011612,
+                        "progress": 0.0,
+                        "min": 0.0,
+                        "max": 1.0
+                    }
+                },
+                {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 0.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 1.0,
+                        "motionPosZ": 0.0,
+                        "motionRotX": 0.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 1.0,
+                        "posZ": 0.0,
+                        "rotX": 0.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -2138,14 +2224,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "BossHP"
                     }
                 },
                 {
@@ -2169,25 +2247,6 @@
                     }
                 },
                 {
-                    "typeId": 52,
-                    "virsion": 2,
-                    "typeName": "UIComponent",
-                    "data": {
-                        "key": "UIGauge",
-                        "uiPosX": 0.0,
-                        "uiPosY": -0.8999999761581421,
-                        "uiScaleX": 1.5,
-                        "uiScaleY": 0.10000000149011612,
-                        "uiRotation": 0.0,
-                        "alpha": 1.0,
-                        "uvPosX": 0.0,
-                        "uvPosY": 0.0,
-                        "uvScaleX": 1.0,
-                        "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
                     "typeId": 94,
                     "virsion": 0,
                     "typeName": "HPGaugeUI",
@@ -2205,72 +2264,21 @@
             "number": 3,
             "components": [
                 {
-                    "typeId": 12,
+                    "typeId": 130,
                     "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "BossCcameraPoint"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
                         "y": 0.5,
                         "z": 4.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 0.5,
-                        "motionPosZ": 4.0,
-                        "motionRotX": 62.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 62.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 0.5,
-                        "posZ": 4.0,
-                        "rotX": 62.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
                     }
                 },
                 {
@@ -2291,6 +2299,65 @@
                     }
                 },
                 {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 62.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 0.5,
+                        "motionPosZ": 4.0,
+                        "motionRotX": 62.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 0.5,
+                        "posZ": 4.0,
+                        "rotX": 62.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -2301,14 +2368,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "BossCcameraPoint"
                     }
                 },
                 {
@@ -2336,19 +2395,19 @@
                     }
                 },
                 {
-                    "typeId": 160,
-                    "virsion": 0,
-                    "typeName": "CameraChangeEffect",
-                    "data": {
-                        "effectKey": "CameraChange"
-                    }
-                },
-                {
                     "typeId": 49,
                     "virsion": 0,
                     "typeName": "LifeTime",
                     "data": {
                         "time": 180.0
+                    }
+                },
+                {
+                    "typeId": 160,
+                    "virsion": 0,
+                    "typeName": "CameraChangeEffect",
+                    "data": {
+                        "effectKey": "CameraChange"
                     }
                 }
             ]
@@ -2357,72 +2416,21 @@
             "number": 4,
             "components": [
                 {
-                    "typeId": 12,
+                    "typeId": 130,
                     "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "RedBossEntry"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
                         "y": 0.0,
                         "z": 4.300000190734863
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 0.0,
-                        "motionPosZ": 4.300000190734863,
-                        "motionRotX": 0.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 0.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 0.0,
-                        "posZ": 4.300000190734863,
-                        "rotX": 0.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
                     }
                 },
                 {
@@ -2443,6 +2451,65 @@
                     }
                 },
                 {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 0.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 0.0,
+                        "motionPosZ": 4.300000190734863,
+                        "motionRotX": 0.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 0.0,
+                        "posZ": 4.300000190734863,
+                        "rotX": 0.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -2453,14 +2520,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "RedBossEntry"
                     }
                 },
                 {
@@ -2533,32 +2592,23 @@
                     }
                 },
                 {
-                    "typeId": 159,
-                    "virsion": 0,
-                    "typeName": "AllActionStopper"
-                },
-                {
                     "typeId": 49,
                     "virsion": 0,
                     "typeName": "LifeTime",
                     "data": {
                         "time": 220.0
                     }
+                },
+                {
+                    "typeId": 159,
+                    "virsion": 0,
+                    "typeName": "AllActionStopper"
                 }
             ]
         },
         {
             "number": 8,
             "components": [
-                {
-                    "typeId": 39,
-                    "virsion": 0,
-                    "typeName": "FadeUI",
-                    "data": {
-                        "fadeType": 0,
-                        "fadeSpeed": 0.10000000149011612
-                    }
-                },
                 {
                     "typeId": 130,
                     "virsion": 0,
@@ -2569,7 +2619,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "Kintoki",
@@ -2583,7 +2633,20 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
+                    }
+                },
+                {
+                    "typeId": 39,
+                    "virsion": 0,
+                    "typeName": "FadeUI",
+                    "data": {
+                        "fadeType": 0,
+                        "fadeSpeed": 0.10000000149011612,
+                        "progress": 0.0,
+                        "min": 0.0,
+                        "max": 1.0
                     }
                 }
             ]
@@ -3113,6 +3176,21 @@
                         "x": 0.0,
                         "y": 65.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 2
                     }
                 },
                 {
@@ -3656,6 +3734,21 @@
                         "x": 0.0,
                         "y": 65.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 1
                     }
                 },
                 {
@@ -4254,6 +4347,34 @@
             "number": 0,
             "components": [
                 {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Cursor"
+                    }
+                },
+                {
+                    "typeId": 52,
+                    "virsion": 3,
+                    "typeName": "UIComponent",
+                    "data": {
+                        "key": "SelectBack",
+                        "uiPosX": 0.0,
+                        "uiPosY": -0.30000001192092896,
+                        "uiScaleX": 0.5,
+                        "uiScaleY": 0.20000000298023224,
+                        "uiRotation": 0.0,
+                        "alpha": 0.5,
+                        "uvPosX": 0.0,
+                        "uvPosY": 0.0,
+                        "uvScaleX": 1.0,
+                        "uvScaleY": 1.0,
+                        "isActiv": true,
+                        "drawPriority": 4
+                    }
+                },
+                {
                     "typeId": 39,
                     "virsion": 0,
                     "typeName": "FadeUI",
@@ -4286,33 +4407,6 @@
                         "coolTime": 0.0,
                         "maxCoolTime": 10.0
                     }
-                },
-                {
-                    "typeId": 52,
-                    "virsion": 2,
-                    "typeName": "UIComponent",
-                    "data": {
-                        "key": "SelectBack",
-                        "uiPosX": 0.0,
-                        "uiPosY": -0.30000001192092896,
-                        "uiScaleX": 0.5,
-                        "uiScaleY": 0.20000000298023224,
-                        "uiRotation": 0.0,
-                        "alpha": 0.5,
-                        "uvPosX": 0.0,
-                        "uvPosY": 0.0,
-                        "uvScaleX": 1.0,
-                        "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Cursor"
-                    }
                 }
             ]
         },
@@ -4320,8 +4414,16 @@
             "number": 1,
             "components": [
                 {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Start"
+                    }
+                },
+                {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "TitleStart",
@@ -4335,7 +4437,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -4363,14 +4466,6 @@
                         "cursorScaleX": 0.5,
                         "cursorScaleY": 0.20000000298023224
                     }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Start"
-                    }
                 }
             ]
         },
@@ -4378,8 +4473,16 @@
             "number": 2,
             "components": [
                 {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Tutorial"
+                    }
+                },
+                {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "TitleTutorial",
@@ -4393,7 +4496,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -4421,14 +4525,6 @@
                         "cursorScaleX": 0.5,
                         "cursorScaleY": 0.20000000298023224
                     }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Tutorial"
-                    }
                 }
             ]
         }
@@ -4437,6 +4533,34 @@
         {
             "number": 0,
             "components": [
+                {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Cursor"
+                    }
+                },
+                {
+                    "typeId": 52,
+                    "virsion": 3,
+                    "typeName": "UIComponent",
+                    "data": {
+                        "key": "SelectBack",
+                        "uiPosX": 0.0,
+                        "uiPosY": -0.30000001192092896,
+                        "uiScaleX": 0.4000000059604645,
+                        "uiScaleY": 0.1600000113248825,
+                        "uiRotation": 0.0,
+                        "alpha": 0.5,
+                        "uvPosX": 0.0,
+                        "uvPosY": 0.0,
+                        "uvScaleX": 1.0,
+                        "uvScaleY": 1.0,
+                        "isActiv": true,
+                        "drawPriority": 4
+                    }
+                },
                 {
                     "typeId": 39,
                     "virsion": 0,
@@ -4470,33 +4594,6 @@
                         "coolTime": 0.0,
                         "maxCoolTime": 10.0
                     }
-                },
-                {
-                    "typeId": 52,
-                    "virsion": 2,
-                    "typeName": "UIComponent",
-                    "data": {
-                        "key": "SelectBack",
-                        "uiPosX": 0.0,
-                        "uiPosY": -0.30000001192092896,
-                        "uiScaleX": 0.4000000059604645,
-                        "uiScaleY": 0.1600000113248825,
-                        "uiRotation": 0.0,
-                        "alpha": 0.5,
-                        "uvPosX": 0.0,
-                        "uvPosY": 0.0,
-                        "uvScaleX": 1.0,
-                        "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Cursor"
-                    }
                 }
             ]
         },
@@ -4504,8 +4601,16 @@
             "number": 1,
             "components": [
                 {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Stage1"
+                    }
+                },
+                {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "Stage1",
@@ -4519,26 +4624,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
-                    "typeId": 138,
-                    "virsion": 0,
-                    "typeName": "SelectBox",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": -0.30000001192092896,
-                        "cursorScaleX": 0.4000000059604645,
-                        "cursorScaleY": 0.1600000113248825
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Stage1"
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -4555,6 +4642,17 @@
                         "healValue": 0.0,
                         "stageIndex": 1
                     }
+                },
+                {
+                    "typeId": 138,
+                    "virsion": 0,
+                    "typeName": "SelectBox",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": -0.30000001192092896,
+                        "cursorScaleX": 0.4000000059604645,
+                        "cursorScaleY": 0.1600000113248825
+                    }
                 }
             ]
         },
@@ -4562,17 +4660,16 @@
             "number": 2,
             "components": [
                 {
-                    "typeId": 169,
+                    "typeId": 130,
                     "virsion": 0,
-                    "typeName": "StageClear",
+                    "typeName": "Name",
                     "data": {
-                        "isUnlock": true,
-                        "stageIndex": 2
+                        "name": "Stage2"
                     }
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "Stage2",
@@ -4586,26 +4683,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
-                    "typeId": 138,
-                    "virsion": 0,
-                    "typeName": "SelectBox",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": -0.5,
-                        "cursorScaleX": 0.4000000059604645,
-                        "cursorScaleY": 0.1600000113248825
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Stage2"
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -4622,6 +4701,26 @@
                         "healValue": 0.0,
                         "stageIndex": 2
                     }
+                },
+                {
+                    "typeId": 138,
+                    "virsion": 0,
+                    "typeName": "SelectBox",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": -0.5,
+                        "cursorScaleX": 0.4000000059604645,
+                        "cursorScaleY": 0.1600000113248825
+                    }
+                },
+                {
+                    "typeId": 169,
+                    "virsion": 0,
+                    "typeName": "StageClear",
+                    "data": {
+                        "isUnlock": true,
+                        "stageIndex": 2
+                    }
                 }
             ]
         },
@@ -4629,8 +4728,16 @@
             "number": 3,
             "components": [
                 {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Back"
+                    }
+                },
+                {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "Back",
@@ -4644,26 +4751,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
-                    "typeId": 138,
-                    "virsion": 0,
-                    "typeName": "SelectBox",
-                    "data": {
-                        "posX": -0.8199999928474426,
-                        "posY": -0.8799999952316284,
-                        "cursorScaleX": 0.3199999928474426,
-                        "cursorScaleY": 0.1600000113248825
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Back"
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -4679,6 +4768,17 @@
                         "loadName": "TitleCursor",
                         "healValue": 0.0,
                         "stageIndex": 1
+                    }
+                },
+                {
+                    "typeId": 138,
+                    "virsion": 0,
+                    "typeName": "SelectBox",
+                    "data": {
+                        "posX": -0.8199999928474426,
+                        "posY": -0.8799999952316284,
+                        "cursorScaleX": 0.3199999928474426,
+                        "cursorScaleY": 0.1600000113248825
                     }
                 }
             ]
@@ -4698,11 +4798,11 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": -5.0,
-                        "y": 65.5,
+                        "y": 72.5,
                         "z": 3.0
                     }
                 },
@@ -4724,6 +4824,16 @@
                     }
                 },
                 {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -4734,16 +4844,6 @@
                         "newRotX": 0.0,
                         "newRotY": 0.0,
                         "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
                     }
                 },
                 {
@@ -4762,7 +4862,7 @@
                     "typeName": "MotionTransform",
                     "data": {
                         "motionPosX": -5.0,
-                        "motionPosY": 65.5,
+                        "motionPosY": 72.5,
                         "motionPosZ": 3.0,
                         "motionRotX": 0.0,
                         "motionRotY": 180.0,
@@ -4775,7 +4875,7 @@
                     "typeName": "Pose",
                     "data": {
                         "posX": -5.0,
-                        "posY": 65.5,
+                        "posY": 72.5,
                         "posZ": 3.0,
                         "rotX": 0.0,
                         "rotY": 180.0,
@@ -4873,12 +4973,25 @@
                     }
                 },
                 {
+                    "typeId": 110,
+                    "virsion": 0,
+                    "typeName": "AttackHitRecord"
+                },
+                {
                     "typeId": 92,
                     "virsion": 0,
                     "typeName": "HitPoint",
                     "data": {
                         "maxHP": 8.0,
                         "currentHP": 8.0
+                    }
+                },
+                {
+                    "typeId": 111,
+                    "virsion": 0,
+                    "typeName": "GroundedState",
+                    "data": {
+                        "isGrounded": false
                     }
                 },
                 {
@@ -4893,14 +5006,14 @@
                     }
                 },
                 {
-                    "typeId": 129,
-                    "virsion": 0,
-                    "typeName": "ClearTarget"
-                },
-                {
                     "typeId": 1,
                     "virsion": 0,
                     "typeName": "EnemyTag"
+                },
+                {
+                    "typeId": 129,
+                    "virsion": 0,
+                    "typeName": "ClearTarget"
                 },
                 {
                     "typeId": 120,
@@ -4984,14 +5097,6 @@
                     }
                 },
                 {
-                    "typeId": 111,
-                    "virsion": 0,
-                    "typeName": "GroundedState",
-                    "data": {
-                        "isGrounded": false
-                    }
-                },
-                {
                     "typeId": 112,
                     "virsion": 0,
                     "typeName": "ActionMask",
@@ -5007,11 +5112,6 @@
                         "size": 1,
                         "attack0": "Enemy4Attack1"
                     }
-                },
-                {
-                    "typeId": 110,
-                    "virsion": 0,
-                    "typeName": "AttackHitRecord"
                 },
                 {
                     "typeId": 128,
@@ -5031,6 +5131,21 @@
                         "releaseRadius": 7.800000190734863,
                         "stickSwitchLatch": false
                     }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.949999988079071,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 4
+                    }
                 }
             ]
         },
@@ -5047,11 +5162,11 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 5.0,
-                        "y": 45.5,
+                        "y": 52.5,
                         "z": 3.0
                     }
                 },
@@ -5073,6 +5188,16 @@
                     }
                 },
                 {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -5083,16 +5208,6 @@
                         "newRotX": 0.0,
                         "newRotY": 0.0,
                         "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
                     }
                 },
                 {
@@ -5111,7 +5226,7 @@
                     "typeName": "MotionTransform",
                     "data": {
                         "motionPosX": 5.0,
-                        "motionPosY": 45.5,
+                        "motionPosY": 52.5,
                         "motionPosZ": 3.0,
                         "motionRotX": 0.0,
                         "motionRotY": 180.0,
@@ -5124,7 +5239,7 @@
                     "typeName": "Pose",
                     "data": {
                         "posX": 5.0,
-                        "posY": 45.5,
+                        "posY": 52.5,
                         "posZ": 3.0,
                         "rotX": 0.0,
                         "rotY": 180.0,
@@ -5222,12 +5337,25 @@
                     }
                 },
                 {
+                    "typeId": 110,
+                    "virsion": 0,
+                    "typeName": "AttackHitRecord"
+                },
+                {
                     "typeId": 92,
                     "virsion": 0,
                     "typeName": "HitPoint",
                     "data": {
                         "maxHP": 8.0,
                         "currentHP": 8.0
+                    }
+                },
+                {
+                    "typeId": 111,
+                    "virsion": 0,
+                    "typeName": "GroundedState",
+                    "data": {
+                        "isGrounded": false
                     }
                 },
                 {
@@ -5242,14 +5370,14 @@
                     }
                 },
                 {
-                    "typeId": 129,
-                    "virsion": 0,
-                    "typeName": "ClearTarget"
-                },
-                {
                     "typeId": 1,
                     "virsion": 0,
                     "typeName": "EnemyTag"
+                },
+                {
+                    "typeId": 129,
+                    "virsion": 0,
+                    "typeName": "ClearTarget"
                 },
                 {
                     "typeId": 120,
@@ -5333,14 +5461,6 @@
                     }
                 },
                 {
-                    "typeId": 111,
-                    "virsion": 0,
-                    "typeName": "GroundedState",
-                    "data": {
-                        "isGrounded": false
-                    }
-                },
-                {
                     "typeId": 112,
                     "virsion": 0,
                     "typeName": "ActionMask",
@@ -5356,11 +5476,6 @@
                         "size": 1,
                         "attack0": "Enemy4Attack1"
                     }
-                },
-                {
-                    "typeId": 110,
-                    "virsion": 0,
-                    "typeName": "AttackHitRecord"
                 },
                 {
                     "typeId": 128,
@@ -5380,6 +5495,21 @@
                         "releaseRadius": 7.800000190734863,
                         "stickSwitchLatch": false
                     }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.949999988079071,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 4
+                    }
                 }
             ]
         },
@@ -5396,7 +5526,7 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
@@ -5406,7 +5536,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "UIGauge",
@@ -5420,7 +5550,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 0
                     }
                 },
                 {
@@ -5441,6 +5572,16 @@
                     }
                 },
                 {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -5451,16 +5592,6 @@
                         "newRotX": 0.0,
                         "newRotY": 0.0,
                         "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
                     }
                 },
                 {
@@ -5573,7 +5704,7 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
@@ -5583,7 +5714,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "UIGauge",
@@ -5597,7 +5728,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 0
                     }
                 },
                 {
@@ -5618,6 +5750,16 @@
                     }
                 },
                 {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -5628,16 +5770,6 @@
                         "newRotX": 0.0,
                         "newRotY": 0.0,
                         "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
                     }
                 },
                 {
@@ -5766,72 +5898,21 @@
             "number": 0,
             "components": [
                 {
-                    "typeId": 12,
+                    "typeId": 130,
                     "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "Boss2"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
                         "y": 65.5,
                         "z": 4.5
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.2000000476837158,
-                        "y": 1.2000000476837158,
-                        "z": 1.2000000476837158
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 65.5,
-                        "motionPosZ": 4.5,
-                        "motionRotX": 0.0,
-                        "motionRotY": 180.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 0.0,
-                        "yaw": 180.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 65.5,
-                        "posZ": 4.5,
-                        "rotX": 0.0,
-                        "rotY": 180.0,
-                        "rotZ": 0.0
                     }
                 },
                 {
@@ -5852,6 +5933,65 @@
                     }
                 },
                 {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.2000000476837158,
+                        "y": 1.2000000476837158,
+                        "z": 1.2000000476837158
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 0.0,
+                        "yaw": 180.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 65.5,
+                        "motionPosZ": 4.5,
+                        "motionRotX": 0.0,
+                        "motionRotY": 180.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 65.5,
+                        "posZ": 4.5,
+                        "rotX": 0.0,
+                        "rotY": 180.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -5862,14 +6002,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "Boss2"
                     }
                 },
                 {
@@ -5915,6 +6047,79 @@
                     "data": {
                         "textureKey1": "Red",
                         "textureKey2": "Azuki"
+                    }
+                },
+                {
+                    "typeId": 147,
+                    "virsion": 0,
+                    "typeName": "EntryAction",
+                    "data": {
+                        "duration": 0.0,
+                        "maxDuration": 100.0,
+                        "canPlayEffect": true
+                    }
+                },
+                {
+                    "typeId": 93,
+                    "virsion": 0,
+                    "typeName": "DeadState",
+                    "data": {
+                        "isDead": false
+                    }
+                },
+                {
+                    "typeId": 29,
+                    "virsion": 0,
+                    "typeName": "OBBCollider",
+                    "data": {
+                        "centerX": 0.0,
+                        "centerY": 0.0,
+                        "centerZ": 0.0,
+                        "halfX": 0.0,
+                        "halfY": 0.0,
+                        "halfZ": 0.0,
+                        "obbBitFlag": 0
+                    }
+                },
+                {
+                    "typeId": 110,
+                    "virsion": 0,
+                    "typeName": "AttackHitRecord"
+                },
+                {
+                    "typeId": 92,
+                    "virsion": 0,
+                    "typeName": "HitPoint",
+                    "data": {
+                        "maxHP": 50.0,
+                        "currentHP": 50.0
+                    }
+                },
+                {
+                    "typeId": 28,
+                    "virsion": 0,
+                    "typeName": "GhostAreaComponent",
+                    "data": {
+                        "length": 2.0
+                    }
+                },
+                {
+                    "typeId": 111,
+                    "virsion": 0,
+                    "typeName": "GroundedState",
+                    "data": {
+                        "isGrounded": false
+                    }
+                },
+                {
+                    "typeId": 132,
+                    "virsion": 0,
+                    "typeName": "InterferenceResult",
+                    "data": {
+                        "useKnockback": false,
+                        "knockBackDirX": 0.0,
+                        "knockBackDirY": 0.0,
+                        "knockbackTime": 0.0
                     }
                 },
                 {
@@ -5982,11 +6187,6 @@
                     "typeName": "HitInfomation"
                 },
                 {
-                    "typeId": 153,
-                    "virsion": 0,
-                    "typeName": "BossTag"
-                },
-                {
                     "typeId": 25,
                     "virsion": 0,
                     "typeName": "BoxCollider",
@@ -6000,26 +6200,9 @@
                     }
                 },
                 {
-                    "typeId": 93,
+                    "typeId": 153,
                     "virsion": 0,
-                    "typeName": "DeadState",
-                    "data": {
-                        "isDead": false
-                    }
-                },
-                {
-                    "typeId": 29,
-                    "virsion": 0,
-                    "typeName": "OBBCollider",
-                    "data": {
-                        "centerX": 0.0,
-                        "centerY": 0.0,
-                        "centerZ": 0.0,
-                        "halfX": 0.0,
-                        "halfY": 0.0,
-                        "halfZ": 0.0,
-                        "obbBitFlag": 0
-                    }
+                    "typeName": "BossTag"
                 },
                 {
                     "typeId": 126,
@@ -6036,47 +6219,11 @@
                     }
                 },
                 {
-                    "typeId": 111,
-                    "virsion": 0,
-                    "typeName": "GroundedState",
-                    "data": {
-                        "isGrounded": false
-                    }
-                },
-                {
                     "typeId": 112,
                     "virsion": 0,
                     "typeName": "ActionMask",
                     "data": {
                         "allowed": 511
-                    }
-                },
-                {
-                    "typeId": 132,
-                    "virsion": 0,
-                    "typeName": "InterferenceResult",
-                    "data": {
-                        "useKnockback": false,
-                        "knockBackDirX": 0.0,
-                        "knockBackDirY": 0.0,
-                        "knockbackTime": 0.0
-                    }
-                },
-                {
-                    "typeId": 92,
-                    "virsion": 0,
-                    "typeName": "HitPoint",
-                    "data": {
-                        "maxHP": 50.0,
-                        "currentHP": 50.0
-                    }
-                },
-                {
-                    "typeId": 28,
-                    "virsion": 0,
-                    "typeName": "GhostAreaComponent",
-                    "data": {
-                        "length": 2.0
                     }
                 },
                 {
@@ -6091,21 +6238,6 @@
                         "attack3": "Boss2Attack4",
                         "attack4": "Boss2Attack5",
                         "attack5": "Boss2Attack6"
-                    }
-                },
-                {
-                    "typeId": 110,
-                    "virsion": 0,
-                    "typeName": "AttackHitRecord"
-                },
-                {
-                    "typeId": 147,
-                    "virsion": 0,
-                    "typeName": "EntryAction",
-                    "data": {
-                        "duration": 0.0,
-                        "maxDuration": 100.0,
-                        "canPlayEffect": true
                     }
                 },
                 {
@@ -6133,18 +6265,6 @@
             "number": 1,
             "components": [
                 {
-                    "typeId": 39,
-                    "virsion": 0,
-                    "typeName": "FadeUI",
-                    "data": {
-                        "fadeType": 0,
-                        "fadeSpeed": 0.10000000149011612,
-                        "progress": 0.0,
-                        "min": 0.0,
-                        "max": 1.0
-                    }
-                },
-                {
                     "typeId": 130,
                     "virsion": 0,
                     "typeName": "Name",
@@ -6154,7 +6274,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "UIBack",
@@ -6168,81 +6288,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                }
-            ]
-        },
-        {
-            "number": 2,
-            "components": [
-                {
-                    "typeId": 12,
-                    "virsion": 0,
-                    "typeName": "Position",
-                    "data": {
-                        "x": 0.0,
-                        "y": 1.0,
-                        "z": 0.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 1.0,
-                        "motionPosZ": 0.0,
-                        "motionRotX": 0.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 0.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 1.0,
-                        "posZ": 0.0,
-                        "rotX": 0.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
+                        "isActiv": true,
+                        "drawPriority": 4
                     }
                 },
                 {
@@ -6255,6 +6302,49 @@
                         "progress": 0.0,
                         "min": 0.0,
                         "max": 1.0
+                    }
+                }
+            ]
+        },
+        {
+            "number": 2,
+            "components": [
+                {
+                    "typeId": 130,
+                    "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "BossHP"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
+                    "typeName": "Position",
+                    "data": {
+                        "x": 0.0,
+                        "y": 1.0,
+                        "z": 0.0
+                    }
+                },
+                {
+                    "typeId": 52,
+                    "virsion": 3,
+                    "typeName": "UIComponent",
+                    "data": {
+                        "key": "UIGauge",
+                        "uiPosX": 0.0,
+                        "uiPosY": -0.8999999761581421,
+                        "uiScaleX": 1.5,
+                        "uiScaleY": 0.10000000149011612,
+                        "uiRotation": 0.0,
+                        "alpha": 1.0,
+                        "uvPosX": 0.0,
+                        "uvPosY": 0.0,
+                        "uvScaleX": 1.0,
+                        "uvScaleY": 1.0,
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -6275,6 +6365,77 @@
                     }
                 },
                 {
+                    "typeId": 39,
+                    "virsion": 0,
+                    "typeName": "FadeUI",
+                    "data": {
+                        "fadeType": 0,
+                        "fadeSpeed": 0.10000000149011612,
+                        "progress": 0.0,
+                        "min": 0.0,
+                        "max": 1.0
+                    }
+                },
+                {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 0.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 1.0,
+                        "motionPosZ": 0.0,
+                        "motionRotX": 0.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 1.0,
+                        "posZ": 0.0,
+                        "rotX": 0.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -6285,14 +6446,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "BossHP"
                     }
                 },
                 {
@@ -6316,25 +6469,6 @@
                     }
                 },
                 {
-                    "typeId": 52,
-                    "virsion": 2,
-                    "typeName": "UIComponent",
-                    "data": {
-                        "key": "UIGauge",
-                        "uiPosX": 0.0,
-                        "uiPosY": -0.8999999761581421,
-                        "uiScaleX": 1.5,
-                        "uiScaleY": 0.10000000149011612,
-                        "uiRotation": 0.0,
-                        "alpha": 1.0,
-                        "uvPosX": 0.0,
-                        "uvPosY": 0.0,
-                        "uvScaleX": 1.0,
-                        "uvScaleY": 1.0,
-                        "isActiv": true
-                    }
-                },
-                {
                     "typeId": 94,
                     "virsion": 0,
                     "typeName": "HPGaugeUI",
@@ -6352,72 +6486,21 @@
             "number": 3,
             "components": [
                 {
-                    "typeId": 12,
+                    "typeId": 130,
                     "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "BossCcameraPoint"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
                         "y": 0.5,
                         "z": 4.0
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 0.5,
-                        "motionPosZ": 4.0,
-                        "motionRotX": 62.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 62.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 0.5,
-                        "posZ": 4.0,
-                        "rotX": 62.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
                     }
                 },
                 {
@@ -6438,6 +6521,65 @@
                     }
                 },
                 {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 62.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 0.5,
+                        "motionPosZ": 4.0,
+                        "motionRotX": 62.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 0.5,
+                        "posZ": 4.0,
+                        "rotX": 62.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -6448,14 +6590,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "BossCcameraPoint"
                     }
                 },
                 {
@@ -6483,19 +6617,19 @@
                     }
                 },
                 {
-                    "typeId": 160,
-                    "virsion": 0,
-                    "typeName": "CameraChangeEffect",
-                    "data": {
-                        "effectKey": "CameraChange"
-                    }
-                },
-                {
                     "typeId": 49,
                     "virsion": 0,
                     "typeName": "LifeTime",
                     "data": {
                         "time": 180.0
+                    }
+                },
+                {
+                    "typeId": 160,
+                    "virsion": 0,
+                    "typeName": "CameraChangeEffect",
+                    "data": {
+                        "effectKey": "CameraChange"
                     }
                 }
             ]
@@ -6504,72 +6638,21 @@
             "number": 4,
             "components": [
                 {
-                    "typeId": 12,
+                    "typeId": 130,
                     "virsion": 0,
+                    "typeName": "Name",
+                    "data": {
+                        "name": "RedBossEntry"
+                    }
+                },
+                {
+                    "typeId": 12,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
                         "y": 0.0,
                         "z": 4.300000190734863
-                    }
-                },
-                {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
-                    "typeId": 102,
-                    "virsion": 0,
-                    "typeName": "FixedResult",
-                    "data": {
-                        "newPosX": 0.0,
-                        "newPosY": 0.0,
-                        "newPosZ": 0.0,
-                        "newRotX": 0.0,
-                        "newRotY": 0.0,
-                        "newRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 101,
-                    "virsion": 0,
-                    "typeName": "MotionTransform",
-                    "data": {
-                        "motionPosX": 0.0,
-                        "motionPosY": 0.0,
-                        "motionPosZ": 4.300000190734863,
-                        "motionRotX": 0.0,
-                        "motionRotY": 0.0,
-                        "motionRotZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 13,
-                    "virsion": 1,
-                    "typeName": "Rotation",
-                    "data": {
-                        "pitch": 0.0,
-                        "yaw": 0.0,
-                        "roll": 0.0
-                    }
-                },
-                {
-                    "typeId": 71,
-                    "virsion": 0,
-                    "typeName": "Pose",
-                    "data": {
-                        "posX": 0.0,
-                        "posY": 0.0,
-                        "posZ": 4.300000190734863,
-                        "rotX": 0.0,
-                        "rotY": 0.0,
-                        "rotZ": 0.0
                     }
                 },
                 {
@@ -6590,6 +6673,65 @@
                     }
                 },
                 {
+                    "typeId": 102,
+                    "virsion": 0,
+                    "typeName": "FixedResult",
+                    "data": {
+                        "newPosX": 0.0,
+                        "newPosY": 0.0,
+                        "newPosZ": 0.0,
+                        "newRotX": 0.0,
+                        "newRotY": 0.0,
+                        "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
+                    }
+                },
+                {
+                    "typeId": 13,
+                    "virsion": 1,
+                    "typeName": "Rotation",
+                    "data": {
+                        "pitch": 0.0,
+                        "yaw": 0.0,
+                        "roll": 0.0
+                    }
+                },
+                {
+                    "typeId": 101,
+                    "virsion": 0,
+                    "typeName": "MotionTransform",
+                    "data": {
+                        "motionPosX": 0.0,
+                        "motionPosY": 0.0,
+                        "motionPosZ": 4.300000190734863,
+                        "motionRotX": 0.0,
+                        "motionRotY": 0.0,
+                        "motionRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 71,
+                    "virsion": 0,
+                    "typeName": "Pose",
+                    "data": {
+                        "posX": 0.0,
+                        "posY": 0.0,
+                        "posZ": 4.300000190734863,
+                        "rotX": 0.0,
+                        "rotY": 0.0,
+                        "rotZ": 0.0
+                    }
+                },
+                {
                     "typeId": 104,
                     "virsion": 0,
                     "typeName": "EphemeralResult",
@@ -6600,14 +6742,6 @@
                         "rotOffsetX": 0.0,
                         "rotOffsetY": 0.0,
                         "rotOffsetZ": 0.0
-                    }
-                },
-                {
-                    "typeId": 130,
-                    "virsion": 0,
-                    "typeName": "Name",
-                    "data": {
-                        "name": "RedBossEntry"
                     }
                 },
                 {
@@ -6680,35 +6814,23 @@
                     }
                 },
                 {
-                    "typeId": 159,
-                    "virsion": 0,
-                    "typeName": "AllActionStopper"
-                },
-                {
                     "typeId": 49,
                     "virsion": 0,
                     "typeName": "LifeTime",
                     "data": {
                         "time": 220.0
                     }
+                },
+                {
+                    "typeId": 159,
+                    "virsion": 0,
+                    "typeName": "AllActionStopper"
                 }
             ]
         },
         {
             "number": 8,
             "components": [
-                {
-                    "typeId": 39,
-                    "virsion": 0,
-                    "typeName": "FadeUI",
-                    "data": {
-                        "fadeType": 0,
-                        "fadeSpeed": 0.10000000149011612,
-                        "progress": 0.0,
-                        "min": 0.0,
-                        "max": 1.0
-                    }
-                },
                 {
                     "typeId": 130,
                     "virsion": 0,
@@ -6719,7 +6841,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "Mizore",
@@ -6733,7 +6855,20 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
+                    }
+                },
+                {
+                    "typeId": 39,
+                    "virsion": 0,
+                    "typeName": "FadeUI",
+                    "data": {
+                        "fadeType": 0,
+                        "fadeSpeed": 0.10000000149011612,
+                        "progress": 0.0,
+                        "min": 0.0,
+                        "max": 1.0
                     }
                 }
             ]
@@ -6759,6 +6894,21 @@
                         "x": 5.0,
                         "y": 65.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 2
                     }
                 },
                 {
@@ -7108,6 +7258,21 @@
                         "x": -5.0,
                         "y": 85.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 3
                     }
                 },
                 {
@@ -7840,6 +8005,21 @@
                     }
                 },
                 {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 5
+                    }
+                },
+                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -8186,6 +8366,21 @@
                         "x": 5.0,
                         "y": 85.5,
                         "z": 3.0
+                    }
+                },
+                {
+                    "typeId": 50,
+                    "virsion": 0,
+                    "typeName": "TrailComponent",
+                    "data": {
+                        "id": -1,
+                        "shrinkageRate": 0.95,
+                        "size": 0.5,
+                        "moveX": 0.0,
+                        "moveY": 0.0,
+                        "moveZ": 0.0,
+                        "offsetScale": 0.0,
+                        "textureType": 5
                     }
                 },
                 {
@@ -12747,7 +12942,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "AttackUI",
@@ -12761,7 +12956,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -12791,7 +12987,7 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
@@ -12801,7 +12997,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "JumpUI",
@@ -12815,7 +13011,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -12836,16 +13033,6 @@
                     }
                 },
                 {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -12856,6 +13043,16 @@
                         "newRotX": 0.0,
                         "newRotY": 0.0,
                         "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
                     }
                 },
                 {
@@ -12942,7 +13139,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "GuardUI",
@@ -12956,7 +13153,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -12986,7 +13184,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "ButtonB",
@@ -13000,7 +13198,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -13031,7 +13230,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "ButtonA",
@@ -13045,7 +13244,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -13088,7 +13288,7 @@
                 },
                 {
                     "typeId": 12,
-                    "virsion": 0,
+                    "virsion": 1,
                     "typeName": "Position",
                     "data": {
                         "x": 0.0,
@@ -13098,7 +13298,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "ButtonRB",
@@ -13112,7 +13312,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -13133,16 +13334,6 @@
                     }
                 },
                 {
-                    "typeId": 14,
-                    "virsion": 0,
-                    "typeName": "Scale",
-                    "data": {
-                        "x": 1.0,
-                        "y": 1.0,
-                        "z": 1.0
-                    }
-                },
-                {
                     "typeId": 102,
                     "virsion": 0,
                     "typeName": "FixedResult",
@@ -13153,6 +13344,16 @@
                         "newRotX": 0.0,
                         "newRotY": 0.0,
                         "newRotZ": 0.0
+                    }
+                },
+                {
+                    "typeId": 14,
+                    "virsion": 0,
+                    "typeName": "Scale",
+                    "data": {
+                        "x": 1.0,
+                        "y": 1.0,
+                        "z": 1.0
                     }
                 },
                 {
@@ -13252,7 +13453,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "ButtonLB",
@@ -13266,7 +13467,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -13309,7 +13511,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "TargetUI",
@@ -13323,7 +13525,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {
@@ -13353,7 +13556,7 @@
                 },
                 {
                     "typeId": 52,
-                    "virsion": 2,
+                    "virsion": 3,
                     "typeName": "UIComponent",
                     "data": {
                         "key": "RightStick",
@@ -13367,7 +13570,8 @@
                         "uvPosY": 0.0,
                         "uvScaleX": 1.0,
                         "uvScaleY": 1.0,
-                        "isActiv": true
+                        "isActiv": true,
+                        "drawPriority": 5
                     }
                 },
                 {

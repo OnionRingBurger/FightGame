@@ -15,10 +15,10 @@ GameScene::GameScene(
 	IModelCacheAcquisition& a_modelCache,
 	IUICacheAcquisition& a_uiCache,
 	IEffectCacheAcquisition& a_effectCache,
+	IAnimationCacheAcquisition& a_animationCache,
 	std::function<void(std::string)> a_sceneChangeRequest,
 	std::function<void()> a_gameEnd,
 	std::function<void()> a_resetFPSRequest,
-	// !!!New!!!
 	std::function<void(bool)> a_setFixedCursor,
 	Input& a_input,
 	ComponentsSerialize& a_serialize,
@@ -29,6 +29,7 @@ GameScene::GameScene(
 	, modelCache(a_modelCache)
 	, uiCache(a_uiCache)
 	, effectCache(a_effectCache)
+	, animationCache(a_animationCache)
 	, input(a_input)
 	, gameEnd(a_gameEnd)
 	, resetFPSRequest(a_resetFPSRequest)
@@ -166,6 +167,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			[this](int a_stage) {StageRequest(a_stage); },
@@ -182,6 +184,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			input,
@@ -198,6 +201,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key);},
 			input,
@@ -213,6 +217,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			input,
@@ -228,6 +233,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			input,
@@ -243,6 +249,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			[this](int a_stage) {StageRequest(a_stage); },
@@ -260,6 +267,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			input,
@@ -275,6 +283,7 @@ bool GameScene::SetWorld(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](int a_id) {TutorialRequest(a_id); },
 			[this](std::string a_key) {WorldRequest(a_key); },
 			input,

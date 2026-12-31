@@ -57,7 +57,6 @@ inline void ThreadSafeQueue<QueueDataType>::Push(QueueDataType&& a_data)
 	// Queue‚ğƒƒbƒN‚µ‚Äpush
 	std::unique_lock<std::mutex> lock(mutex);
 	queue.push(std::move(a_data));
-	// !!!New!!!
 	cond.notify_one();
 }
 
@@ -88,7 +87,6 @@ inline QueueDataType ThreadSafeQueue<QueueDataType>::Pop()
 template<typename QueueDataType>
 inline bool ThreadSafeQueue<QueueDataType>::IsEnpty()
 {
-	// !!!New!!!
 	std::unique_lock<std::mutex> lock(mutex);
 	return queue.empty();
 }

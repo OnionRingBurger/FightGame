@@ -13,13 +13,11 @@ int Geometory::m_lineCnt = 0;
 
 // 毎回忘れるStatic参照、複数ファイルに書くのもNG
 std::unordered_map<std::string, MeshBuffer*> Geometory::m_sectorBuffers;
-// !!!New!!!
 std::unordered_map<std::string, Geometory::SectorShape> Geometory::m_sectorShapes;
 std::unordered_map<std::string, Geometory::Vertex*> Geometory::m_dynamicVertexSource;
 std::unordered_map<std::string, int*> Geometory::m_dynamicIndexSource;
 Shader* Geometory::m_sectorVS;
 Shader* Geometory::m_sectorPS;
-// !!!New!!!
 Shader* Geometory::m_attackSectorVS;
 Shader* Geometory::m_attackSectorPS;
 
@@ -35,7 +33,6 @@ void Geometory::Init()
 	MakeLineShader();
 	MakeLine();
 	MakeSectorShader();
-	// !!!New!!!
 	MakeAttackSectorShader();
 }
 void Geometory::Uninit()
@@ -45,7 +42,6 @@ void Geometory::Uninit()
 	SAFE_DELETE(m_pLineShader[0]);
 	SAFE_DELETE(m_pPS);
 	SAFE_DELETE(m_pVS);
-	// !!!New!!!
 	SAFE_DELETE(m_attackSectorPS);
 	SAFE_DELETE(m_attackSectorVS);
 
@@ -62,7 +58,6 @@ void Geometory::Uninit()
 	}
 	m_sectorBuffers.clear();
 
-	// !!!New!!!
 	m_sectorShapes.clear();
 
 	for (auto it : m_dynamicVertexSource)
@@ -146,11 +141,9 @@ void Geometory::DrawSector(std::string key, float progress, float maxTime, float
 {
 	if (m_sectorBuffers.find(key) == m_sectorBuffers.end() || m_sectorBuffers.at(key) == nullptr) return;
 
-	// !!!New!!!
 	if (m_sectorShapes.find(key) == m_sectorShapes.end()) return;
 	const SectorShape& shape = m_sectorShapes.at(key);
 
-	// !!!New!!!
 	Shader* sectorVS = m_sectorVS;
 	Shader* sectorPS = m_sectorPS;
 	if (shaderType == SectorShaderType::Attack)
@@ -162,7 +155,6 @@ void Geometory::DrawSector(std::string key, float progress, float maxTime, float
 	sectorVS->WriteBuffer(0, m_WVP);
 	sectorVS->Bind();
 
-	// !!!New!!!
 	float pixelBuff[16] =
 	{
 		defaultColor.x, defaultColor.y, defaultColor.z, 0.0f,
@@ -317,7 +309,6 @@ VS_OUT main(VS_IN vin) {
 	vout.pos = mul(vout.pos, view);
 	vout.pos = mul(vout.pos, proj);
 	vout.uv = vin.uv;
-	// !!!New!!!
 	vout.local = vin.pos;
 	return vout;
 })EOT";
@@ -342,7 +333,6 @@ float EdgeLine(float dist, float width, float grad) {
 	return 1.0f - smoothstep(0.0f, grad * width, dist);
 }
 float4 main(PS_IN pin) : SV_TARGET0 {
-	// !!!New!!!
 	float minLength = sectorShape.x;
 	float maxLength = max(sectorShape.y, minLength + 0.0001f);
 	float halfAngle = max(sectorShape.z, 0.0001f);
@@ -352,7 +342,6 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float heightRange = max(sectorHeight.x + sectorHeight.y, 0.0001f);
 	float vertical = saturate((pin.local.y + sectorHeight.y) / heightRange);
 
-	// !!!New!!!
 	float radialGrad = fwidth(radial);
 	float angularGrad = fwidth(angular);
 	float verticalGrad = fwidth(vertical);
@@ -360,13 +349,11 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float angularLine = EdgeLine(1.0f - abs(angular), 1.5f, angularGrad);
 	float verticalLine = EdgeLine(min(vertical, 1.0f - vertical), 1.5f, verticalGrad);
 
-	// !!!New!!!
 	float suppressSideOutline = step(3.12f, halfAngle);
 	angularLine *= (1.0f - suppressSideOutline);
 
 	float outline = saturate(max(max(radialLine, angularLine), verticalLine));
 
-	// !!!New!!!
 	float progress = saturate(sectorTime.x);
 	float remainTime = max(sectorTime.y, 0.0f) * (1.0f - progress);
 	float highlight = 0.0f;
@@ -374,7 +361,6 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float blink = 0.5f + 0.5f * sin(remainTime * 30.0f);
 	float highlightPulse = highlight * (0.65f + 0.35f * blink);
 
-	// !!!New!!!
 	float sweepWidth = max(radialGrad * 2.0f, 0.015f);
 	float sweepLine = 1.0f - smoothstep(0.0f, sweepWidth, abs(radial - progress));
 	float trail = step(radial, progress) * saturate(1.0f - (progress - radial) / 0.4f);
@@ -382,12 +368,10 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float echo = (1.0f - smoothstep(0.0f, 0.08f, ringPhase)) * 0.35f;
 	echo *= step(0.000001f, radialGrad);
 
-	// !!!New!!!
 	float angularFade = 1.0f - pow(abs(angular), 3.0f);
 	// color.a = min(0.6f , progress * 0.6f + 0.05); !!!Old!!!
 	float baseAlpha = lerp(0.30f, 0.62f, pow(radial, 1.5f)) * lerp(0.78f, 1.0f, angularFade);
 
-	// !!!New!!!
 	float3 highlightColor = float3(1.0f, 0.92f, 0.72f);
 	float3 baseColor = sectorColor.rgb;
 	float3 color = baseColor * (1.45f + 0.7f * radial) + 0.12f;
@@ -398,7 +382,6 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float3 outlineColor = lerp(saturate(baseColor * 2.2f + 0.4f), highlightColor, highlightPulse);
 	color = lerp(color, outlineColor, outline);
 
-	// !!!New!!!
 	float alpha = baseAlpha + trail * 0.22f + echo * 0.16f + sweepLine * 0.55f;
 	alpha = lerp(alpha, saturate(alpha + 0.38f), highlightPulse);
 	alpha = max(alpha, outline * lerp(0.78f, 1.0f, highlightPulse));
@@ -410,7 +393,6 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	m_sectorPS->Compile(PSCode);
 }
 
-// !!!New!!!
 void Geometory::MakeAttackSectorShader()
 {
 	const char* VSCode = R"EOT(
@@ -528,7 +510,6 @@ float EdgeLine(float dist, float width, float grad) {
 	return 1.0f - smoothstep(0.0f, grad * width, dist);
 }
 float4 main(PS_IN pin) : SV_TARGET0 {
-	// !!!New!!!
 	float minLength = sectorShape.x;
 	float maxLength = max(sectorShape.y, minLength + 0.0001f);
 	float halfAngle = max(sectorShape.z, 0.0001f);
@@ -538,7 +519,6 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float heightRange = max(sectorHeight.x + sectorHeight.y, 0.0001f);
 	float vertical = saturate((pin.local.y + sectorHeight.y) / heightRange);
 
-	// !!!New!!!
 	float radialGrad = fwidth(radial);
 	float angularGrad = fwidth(angular);
 	float verticalGrad = fwidth(vertical);
@@ -546,13 +526,11 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float angularLine = EdgeLine(1.0f - abs(angular), 1.5f, angularGrad);
 	float verticalLine = EdgeLine(min(vertical, 1.0f - vertical), 1.5f, verticalGrad);
 
-	// !!!New!!!
 	float suppressSideOutline = step(3.12f, halfAngle);
 	angularLine *= (1.0f - suppressSideOutline);
 
 	float outline = saturate(max(max(radialLine, angularLine), verticalLine));
 
-	// !!!New!!!
 	float progress = saturate(sectorTime.x);
 	float duration = max(sectorTime.y, 0.0001f);
 	float elapsed = duration * progress;
@@ -564,13 +542,11 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float blink = saturate(wave * 0.5f + 0.5f);
 	blink = lerp(0.86f, 1.0f, blink);
 
-	// !!!New!!!
 	float impact = pow(1.0f - progress, 1.5f);
 	float angularWeight = lerp(0.8f, 1.0f, 1.0f - abs(angular));
 	float bodyAlpha = lerp(0.62f, 0.94f, impact) * angularWeight;
 	float sparkleWeight = lerp(0.8f, 1.0f, impact);
 
-	// !!!New!!!
 	float3 flashColor = float3(1.0f, 1.0f, 1.0f);
 	float3 baseColor = sectorColor.rgb;
 	float3 color = saturate(baseColor * (2.4f + 1.0f * radial));
@@ -580,7 +556,6 @@ float4 main(PS_IN pin) : SV_TARGET0 {
 	float3 outlineColor = saturate(baseColor * 2.0f + 0.35f);
 	color = lerp(color, outlineColor, outline);
 
-	// !!!New!!!
 	float alpha = bodyAlpha * lerp(0.92f, 1.0f, blink);
 	alpha += saturate(blink - 0.70f) * sparkleWeight * 0.28f;
 	alpha = max(alpha, outline * lerp(0.82f, 1.0f, blink));

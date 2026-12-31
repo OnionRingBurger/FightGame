@@ -416,6 +416,11 @@ namespace ComponentSystem
 		valueFunc("id", component.id, static_cast<decltype(component.id)>(0));
 		valueFunc("shrinkageRate", component.shrinkageRate, 0.0f);
 		valueFunc("size", component.size, 0.0f);
+		valueFunc("moveX", component.move.x, 0.0f);
+		valueFunc("moveY", component.move.y, 0.0f);
+		valueFunc("moveZ", component.move.z, 0.0f);
+		valueFunc("offsetScale", component.offsetScale, 0.0f);
+		valueFunc("textureType", component.textureType, static_cast<decltype(component.textureType)>(0));
 	}
 
 	template<typename ValueFunc, typename EntityFunc>
@@ -450,6 +455,7 @@ namespace ComponentSystem
 		valueFunc("uvScaleX", component.uvScale.x, 1.0f);
 		valueFunc("uvScaleY", component.uvScale.y, 1.0f);
 		valueFunc("isActiv", component.isActiv, true);
+		valueFunc("drawPriority", component.drawPriority, static_cast<decltype(component.drawPriority)>(0));
 	}
 
 	template<typename ValueFunc, typename EntityFunc>
@@ -565,7 +571,6 @@ namespace ComponentSystem
 		valueFunc("flySpeed", component.flySpeed, 0.0f);
 	}
 
-	// !!!New!!!
 	template<typename ValueFunc, typename EntityFunc>
 	inline void ApplyToFields(AngleLimitComponent& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
 	{
@@ -953,7 +958,6 @@ namespace ComponentSystem
 	{
 	}
 
-	// !!!New!!!
 	template<typename ValueFunc, typename EntityFunc>
 	inline void ApplyToFields(KnockbackAction& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
 	{
@@ -964,7 +968,6 @@ namespace ComponentSystem
 		valueFunc("elapsedTime", component.elapsedTime, 0.0f);
 	}
 
-	// !!!New!!!
 	template<typename ValueFunc, typename EntityFunc>
 	inline void ApplyToFields(InterferenceResult& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
 	{
@@ -1202,7 +1205,6 @@ namespace ComponentSystem
 		valueFunc("velocityZ", component.velocity.z, 0.0f);
 	}
 
-	// !!!New!!!
 	template<typename ValueFunc, typename EntityFunc>
 	inline void ApplyToFields(SectorDecal& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
 	{
@@ -1370,7 +1372,6 @@ namespace ComponentSystem
 		valueFunc("soundKey", component.soundKey, std::string(""));
 	}
 
-	// !!!New!!!
 	template<typename ValueFunc, typename EntityFunc>
 	inline void ApplyToFields(StageData& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
 	{
@@ -1379,12 +1380,46 @@ namespace ComponentSystem
 		valueFunc("unlockStageIndex", component.unlockStageIndex, 0);
 	}
 
-	// !!!New!!!
 	template<typename ValueFunc, typename EntityFunc>
 	inline void ApplyToFields(UnlockStageEntity& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
 	{
 		valueFunc("isUnlock", component.isUnlock, false);
 		valueFunc("stageIndex", component.stageIndex, 0);
+	}
+
+	// !!!New!!!
+	template<typename ValueFunc, typename EntityFunc>
+	inline void ApplyToFields(CharacterAnimeKeys& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
+	{
+		valueFunc("idle", component.idle, std::string(""));
+		valueFunc("lightAttack", component.lightAttack, std::string(""));
+		valueFunc("heavyAttack", component.heavyAttack, std::string(""));
+		valueFunc("guard", component.guard, std::string(""));
+		valueFunc("jump", component.jump, std::string(""));
+		valueFunc("damage", component.damage, std::string(""));
+		valueFunc("move", component.move, std::string(""));
+	}
+
+	// !!!New!!!
+	template<typename ValueFunc, typename EntityFunc>
+	inline void ApplyToFields(Animator& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
+	{
+		valueFunc("idleKey", component.idleKey, std::string(""));
+		valueFunc("currentAnimation", component.currentAnimation, std::string(""));
+		valueFunc("currentTime", component.currentTime, 0.0f);
+		valueFunc("request", component.request, std::string(""));
+		valueFunc("idleRequest", component.idleRequest, std::string(""));
+	}
+
+	// !!!New!!!
+	template<typename ValueFunc, typename EntityFunc>
+	inline void ApplyToFields(EffectSpawnerComponent& component, ValueFunc&& valueFunc, EntityFunc&& entityFunc)
+	{
+		valueFunc("type", component.type, static_cast<decltype(component.type)>(0));
+		valueFunc("freq", component.freq, 0.0f);
+		valueFunc("range", component.range, 0.0f);
+		valueFunc("wait", component.wait, 0.0f);
+		valueFunc("count", component.count, 0.0f);
 	}
 
 };

@@ -12,6 +12,7 @@ LoadScene::LoadScene(
 	IModelCacheAcquisition& a_modelCache,
 	IUICacheAcquisition& a_uiCache,
 	IEffectCacheAcquisition& effectCache,
+	IAnimationCacheAcquisition& animationCache,
 	Input& a_input,
 	ComponentsSerialize& a_serialize,
 	PrefabManager& a_prefabManager)
@@ -32,6 +33,7 @@ LoadScene::LoadScene(
 
 	};
 
+	// ロードで使うデータをあらかじめ読み込む
 	for (auto it : useModelDatas)
 	{
 		std::shared_ptr<std::atomic_bool> endFlag = std::make_shared<std::atomic_bool>(false);
@@ -46,7 +48,7 @@ LoadScene::LoadScene(
 		useDataLoadEndFlags.push_back(endFlag);
 	}
 
-	world = std::make_unique<LoadWorld>(a_modelCache, a_uiCache, effectCache, a_input, a_serialize, a_prefabManager);
+	world = std::make_unique<LoadWorld>(a_modelCache, a_uiCache, effectCache, animationCache, a_input, a_serialize, a_prefabManager);
 	world->InitWorld();
 	// ロード量を保持
 	maxLoadCount = (int)loadEndFlags.size();
@@ -63,14 +65,16 @@ void LoadScene::Update()
 
 	RemoveIfFlaged(useDataLoadEndFlags);
 
-	// !!!New!!!
+	// 読み込未対象をまとめたjsonをロードし、LoadDatasに書き込ませる
 	if (useDataLoadEndFlags.empty() && !manifestRegistered)
 	{
 		presentationReady = true;
 
+		// 読み込み用クラスを作成し、渡したデータをに書き込ませる
 		LoadDataJsonRegistrar loadDataJsonRegistrar(loadDatas);
 		loadDataJsonRegistrar.RegisterFromManifest(manifestPaths);
 
+		// 事前に文字作成用のフォント読み込みを登録する
 		for (auto it : loadDatas.textFormat)
 		{
 			std::shared_ptr<std::atomic_bool> endFlag = std::make_shared<std::atomic_bool>(false);
@@ -82,9 +86,11 @@ void LoadScene::Update()
 		return;
 	}
 
+	// 書き込ませた読み込み対象をロードする
 	if (useDataLoadEndFlags.empty() && manifestRegistered && !inited)
 	{
-		// !!!New!!!
+
+		// 先にフォント用のフォーマットが読み込見終わるまで待機
 		for (const auto& it : loadDatas.textUI)
 		{
 			if (uiCache.GetTextFormat(it.formatKey) == nullptr)
@@ -95,7 +101,7 @@ void LoadScene::Update()
 
 		inited = true;
 
-		// 各モデル、テクスチャをロード予約して終了フラグを保持
+		// 各モデル、テクスチャ等をロード予約して終了フラグを保持
 		for (auto it : loadDatas.model)
 		{
 			std::shared_ptr<std::atomic_bool> endFlag = std::make_shared<std::atomic_bool>(false);
@@ -120,7 +126,6 @@ void LoadScene::Update()
 		for (auto it : loadDatas.textUI)
 		{
 			std::shared_ptr<std::atomic_bool> endFlag = std::make_shared<std::atomic_bool>(false);
-			// !!!New!!!
 			ComPtr<IDWriteTextFormat> format = uiCache.GetTextFormat(it.formatKey);
 			jobQueues.textUI.Push(std::move(TextUILoadJob(it.key, it.text, it.formatKey, it.width, it.height, endFlag, format)));
 			loadEndFlags.push_back(endFlag);
@@ -130,8 +135,16 @@ void LoadScene::Update()
 		{
 			std::shared_ptr<std::atomic_bool> endFlag = std::make_shared<std::atomic_bool>(false);
 			jobQueues.jsonPrefab.Push(std::move(JsonPrefabLoadJob(endFlag, it.key)));
-			useDataLoadEndFlags.push_back(endFlag);
+			loadEndFlags.push_back(endFlag);
 		}
+
+		for (auto it : loadDatas.animation)
+		{
+			std::shared_ptr<std::atomic_bool> endFlag = std::make_shared<std::atomic_bool>(false);
+			jobQueues.animation.Push(std::move(AnimationLoadJob(endFlag, it.key, it.fileName)));
+			loadEndFlags.push_back(endFlag);
+		}
+
 	}
 
 	if (!inited) return;
@@ -153,7 +166,6 @@ void LoadScene::Update()
 
 void LoadScene::Draw()
 {
-	// !!!New!!!
 	if (!presentationReady) return;
 	world->DrawWorld();
 }

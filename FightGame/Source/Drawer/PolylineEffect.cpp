@@ -12,6 +12,8 @@ Texture*		PolylineEffect::m_pDefTex = nullptr;
 PolylineEffect::PolylineEffect(int maxVertices)
 	: m_useVtxCount(0)
 	, m_pTexture(nullptr)
+	, m_normal(0.0f, 1.0f, 0.0f)
+	, m_nextID(0)
 {
 	// 頂点データ作成
 	m_pVertices = new Vertex[maxVertices];
@@ -104,6 +106,14 @@ PolylineEffect::~PolylineEffect()
 }
 
 /*
+* @brief トレイルを更新できるかどうか
+*/
+bool PolylineEffect::HaveTrail()
+{
+	return m_lines.size() != 0;
+}
+
+/*
 * @brief 更新処理
 */
 void PolylineEffect::Update()
@@ -116,15 +126,16 @@ void PolylineEffect::Update()
 */
 void PolylineEffect::Draw()
 {
+
 	// 制御点と頂点データの更新
-	for (UINT i = 0; i < m_lines.size(); ++i)
+	for (auto& lineIt : m_lines)
 	{
 		// 制御点の更新
-		ControlPoints& points = m_lines[i].controlPoints;
-		UpdateControlPoints(i, points);
+		ControlPoints& points = lineIt.second.controlPoints;
+		UpdateControlPoints(lineIt.first, points);
 
 		// 頂点の更新
-		Vertex* pVtx = m_lines[i].ptr;
+		Vertex* pVtx = lineIt.second.ptr;
 		ControlPoints::const_iterator it = points.cbegin();
 		while (it != points.cend())
 		{
@@ -132,15 +143,15 @@ void PolylineEffect::Draw()
 			UINT pointIdx = static_cast<UINT>(it - points.cbegin());
 			pVtx[0].pos = it->pos;
 			pVtx[0].color = it->color;
-			pVtx[0].uv.x = m_lines[i].uvOffset.x + m_lines[i].uvScale.x * pointIdx / (points.size() - 1);
-			pVtx[0].uv.y = m_lines[i].uvOffset.y;
+			pVtx[0].uv.x = lineIt.second.uvOffset.x + lineIt.second.uvScale.x * pointIdx / (points.size() - 1);
+			pVtx[0].uv.y = lineIt.second.uvOffset.y;
 			pVtx[1] = pVtx[0];
 
 			// 前後の制御点から、頂点の配置位置を計算
 			DirectX::XMVECTOR vPrev = DirectX::XMLoadFloat3(&(it - (pointIdx ? 1 : 0))->pos);
 			DirectX::XMVECTOR vNext = DirectX::XMLoadFloat3(
 				&(it + (pointIdx + 1 == points.size() ? 0 : 1))->pos);
-			DirectX::XMVECTOR vNormal = DirectX::XMLoadFloat3(&it->normal);
+			DirectX::XMVECTOR vNormal = DirectX::XMLoadFloat3(&m_normal);
 			DirectX::XMVECTOR vDir = DirectX::XMVectorSubtract(vNext, vPrev);
 			vNormal = DirectX::XMVector3Normalize(vNormal);
 			vDir = DirectX::XMVector3Normalize(vDir);
@@ -156,7 +167,8 @@ void PolylineEffect::Draw()
 			pVtx[1].pos.z -= dir.z;
 
 			// 片頂点のuv値を調整
-			pVtx[1].uv.y += m_lines[i].uvScale.y;
+			pVtx[1].uv.y = lineIt.second.uvOffset.y + lineIt.second.uvScale.y;
+			
 
 			// 次の制御点
 			pVtx += 2;
@@ -164,10 +176,10 @@ void PolylineEffect::Draw()
 		}
 	}
 
-	// 縮退ポリゴン用の調整
-	for (UINT i = 1; i < m_lines.size(); ++i)
+	auto it = m_lines.begin();
+	while(++it != m_lines.end())
 	{
-		Vertex* pVtx = m_lines[i].ptr;
+		Vertex* pVtx = it->second.ptr;
 		*(pVtx - 1) = *pVtx;
 		*(pVtx - 2) = *(pVtx - 3);
 	}
@@ -191,6 +203,10 @@ void PolylineEffect::SetProjection(DirectX::XMFLOAT4X4 proj)
 {
 	m_matrix[1] = proj;
 }
+void PolylineEffect::SetNormal(DirectX::XMFLOAT3 normal)
+{
+	m_normal = normal;
+}
 void PolylineEffect::SetTexture(Texture* pTexture)
 {
 	if (pTexture)
@@ -213,9 +229,8 @@ void PolylineEffect::SetPixelShader(PixelShader* ps)
 		m_pPS = m_pDefPS;
 }
 
-PolylineEffect::LineID PolylineEffect::AddLine(int controlPointNum, DirectX::XMFLOAT3 startPos)
+PolylineEffect::LineID PolylineEffect::AddLine(int controlPointNum, DirectX::XMFLOAT3 startPos, int atlasSize, int atlasIndex)
 {
-	static const int SYUKUTAI = 2;
 
 	// 残りの頂点数を計算
 	MeshBuffer::Description desc = m_pMesh->GetDesc();
@@ -230,19 +245,54 @@ PolylineEffect::LineID PolylineEffect::AddLine(int controlPointNum, DirectX::XMF
 		m_useVtxCount += SYUKUTAI;
 	}
 
+	LineID id = m_nextID;
+	++m_nextID;
 	// ポリラインデータの生成
 	Line line;
 	line.controlPoints.resize(controlPointNum);
 	InitControlPoints(static_cast<LineID>(m_lines.size()), line.controlPoints, startPos);
-	line.uvScale = DirectX::XMFLOAT2(1.0f, 1.0f);
-	line.uvOffset = DirectX::XMFLOAT2(0.0f, 0.0f);
+	float uvAtlasScale = 1.0f / ((float)atlasSize);
+	line.uvScale = DirectX::XMFLOAT2(uvAtlasScale, uvAtlasScale);
+	line.uvOffset = DirectX::XMFLOAT2(
+		uvAtlasScale * (float)(atlasIndex % atlasSize),
+		uvAtlasScale * (float)(atlasIndex / atlasSize)
+	);
 	line.ptr = m_pVertices + m_useVtxCount;
-	m_lines.push_back(line);
+	m_lines.insert({ id, line });
 
 	// 使用済み頂点数の更新
 	m_useVtxCount += controlPointNum * 2;
-	return static_cast<LineID>(m_lines.size() - 1);
+	return id;
 }
+
+void PolylineEffect::DeleteLine(LineID id)
+{
+	// 削除位置のイテレータを取得
+	std::map<LineID, Line>::iterator it = m_lines.find(id);
+	if (it == m_lines.end()) return;
+
+	// 頂点数を更新
+	m_useVtxCount -= it->second.controlPoints.size() * 2;
+	if(m_lines.size() != 1) m_useVtxCount -= SYUKUTAI;
+
+	// 次のLineのポインタ位置
+	Vertex* nextPtr = it->second.ptr;
+
+	// ポインタを更新
+	while (++it != m_lines.end())
+	{
+		// 頂点の仕様位置を変更
+		it->second.ptr = nextPtr;
+
+		// 次の頂点位置を変更
+		nextPtr += it->second.controlPoints.size() * 2;
+		nextPtr += SYUKUTAI;
+	}
+
+	// 指定されたLineを削除する
+	m_lines.erase(id);
+}
+
 
 /*
 * @brief 制御点の初期化

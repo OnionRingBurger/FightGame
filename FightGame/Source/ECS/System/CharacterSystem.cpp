@@ -232,7 +232,6 @@ namespace
 		
 	}
 
-	// !!!New!!!
 	float GetXZDistanceSq(const float3& a_from, const float3& a_to)
 	{
 		const float dx = a_to.x - a_from.x;
@@ -257,7 +256,6 @@ namespace
 		return IsEnemyAlive(a_chunk, a_target);
 	}
 
-	// !!!New!!!
 	float GetCameraHorizontalHalfAngleDeg(Chunk& a_chunk, Entity a_cameraEntity)
 	{
 		const ComponentHandle<Camera> camera = a_chunk.GetComponent<Camera>(a_cameraEntity);
@@ -291,7 +289,6 @@ namespace
 		return DotFloat3(forward, dir) >= cosHalfAngle;
 	}
 
-	// !!!New!!!
 	float2 GetCameraUPXZ(Chunk& a_chunk, Entity a_cameraEntity)
 	{
 		const ComponentHandle<Rotation> cameraRot = a_chunk.GetComponent<Rotation>(a_cameraEntity);
@@ -735,7 +732,6 @@ void CharacterAttackSystem(Chunk& a_chunk, const SystemContext& a_context)
 }
 
 
-// !!!New!!!
 void AttackInstanceEndCheckSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<AttackInstance>>();
@@ -787,7 +783,6 @@ void AttackInstanceEndCheckSystem(Chunk& a_chunk, const SystemContext& a_context
 	}
 }
 
-// !!!New!!!
 void AttackInstanceResolveSystem(Chunk& a_chunk, const SystemContext& a_context, AIManager& a_aiManager)
 {
 	(void)a_context;
@@ -912,7 +907,6 @@ void GuardActionSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
-// !!!New!!!
 void LookOnStateSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	const Entity cameraEntity = GetCamera(a_chunk);
@@ -1048,7 +1042,6 @@ void LookOnStateSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
-// !!!New!!!
 void MoveInputResolveSystem(Chunk& a_chunk, const SystemContext& a_context, AIManager& a_aiManager)
 {
 	// 入力を取得
@@ -1117,7 +1110,6 @@ void MoveInputResolveSystem(Chunk& a_chunk, const SystemContext& a_context, AIMa
 		result->moveCamera = true;
 		result->cameraMagnitube = 0.0f;
 
-		// !!!New!!!
 		switch (source.Look().move)
 		{
 		case InputOrigin::Device:
@@ -1166,7 +1158,6 @@ void MoveInputResolveSystem(Chunk& a_chunk, const SystemContext& a_context, AIMa
 			break;
 		}
 
-		// !!!New!!!
 		switch (source.Look().attack)
 		{
 		case InputOrigin::Device:
@@ -1258,15 +1249,17 @@ void AttackHitSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResp
 
 	for (auto it : view)
 	{
-		// 敵のぶつかった結果を取得
+		// ぶつかった結果など、コンポーネントを取得
 		const ComponentHandle<HitInfomation> info = a_chunk.GetComponent<HitInfomation>(it);
 		ComponentHandle<AttackHitRecord> hitRecord = a_chunk.GetComponent<AttackHitRecord>(it);
 		const ComponentHandle<GuardAction> guardAction = a_chunk.GetComponent<GuardAction>(it);
+		const ComponentHandle<MoveInputResult> inputResult = a_chunk.GetComponent<MoveInputResult>(it);
 		float guardPower = 1.0f;
 
 		bool isPlayer = a_chunk.GetComponent<PlayerTag>(it).IsValid();
 		bool isEnemy = a_chunk.GetComponent<EnemyTag>(it).IsValid();
 		bool isGuard = guardAction.IsValid();
+		bool haveResult = inputResult.IsValid();
 
 		if (isGuard)
 		{
@@ -1315,9 +1308,20 @@ void AttackHitSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResp
 			if (interferenceResult.IsValid() && thisPos.IsValid() && triggerPos.IsValid())
 			{
 				interferenceResult->useKnockback = true;
-				float2 toTriggerVector = float2(triggerPos.Look().x - thisPos.Look().x, triggerPos.Look().z - thisPos.Look().z);
-				float2 normalieVector = Normalize(float2(-toTriggerVector.x, -toTriggerVector.y));
-				interferenceResult->knockBackDir = normalieVector;
+				float2 knockBackVector;
+				if (isPlayer && isGuard && haveResult && inputResult.Look().magnitube != 0.0f)
+				{
+					// ガード中にプレイヤーが入力していた場合は入力方向に吹き飛ぶ
+					knockBackVector = inputResult.Look().moveDir;
+				}
+				else
+				{
+					// それ以外は攻撃中心点から後方に吹き飛ぶ
+					float2 toTriggerVector = float2(triggerPos.Look().x - thisPos.Look().x, triggerPos.Look().z - thisPos.Look().z);
+					knockBackVector = Normalize(float2(-toTriggerVector.x, -toTriggerVector.y));
+				}
+				// 数値を代入
+				interferenceResult->knockBackDir = knockBackVector;		
 				interferenceResult->knockbackTime = 5.0f * knockBackRate;
 				if (isHPZero) interferenceResult->knockbackTime += 3000.0f;
 			}
@@ -1337,11 +1341,13 @@ void AttackHitSystem(Chunk& a_chunk, const SystemContext& a_context, ISystemResp
 			}
 
 			// 画面エフェクトを出す
-			float waitTime = isGuard ? 8.0f * 2.0f : 2.0f * 2.0f;
+			float waitTime = isGuard ? 16.0 : 4.0f;
+			if (damageValue >= 3.0f) waitTime = 6.0f;
 			float cameraPowerRate = 1.0f + std::sqrt(damageValue);
-			float3 cameraShakePower = isGuard ? float3(0.15f, 0.15f, 0.0f) : float3(0.025f, 0.025f, 0.00f) * cameraPowerRate;
-			float3 cameraShakeAmp = float3(0.15f, 0.15f, 0.15f);
-			float cameraShakeTime = isGuard ? 4.0f : 6.0f;
+			if (isPlayer) cameraPowerRate *= 1.5f;
+			float3 cameraShakePower = isGuard ? float3(0.15f, 0.15f, 0.0f) : float3(0.023f, 0.023f, 0.00f) * cameraPowerRate;
+			float3 cameraShakeAmp = isPlayer ? float3(0.2f, 0.2f, 0.2f) : float3(0.12f, 0.12f, 0.12f);
+			float cameraShakeTime = 25.0f;
 			a_chunk.SetComponent(camera, ShakeComponent(cameraShakePower, cameraShakeAmp, cameraShakeTime, 0.5f));
 
 			// キャラクターを揺らす
@@ -1437,7 +1443,6 @@ void KnockbackStateSystem(Chunk& a_chunk, const SystemContext& a_context)
 	}
 }
 
-// !!!New!!!
 void KnockbackSystem(Chunk& a_chunk, const SystemContext& a_context)
 {
 	ComponentView view = a_chunk.GetView<ComponentTypes<Velocity, KnockbackAction>>();

@@ -5,10 +5,10 @@
 #include "DirectX.h"
 #include <dwrite_3.h>
 #include <fstream>
+#include <memory>
 
 namespace
 {
-	// !!!New!!!
 	void DebugFontLoadHr(const char* step, HRESULT hr)
 	{
 		char msg[128];
@@ -16,7 +16,6 @@ namespace
 		DebugMessage(msg);
 	}
 
-	// !!!New!!!
 	void DebugFontLoadPath(const wchar_t* path)
 	{
 		char pathMsg[512];
@@ -27,7 +26,6 @@ namespace
 		}
 	}
 
-	// !!!New!!!
 	bool ResolveFontFileFullPath(const std::wstring& fontFilePath, wchar_t* fullPath, DWORD fullPathCount)
 	{
 		DWORD pathLen = GetFullPathNameW(fontFilePath.c_str(), fullPathCount, fullPath, nullptr);
@@ -40,7 +38,6 @@ namespace
 		return true;
 	}
 
-	// !!!New!!!
 	bool CanOpenFontFile(const wchar_t* fullPath)
 	{
 		HANDLE fileHandle = CreateFileW(
@@ -60,7 +57,6 @@ namespace
 		return true;
 	}
 
-	// !!!New!!!
 	bool CreateFontFileReferenceWithLog(IDWriteFactory* factory, const wchar_t* fullPath, ComPtr<IDWriteFontFile>& outFontFile)
 	{
 		HRESULT hr = factory->CreateFontFileReference(
@@ -75,7 +71,6 @@ namespace
 		return true;
 	}
 
-	// !!!New!!!
 	bool AddFontFileWithLog(IDWriteFontSetBuilder1* builder1, IDWriteFontFile* fontFile)
 	{
 		HRESULT hr = builder1->AddFontFile(fontFile);
@@ -200,7 +195,6 @@ TextFormatLoadResult LoadFormat(const TextFormatLoadJob& a_job, FontFileLoadCach
 			{
 				return TextFormatLoadResult();
 			}
-			// !!!New!!!
 			a_fontFileCache.RegisterFontFile(a_job.fontFile, fontFile);
 		}
 		else
@@ -284,7 +278,6 @@ TextFormatLoadResult LoadFormat(const TextFormatLoadJob& a_job, FontFileLoadCach
 TextUILoadResult LoadTextUI(const TextUILoadJob& a_job)
 {
 	auto* writeFactory = GetDWriteFactory();
-	// !!!New!!!
 	ComPtr<IDWriteTextFormat> format = a_job.format;
 	if (format == nullptr)
 	{
@@ -397,6 +390,19 @@ JsonPrefabLoadResult LoadJsonPrefab(const JsonPrefabLoadJob& a_job, const Compon
 	return std::move(ret);
 }
 
+AnimationLoadResult LoadAnimation(const AnimationLoadJob& job, const ComponentsSerialize& a_serialize)
+{
+	// Jobから生成データを作成(現在は空)
+	AnimeCreateData createData;
+
+	// アニメーションを作成して結果に登録
+	std::unique_ptr<Animation> animation = std::make_unique<Animation>(job.fileName, createData);
+	AnimationLoadResult result(job.key, std::move(animation));
+
+	// 返す
+	return result;
+}
+
 // 読み込み用のマルチスレッド処理
 void WorkerLoop(
 	LoadJobQueues& a_jobQueues,
@@ -489,6 +495,18 @@ void WorkerLoop(
 			if (jsonPrefabJob.endFlagPointer)
 			{
 				jsonPrefabJob.endFlagPointer->store(true);
+			}
+		}
+
+		while (!a_jobQueues.animation.IsEnpty())
+		{
+			AnimationLoadJob animationLoadJob = a_jobQueues.animation.Pop();
+
+			AnimationLoadResult animeResult = LoadAnimation(animationLoadJob, a_serialize);
+			a_resultQueues.animation.Push(std::move(animeResult));
+			if (animationLoadJob.endFlagPointer)
+			{
+				animationLoadJob.endFlagPointer->store(true);
 			}
 		}
 

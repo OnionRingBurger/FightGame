@@ -322,7 +322,6 @@ void AddGameBind(Input& a_input)
 }
 
 
-// !!!New!!!
 void WriteAISenseProfile(Chunk& a_chunk, AIManager& a_aiManager, Entity entity)
 {
 	// “o˜^Ï‚İ‚Å‚©‚Â‚µ‚å‚«‚©‚³‚ê‚Ä‚¢‚È‚©‚Á‚½‚çˆê’U“o˜^
@@ -376,11 +375,28 @@ void WriteAISenseProfile(Chunk& a_chunk, AIManager& a_aiManager, Entity entity)
 	a_aiManager.WriteSenseProfile(senseProfile);
 }
 
-// !!!New!!!
 void RegisterEnemyAI(Chunk& a_chunk, AIManager& a_aiManager, Entity entity)
 {
 	a_aiManager.RegisterAI(entity, "Enemy");
 	WriteAISenseProfile(a_chunk, a_aiManager, entity);
+}
+
+void RegisterTrail(Chunk& a_chunk, SystemContext& a_context, Entity entity)
+{
+	// ƒRƒ“ƒ|[ƒlƒ“ƒg‚ğæ“¾
+	ComponentHandle<TrailComponent> trailHandle = a_chunk.GetComponent<TrailComponent>(entity);
+	if (!trailHandle.IsValid()) return;
+	if (trailHandle.Look().id != TrailEffect::LINE_NONE) return;
+	ComponentHandle<Position> posHandle = a_chunk.GetComponent<Position>(entity);
+	if (!posHandle.IsValid()) return;
+
+	// “o˜^‚·‚é
+	DirectX::XMFLOAT3 startPos(posHandle.Look().x, posHandle.Look().y, posHandle.Look().z);
+	TrailEffect::LineID id = a_context.trailEffect->AddLine(kTrailVertexSize, startPos, kTrailAtlasSize, trailHandle.Look().textureType);
+	if (id == TrailEffect::LINE_NONE) return;
+
+	// ƒRƒ“ƒ|[ƒlƒ“ƒg‚Éƒnƒ“ƒhƒ‹ID‚ğ‘ã“ü
+	trailHandle->id = id;
 }
 
 float3 GetEntityWorldPos(Chunk& a_chunk, Entity a_entity)

@@ -39,6 +39,7 @@ MainGame::MainGame()
 	uiCache = UICache();
 	modelCache = ModelCache();
 	effectCache = EffectCache();
+	animationCache = AnimationCache();
 	input = Input();
 	serialize = ComponentsSerialize();
 
@@ -154,7 +155,7 @@ void MainGame::MainLoop(HWND a_hwnd, MSG& message)
 	ResetFPS();
 
 
-	// ウィンドウの管理
+	// ゲームループ
 	while (!IsEnd())
 	{
 
@@ -197,7 +198,6 @@ void MainGame::MainLoop(HWND a_hwnd, MSG& message)
 				// IMGUIを更新
 				ImGui::EndFrame();
 
-				// !!!New!!!
 				float currentProcessingTime = static_cast<float>(timeGetTime() - nowTime);
 				processingTime = currentProcessingTime;
 				worstProcessingTime = std::max(currentProcessingTime, worstProcessingTime);
@@ -207,7 +207,6 @@ void MainGame::MainLoop(HWND a_hwnd, MSG& message)
 			if (nowTime - fpsOldTime >= 1000)
 			{
 #ifdef _DEBUG
-				// !!!New!!!
 				float averageProcessingTime = (fpsCount > 0)
 					? (totalProcessingTime / static_cast<float>(fpsCount))
 					: 0.0f;
@@ -302,6 +301,14 @@ void MainGame::LoadLoopUpdate()
 				}
 			}
 		}
+	}
+
+	// Animation登録
+	while (!loadResultQueues.animation.IsEnpty())
+	{
+		AnimationLoadResult result;
+		if (loadResultQueues.animation.TryPop(result))
+			animationCache.Register(result.key, std::move(result.animation));
 	}
 
 	// TODO Soundを読み込めるようにする
@@ -461,6 +468,7 @@ bool MainGame::ChangeScene(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			input,
 			serialize,
 			prefabManager
@@ -474,6 +482,7 @@ bool MainGame::ChangeScene(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			[this](std::string a_key)
 			{
 				sceneChangeQueue.push(a_key);
@@ -486,7 +495,6 @@ bool MainGame::ChangeScene(std::string a_key)
 			{
 				ResetFPS();
 			},
-			// !!!New!!!
 			[this](bool a_isFixed)
 			{
 				bool cursor = !a_isFixed;
@@ -514,6 +522,7 @@ bool MainGame::ChangeScene(std::string a_key)
 			modelCache,
 			uiCache,
 			effectCache,
+			animationCache,
 			input,
 			serialize,
 			prefabManager

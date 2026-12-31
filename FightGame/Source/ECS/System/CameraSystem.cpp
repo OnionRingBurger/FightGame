@@ -2,6 +2,7 @@
 #include "Components.h"
 #include "MathAssist.h"
 #include "SystemAssist.h"
+#include "GameData.h"
 
 
 using namespace Component;
@@ -91,7 +92,7 @@ void UpdateTargetCameraPoint(Chunk& a_chunk, Entity a_camera, Entity a_point)
 	ComponentHandle<CameraChangeEffect> effect = a_chunk.GetComponent<CameraChangeEffect>(a_point);
 	if (!effect.IsValid()) return;
 	a_chunk.CreateNewEntity(
-		UIComponent(effect.Look().effectKey, startPos, float2(3.5f, 3.0f), 0.0f),
+		UIComponent(effect.Look().effectKey, startPos, float2(3.5f, 3.0f), 0.0f, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityFadeDrawLow),
 		UIPosLerp(startPos, endPos, 60.0f),
 		LifeTime(70.0f)
 	);

@@ -15,10 +15,11 @@
 #include <fstream>
 #include <vector>
 
-ProtoWorld::ProtoWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, std::function<void(int)> a_stageRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager, int a_stage)
+ProtoWorld::ProtoWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, IAnimationCacheAcquisition& a_animationCache, std::function<void(int)> a_tutorialRequest, std::function<void(std::string)> a_worldRequest, std::function<void(int)> a_stageRequest, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager, int a_stage)
 	: World(a_modelCache,
 		a_uiCache,
 		a_effectCache,
+		a_animationCache,
 		a_tutorialRequest,
 		a_input,
 		a_serialize,
@@ -74,7 +75,7 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 	// プレイヤー作成
 	Entity player = newChunk.CreateNewEntity(
 		MOVE_AND_TRANSFORM_COMPONENT(
-			float3(0.0f, 65.5f, -5.0f) + kDefaultWorldPosition,
+			float3(0.0f, 55.5f, -5.0f) + kDefaultWorldPosition,
 			float3(0.0f, 0.0f, 0.0f),
 			float3(1.0f, 1.0f, 1.0f)
 		),
@@ -98,14 +99,15 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 		PoseRotState(POSE_ROT_LOOKMOVE),
 		HitPoint(15.0f),
 		AttackHitRecord(),
-		GuardState(0.2f, 3.0f),
+		GuardState(0.2f, 1.8f),
 		Name("Player"),
 		InterferenceResult(),
 		GhostAreaComponent(1.4f),
 		LookOnState(7.0f, 7.8f),
 		AlphaBlendComponent("Red", "Red"),
 		EntryAction(120.0f),
-		GameOverTarget()
+		GameOverTarget(),
+		TrailComponent(TrailEffect::LINE_NONE, 0.92f, 0.5f, float3(0.0f, 0.0f, 0.0f), 0.0f, TrailTextureType::PlayerTrail)
 	);
 
 	//Entity turret = newChunk.CreateNewEntity(
@@ -150,6 +152,9 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 	// ステージ情報からコンポーネントを作成
 	StageToComponent(phaseKeys, data, floorColor, seaColor);
 
+	StageToEntity(newChunk);
+
+
 	// ステージ情報を登録
 	Entity stageData = newChunk.CreateNewEntity(
 		Name("StageData"),
@@ -162,10 +167,10 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 
 	// HPゲージ
 	Entity hpBack = newChunk.CreateNewEntity(
-		UIComponent("UIBack", float2(-0.58f, 0.9f), float2(0.791f, 0.08f), 0.0f)
+		UIComponent("UIBack", float2(-0.58f, 0.9f), float2(0.791f, 0.08f), 0.0f, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityUIDrawLow)
 	);
 	Entity hpGauge = newChunk.CreateNewEntity(
-		UIComponent("UIGauge", float2(-0.58f, 0.9f), float2(0.791f, 0.08f), 0.0f),
+		UIComponent("UIGauge", float2(-0.58f, 0.9f), float2(0.791f, 0.08f), 0.0f, 1.0f, float2(1.0f, 0.0f), float2(1.0f, 1.0f), true, PriorityUIDraw),
 		HPGaugeUI(player, float2(-0.58f, 0.9f), float2(0.791f, 0.08f))
 	);
 
@@ -409,7 +414,6 @@ Chunk ProtoWorld::CreateNewChunk(AIManager& a_aiManager)
 		SpawnJson("GameControllerUI", 0.0f, float3())
 	);
 
-
 	return newChunk;
 
 }
@@ -456,16 +460,43 @@ void ProtoWorld::StageToComponent(std::vector<std::string>& phaseKeys, Component
 	}
 }
 
+void ProtoWorld::StageToEntity(Chunk& a_chunk)
+{
+	switch (stage)
+	{
+	case 2:
+
+		Entity ThunderSpawner = a_chunk.CreateNewEntity(
+			EffectSpawnerComponent(
+				EffectType::THUNDER_FADE,
+				800.0f,
+				200.0f
+			)
+		);
+
+		Entity ThunderSpawner2 = a_chunk.CreateNewEntity(
+			EffectSpawnerComponent(
+				EffectType::THUNDER_FADE,
+				380.0f,
+				120.0f
+			)
+		);
+
+		break;
+	}
+}
+
 void ProtoWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, SystemResponse& a_response, AIManager& a_aiManager, ComponentsSerialize& a_serialize)
 {
+	TrailInitSystem(a_chunk, a_context);
 
 
-	// ?¨???““?????‰????????????L???‰?N?^?[???X?e?[?g????’?????
+
+	// 物理挙動の結果に基づいてキャラクターのステートを決定する
 	GroundedSystem(a_chunk, a_context);
 	CharacterActionMaskSystem(a_chunk, a_context);
 
-	// Pose?n?????????s??
-
+	// Pose系の処理を行う
 	InputMoveSystem(a_chunk, a_context); //oo
 	InputRotatoSystem(a_chunk, a_context);  //oo
 	FlipSystem(a_chunk, a_context); //oo
@@ -481,12 +512,12 @@ void ProtoWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, SystemRespo
 
 	ResetConsoleSystem(a_chunk, a_context);
 
-	// ’??]??????’x‰??n????
+	// 追従などの遅延系処理
 	LookMoveSystem(a_chunk, a_context);
 	FollowTransformSystem(a_chunk, a_context);//o
 	CameraMoveSystem(a_chunk, a_context);//oo
 	LatePoseSystem(a_chunk, a_context);
-	// Transform“K?p
+	// Transform適用
 	TransformSystem(a_chunk, a_context);
 
 	EnemyAttackLoadSystem(a_chunk, a_context);
@@ -497,7 +528,7 @@ void ProtoWorld::InitChunk(Chunk& a_chunk, SystemContext& a_context, SystemRespo
 void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemResponse& a_response, AIManager& a_aiManager, ComponentsSerialize& a_serialize)
 {
 
-	// Physics?n?????????s??
+	// Physics系の処理を行う
 	WorldPowerSystem(a_chunk, a_context);
 	ForceSystem(a_chunk, a_context);
 	VelocitySystem(a_chunk, a_context);
@@ -509,12 +540,12 @@ void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 	ColliderBackSystem(a_chunk, a_context);
 	LatePhysicsPoseSystem(a_chunk, a_context);
 
-	// ?¨???““?????‰????????????L???‰?N?^?[???X?e?[?g????’?????
+	// 物理挙動の結果に基づいてキャラクターのステートを決定する
 	GroundedSystem(a_chunk, a_context);
 	CharacterActionMaskSystem(a_chunk, a_context);
 	MoveInputResolveSystem(a_chunk, a_context, a_aiManager);
 
-	// Pose?n?????????s??
+	// Pose系の処理を行う
 	InputMoveSystem(a_chunk, a_context);
 	InputRotatoSystem(a_chunk, a_context);
 	FlipSystem(a_chunk, a_context);
@@ -527,17 +558,17 @@ void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 	ShakeSystem(a_chunk, a_context);
 	PoseSystem(a_chunk, a_context);
 
-	// ’??]??????’x‰??n????
+	// 追従などの遅延系処理
 	LookMoveSystem(a_chunk, a_context);
 	LookSystem(a_chunk, a_context);
 	LookOnSystem(a_chunk, a_context);
 	FollowTransformSystem(a_chunk, a_context);
 	CameraMoveSystem(a_chunk, a_context);
 	LatePoseSystem(a_chunk, a_context);
-	// Transform“K?p
+	// Transform適用
 	TransformSystem(a_chunk, a_context);
 
-	// Transform“????g?p????System?????s
+	// Transform等を使用するSystemを実行
 	RaySystem(a_chunk, a_context);
 	CameraViewSystem(a_chunk, a_context);
 	RailUpdateSystem(a_chunk, a_context);
@@ -547,7 +578,7 @@ void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 	AISenseSystem(a_chunk, a_context, a_aiManager);
 	a_aiManager.Tick(a_context.deltaTime);
 
-	// ?L???‰?N?^?[???V?X?e??
+	// キャラクターのシステム
 	AttackHitSystem(a_chunk, a_context, a_response, a_aiManager);
 	CharacterAttackSystem(a_chunk, a_context);
 	PlayerJumpSystem(a_chunk, a_context);
@@ -572,7 +603,7 @@ void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 
 	CursorSelectSystem(a_chunk, a_context, a_response, a_aiManager, a_serialize);
 
-	// Effect?n“???????
+	// Effect系統を処理
 	ControllerInputUISystem(a_chunk, a_context);
 	UVMoveSystem(a_chunk, a_context);
 	UILerpSystem(a_chunk, a_context);
@@ -591,12 +622,13 @@ void ProtoWorld::UpdateChunk(Chunk& a_chunk, SystemContext& a_context, SystemRes
 	ModelRotatoVelocitySystem(a_chunk, a_context);
 	UpdateWaveSystem(a_chunk, a_context);
 
-	// ?X?e?[?W“???????
+	// ステージ読み込み
 	SpawnJsonSystem(a_chunk, a_context, a_response);
 	PlayerHealSystem(a_chunk, a_context);
+	EffectSpawnerSystem(a_chunk, a_context);
 	CreateEffectSystem(a_chunk, a_context);
 
-	// ?I??????
+	// 終了処理
 	LifeTimeSystem(a_chunk, a_context);
 	CheckAliveTargetGameOverSystem(a_chunk, a_context, a_response, a_aiManager, a_serialize);
 	CheckAliveTargetEnemySystem(a_chunk, a_context, a_response, a_aiManager, a_serialize);
@@ -623,10 +655,13 @@ void ProtoWorld::HandleSystemResponse(SystemResponse& a_response)
 	worldRequest(response.GetWorldRequest());
 }
 
-void ProtoWorld::SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, AIManager& a_aiManager, const SpawnRequest& a_request)
+void ProtoWorld::SpawnPostProcessing(const std::vector<Entity>& entities, Chunk& a_chunk, SystemContext& a_context, AIManager& a_aiManager, const SpawnRequest& a_request)
 {
 	for (auto it : entities)
 	{
+		// !!!New!!!
+		RegisterTrail(a_chunk, a_context, it);
+
 		// Leapの座標も補正する
 		ComponentHandle<LeapPosComponent> leap = a_chunk.GetComponent<LeapPosComponent>(it);
 		if (leap.IsValid())

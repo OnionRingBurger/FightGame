@@ -2,7 +2,6 @@
 
 #include "ActionNode.h"
 
-// !!!New!!!
 class GuardNode : public ActionNode
 {
 public:

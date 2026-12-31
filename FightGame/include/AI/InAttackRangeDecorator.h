@@ -4,7 +4,6 @@
 
 #include "DecoratorNode.h"
 
-// !!!New!!!
 class InAttackRangeDecorator : public DecoratorNode
 {
 public:

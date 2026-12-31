@@ -116,7 +116,6 @@ void Geometory::RegisterSector(std::string key, float minLength, float maxLength
 
 	float randomHeightOffset = std::fmod(std::rand() * 0.3f, 1.0f) * 0.01f;
 
-	// !!!New!!!
 	m_sectorShapes.insert({ key, { minLength, maxLength, angle, maxHeight, maxLowness } });
 
 	maxLowness *= -1.0f;

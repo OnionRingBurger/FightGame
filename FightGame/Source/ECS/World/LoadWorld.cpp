@@ -5,7 +5,7 @@
 
 using namespace Component;
 
-LoadWorld::LoadWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager) : World(a_modelCache, a_uiCache, a_effectCache, nullptr, a_input, a_serialize, a_prefabManager)
+LoadWorld::LoadWorld(IModelCacheAcquisition& a_modelCache, IUICacheAcquisition& a_uiCache, IEffectCacheAcquisition& a_effectCache, IAnimationCacheAcquisition& a_animationCache, Input& a_input, ComponentsSerialize& a_serialize, PrefabManager& a_prefabManager) : World(a_modelCache, a_uiCache, a_effectCache, a_animationCache, nullptr, a_input, a_serialize, a_prefabManager)
 {
 }
 

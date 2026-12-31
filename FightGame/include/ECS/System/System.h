@@ -17,3 +17,4 @@
 #include "CharacterSystem.h"
 #include "OtherSystem.h"
 #include "AISystem.h"
+#include "AnimationSystem.h"

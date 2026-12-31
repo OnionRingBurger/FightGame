@@ -1,6 +1,5 @@
 #include "AI/WaitAction.h"
 
-// !!!New!!!
 WaitAction::WaitAction(float a_maxDuration)
 	: maxDuration(a_maxDuration)
 {
@@ -21,7 +20,6 @@ Node::Status WaitAction::Tick(AIContext& context, const AIBlackboard& blackBord,
 	result.IsMove = false;
 	result.UseAttack = false;
 
-	// !!!New!!!
 	context.actionDuration += deltaTime;
 
 	// èIóπÇµÇΩÇÁê¨å˜

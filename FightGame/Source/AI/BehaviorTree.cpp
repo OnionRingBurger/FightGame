@@ -1,6 +1,5 @@
 #include "AI/BehaviorTree.h"
 
-// !!!New!!!
 BehaviorTree::BehaviorTree()
 	: rootNode(std::make_unique<RootNode>())
 {

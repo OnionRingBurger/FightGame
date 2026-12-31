@@ -11,6 +11,7 @@ public:
 		IModelCacheAcquisition& modelCache,
 		IUICacheAcquisition& uiCache,
 		IEffectCacheAcquisition& effectCache,
+		IAnimationCacheAcquisition& animationCache,
 		std::function<void(std::string)> a_sceneChangeRequest,
 		std::function<void()> a_gameEnd,
 		std::function<void()> a_resetFPSRequest,
@@ -55,10 +56,10 @@ private:
 	IModelCacheAcquisition& modelCache;
 	IUICacheAcquisition& uiCache;
 	IEffectCacheAcquisition& effectCache;
+	IAnimationCacheAcquisition& animationCache;
 
 	Input& input;
 	ComponentsSerialize& serialize;
-	// !!!New!!!
 	PrefabManager& prefabManager;
 
 	//! シーン切り替え用のリクエスト

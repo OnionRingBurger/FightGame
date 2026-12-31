@@ -213,7 +213,6 @@ void ColliderSystem(Chunk& a_chunk, const SystemContext& a_context)
 
 		float3 orign = transform.MultiplyPoint(addedCenter);
 
-		// !!!New!!!
 		if (obbCollider.Look().setOldCenter)
 		{
 			obbCollider->oldCenter = obbCollider.Look().center;
@@ -317,7 +316,7 @@ bool SweepOBBTranslate(
 	{
 		return false;
 	}
-	// ˆÚ“®ü•ª‚ÆÃ~ OBB ‚Ì‰ÚG t (0?1) ‚ğ‹‚ß‚é
+	// ˆÚ“®ü•ª‚ÆÃ~ OBB ‚Ì‰ÚG t (0`1) ‚ğ‹‚ß‚é
 	const float3 startCenter = a_movingCollider.Look().oldCenter;
 	OBBCollider movingAtT = a_movingCollider.Look();
 	const OBBCollider staticObb = a_staticCollider.Look();

@@ -26,4 +26,14 @@ void StorageManager::DeleteComponent(Entity a_entity, const TypeID a_type)
 
 }
 
+DeleteComponentView StorageManager::CreateDeleteComponentView(TypeID id, const std::vector<Entity>& deleteEntities, const std::vector<std::pair<Entity, TypeID>>& deleteComponents)
+{
+	return DeleteComponentView(
+		id,
+		deleteEntities,
+		deleteComponents,
+		storages
+	);
+}
+
 

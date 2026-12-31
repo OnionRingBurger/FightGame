@@ -1,6 +1,5 @@
 #include "AI/CompositeNode.h"
 
-// !!!New!!!
 CompositeNode::CompositeNode()
 	: childNodes()
 {

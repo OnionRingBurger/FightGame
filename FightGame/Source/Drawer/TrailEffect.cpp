@@ -12,21 +12,31 @@ void TrailEffect::AddUpdateLine(LineID a_id, TrailUpdateData a_deta)
 
 void TrailEffect::Update()
 {
-	updateData.clear();
+ 	updateData.clear();
 }
+
 
 void TrailEffect::UpdateControlPoints(LineID id, ControlPoints& controlPoints)
 {
 	UpdateDatas::iterator dataIt = updateData.find(id);
 	if (dataIt == updateData.end()) return;
-	dataIt;
+	
 	TrailUpdateData data = dataIt->second;
 
-	ControlPoints::iterator it = controlPoints.begin();
-	while (it != controlPoints.end())
+	
+	for(int i = 0; i < controlPoints.size(); i++)
 	{
-		it->bold *= data.widthShrinkage;
-		++it;
+		// ˆÚ“®‚ğ‰ÁZ
+		controlPoints.at(i).pos.x += data.move.x;
+		controlPoints.at(i).pos.y += data.move.y;
+		controlPoints.at(i).pos.z += data.move.z;
+
+		// ”ÍˆÍ‚ğXV
+		controlPoints.at(i).bold *= std::powf(data.widthShrinkage, 0.7f + (1.0f - controlPoints.at(i).bold) * (1.0f - 0.7f) * 2.0f  );
+		if (controlPoints.at(i).bold < 0.01f)
+		{
+			controlPoints.at(i).bold = 0.0f;
+		}
 	}
 
 	float distance = 0.0f;
